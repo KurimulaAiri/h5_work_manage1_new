@@ -422,8 +422,8 @@
 			<view class="title">打印机列表<text>（*请选择一下列表中任意一个打印机打印）</text></view>
 			<view class="minPopup" v-for="(item, index) in printer_list" :key='index'>
 				<view class="mi" @click="order_confirm_printe(item)">
-					{{item.position_name}}({{item.printer_sn|printerFormat}}) --- <span v-if="item.status === 1">{{item.status_name}}</span><span
-					 v-else>{{item.status_name}}</span>
+					{{item.position_name}}({{item.printer_sn|printerFormat}}) --- <span v-if="item.printer_status === 1">{{item.printer_status_name}}</span><span
+					 v-else>{{item.printer_status_name}}</span>
 				</view>
 			</view>
 		</min-popup>

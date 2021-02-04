@@ -17,25 +17,35 @@
 				<view class="search-btn" @tap='getPointList()'>搜索</view>
 			</view>
 		</view>
-		<view style="height: 10px;width: 10px;position: absolute; z-index: 99; opacity: 0;" ><a href="http://www.kuaidimao.top/h5_common/?auth=79807c4cd82a91224f34c801018f1a38"  >
-		 1
-		  </a></view>
+	
 		
 
-		<view class='wrap-banner'>
-			  <swiper class="swiper" circular="true" indicator-dots="true" autoplay="true" indicator-active-color="#ffffff" indicator-color="rgba(255, 255, 255, .3)">
-			                        <swiper-item>
-			                            <image class='bgimg' src='../../static/images/jjd.png'></image>
-			                        </swiper-item>
-			                       <!-- <swiper-item>
-										<a href="https://www.kuaidimao.com/xapi/work_get_user_info"  >
-			                              <image class='bgimg' src='../../static/images/banner-grjj.png'></image>  
-										  </a>
-			                        </swiper-item> -->
-			                      
-			                    </swiper>
-			
-		</view>
+
+
+
+		<view class="wrap-banner" v-if="bannerList.banner.length != 0">
+				 <swiper class="swiper" circular="true" indicator-dots="true" autoplay="true" indicator-active-color="#ffffff" indicator-color="rgba(255, 255, 255, .3)">
+					<!--#ifdef MP-WEIXIN -->
+					<swiper-item v-for="item in bannerList.banner" :key='item' @click="goBanner1(bannerList)">
+						<image :src="item.value"></image>
+					</swiper-item>
+					<!--  #endif -->
+					<!--#ifdef MP-ALIPAY || H5 -->
+					<swiper-item v-for="item in bannerList.banner" :key='item.value'>
+						<image :src="item.value" @click="goBanner" :data-url='item.value'></image>
+					</swiper-item>
+					<!--  #endif -->
+				</swiper>
+			</view>
+			<!--banner广告-->
+			<!--默认头部背景图片-->
+			<image v-else class='bgimg' src='../../static/images/jjd.png'></image>
+
+
+
+
+
+
 
 
 
@@ -177,6 +187,7 @@
 			// 	//设置初始化参数
 			// 	this.setFormData();
 			// }
+			this.getBanners()//获取banner广告
 			
 			
 		},
@@ -200,7 +211,7 @@
 				inputPassword: '', //密码输入框样式
 				inputCompany: '', //公司名称输入框样式
 				inputPhone: '', //联系电话输入框样式
-
+				bannerList: [],//banner广告
 
 				
 			
@@ -211,6 +222,66 @@
 			}
 		},
 		methods: {
+		//获取banner广告
+			getBanners() {
+				Http.get('ads', {
+					source: '3'
+				}).then((res) => {
+					if (res.data.success) {
+						this.bannerList = res.data.data;
+					}
+				})
+			},
+				//广告点击量
+			clickBanner(id) {
+				Http.get('ads_click', {
+					id: id
+				}).then((res) => {
+					if (res.data.success) {
+						console.log(res.data.data)
+					}
+				})
+			},
+			goBanner1(item){
+				let root = this;
+				if (item.type == '1'){
+					uni.navigateTo({
+						url: '../bannerDetail/bannerDetail?url=' + item.url,
+						success(res) {
+							root.clickBanner(item.id);
+						},
+					})
+				}
+			},
+			//点击广告跳转
+			goBanner(bannerList) {
+				let root = this;
+				if (bannerList.type == '1') {
+					uni.navigateTo({
+						url: '../bannerDetail/bannerDetail?url=' + bannerList.url,
+						success(res) {
+							root.clickBanner(bannerList.id);
+						},
+					})
+				} else {
+					//#ifndef H5 || APP-PLUS
+					uni.navigateToMiniProgram({
+						appId: bannerList.app_id,
+						path: bannerList.url,
+						extraData: {
+							foo: 'bar'
+						},
+						envVersion: 'release',
+						success(res) {
+							root.clickBanner(bannerList.id);
+						},
+						fail(res) {
+
+						}
+					})
+					//#endif
+				}
+			},
 			//条件搜索输入框
 			keywordChange: function(e) {
 				this.keyword = e.detail.value

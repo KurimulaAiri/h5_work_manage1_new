@@ -20,7 +20,8 @@
 				//#endif
 			});
 			if (process.env.NODE_ENV === 'development') {
-				uni.setStorageSync('domain', 'https://d.kuaidimao.com');
+				uni.setStorageSync('domain', 'https://www.kuaidimao.com');
+				
 			} else {
 				uni.setStorageSync('domain', 'https://www.kuaidimao.com');
 			}
@@ -91,7 +92,7 @@
 			// uni.setStorageSync('scene', 'bec95dad813127d8030608e2b3eaadef');//测试站账号
 		},
 		onShow: function(options) {
-			console.log('---app---onShow--->options', options);
+			console.log('---app---onShow--->options11111', options);
 			
 			//#ifdef MP-WEIXIN
 			const updateManager = wx.getUpdateManager();
@@ -129,9 +130,14 @@
 			if (uni.getStorageSync('scene') == '1' && options.scene != 1011 && options.scene != 1047) {
 				uni.removeStorageSync('scene');
 			}
+			
+			uni.setStorageSync('showOperating_1', true); //设置提示--管理员页面
+			uni.setStorageSync('showOperating_2', true); //设置提示--套餐说明
 		},
 		onHide: function() {
 			uni.setStorageSync('firstOpen', '1');//关闭时记得重置：是不是重新进来的
+			uni.removeStorageSync('showOperating_1');//关闭时记清：提示--管理员页面
+			uni.removeStorageSync('showOperating_2');//关闭时记清：设置提示--套餐说明
 		},
 		methods: {
 			//是否获取openid
@@ -260,4 +266,10 @@
 		font-family: iconfont;
 		font-size: 25px;
 	}
-</style>
+	.snow-container{
+		height: 100% !important;
+	}
+	.Location_Msg  .pointList{
+		    overflow-x: inherit;
+	}
+</style> 

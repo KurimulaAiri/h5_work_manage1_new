@@ -1,0 +1,75 @@
+
+.policy-chooseExpress {
+	padding: 8rpx 30rpx;
+	position: relative;
+	color: #666;
+}
+.policy-chooseExpress input {
+	border-bottom: 1rpx solid #999;
+}
+.policy-table {
+	width: 100%;
+}
+.policy-row {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	height: 78rpx;
+}
+.policy-cell-full {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	        align-items: center;
+	font-size: 30rpx;
+	vertical-align: middle;
+	-webkit-transition: all 0.1s linear;
+	transition: all 0.1s linear;
+	overflow: hidden;
+	width: 100%;
+}
+.policy-label,
+.policy-cell-full .policy-label {
+	width: 150rpx;
+	font-size: 30rpx;
+	color: #333;
+	-webkit-flex-shrink: 0;
+	        flex-shrink: 0;
+}
+.policy-content-full-2 {
+	-webkit-flex-shrink: 1;
+	        flex-shrink: 1;
+	overflow: hidden;
+	vertical-align: middle;
+	width: 100%;
+	float: right;
+	text-align: center;
+	line-height: 25px;
+	height: 25px;
+	background: #f5f5f5;
+	border-radius: 6px;
+}
+.policy-content-full-2 {
+	width: 100%;
+	display: inline-block;
+	vertical-align: middle;
+}
+.input-width {
+	width: 500rpx;
+	display: inline-block;
+	vertical-align: middle;
+	font-size: 30rpx;
+	line-height: 30rpx;
+	color: #000;
+	text-align: center;
+}
+.checkbox_label {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	margin-left: 50rpx;
+	margin-top: 20rpx;
+}
+

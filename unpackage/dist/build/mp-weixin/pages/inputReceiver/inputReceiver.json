@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "设置收件人信息",
+  "usingComponents": {
+    "simple-address": "/compomets/simple-address/simple-address",
+    "image-cropper": "/compomets/ling-imgcropper/ling-imgcropper",
+    "kps-image-cutter": "/compomets/ksp-image-cutter/ksp-image-cutter"
+  }
+}

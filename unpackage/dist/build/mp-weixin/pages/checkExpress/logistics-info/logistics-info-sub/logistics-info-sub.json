@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "bottom-producer": "/compomets/bottom-producer/bottom-producer"
+  }
+}

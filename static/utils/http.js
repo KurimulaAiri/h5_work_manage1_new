@@ -3,7 +3,8 @@ class Http {
     this.accept = "application/json"
   }
   getToken() {//每次请求都带上token
-    let Token =  uni.getStorageSync('token');
+ let Token =  uni.getStorageSync('kdm_qyb_token');
+	
     return Token || undefined;
   }
   request(type,uri,para) {

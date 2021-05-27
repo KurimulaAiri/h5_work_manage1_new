@@ -85,4 +85,8 @@
 		background: rgba(0, 0, 0, 0.6);
 		visibility: visible;
 	}
+	.initial_box .e-modal .e-modal-container{
+		    width: 680rpx !important;
+			    position: relative;
+	}
 </style>

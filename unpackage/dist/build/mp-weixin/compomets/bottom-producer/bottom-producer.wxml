@@ -1,0 +1,1 @@
+<view><view class="bottom-illustration-wrap"><view class="bottom-illustration-view"><view class="bottom-illustration-line" style="{{'border-top-color:'+(color)+';'}}"></view><view class="bottom-illustration-text" style="{{'background-color:'+(textBgColor)+';'+('color:'+(color)+';')}}">由厦门流通宝科技提供技术服务<view>{{version}}</view></view></view></view></view>

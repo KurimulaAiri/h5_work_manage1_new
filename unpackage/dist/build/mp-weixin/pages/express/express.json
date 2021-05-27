@@ -1,0 +1,14 @@
+{
+  "navigationBarTitleText": "快递猫",
+  "usingComponents": {
+    "normal-mode": "/compomets/normalMode/normalMode",
+    "free-freight-mode": "/compomets/freeFreightMode/freeFreightMode",
+    "concise-mode": "/compomets/conciseMode/conciseMode",
+    "company-mode": "/compomets/companyMode/companyMode",
+    "government-mode": "/compomets/governmentMode/governmentMode",
+    "policy-mode": "/compomets/policyMode/policyMode",
+    "time-picker": "/compomets/timePicker/timePicker",
+    "lxc-count": "/components/lxc-count",
+    "min-popup": "/components/min-popup"
+  }
+}

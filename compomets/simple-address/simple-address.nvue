@@ -362,8 +362,8 @@ export default {
 
 .simple-address__header-text {
 	text-align: center;
-	font-size: $uni-font-size-base;
-	color: #1aad19;
+	font-size: 34rpx;
+	color: #888;
 	line-height: 70rpx;
 	padding-left: 40rpx;
 	padding-right: 40rpx;
@@ -391,6 +391,6 @@ export default {
 	text-align: center;
 	line-height: 70rpx;
 	text-overflow: ellipsis;
-	font-size: 28rpx;
+	font-size: 32rpx;
 }
 </style>

@@ -1,0 +1,207 @@
+
+page {
+	width: 100%;
+	font-family: '微软雅黑';
+	background-color: #eeeeee;
+	padding-bottom: 200rpx;
+}
+.bottom {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	height: 110rpx;
+	width: 100%;
+	background: white;
+	line-height: 120rpx;
+	color: rgb(140, 140, 140);
+	z-index: 100;
+	border-top: 0.02mm solid #e8e8e8;
+}
+.bottom-view {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	width: 100%;
+	text-align: center;
+	-webkit-box-orient: vertical;
+	-webkit-box-direction: normal;
+	-webkit-flex-direction: column;
+	        flex-direction: column;
+	padding: 14rpx 0;
+	height: 82rpx;
+	line-height: 92rpx;
+	-webkit-box-pack: center;
+	-webkit-justify-content: center;
+	        justify-content: center;
+}
+.bottom-view-image {
+	text-align: center;
+	height: 64rpx;
+}
+.bottom-view-image image {
+	width: 56rpx;
+	height: 56rpx;
+}
+.bottom-view-text {
+	height: 30rpx;
+	line-height: 30rpx;
+	font-size: 26rpx;
+}
+.banner image {
+	width: 100%;
+	height: 100%;
+}
+.wrap {
+    width: auto;
+    margin: 0 30rpx;
+    margin-top: 40rpx;
+    font-size: 16px;
+}
+.codeWrap {
+	    width: 80%;
+	    height: 40px;
+	    line-height: 40px;
+	    display: -webkit-box;
+	    display: -webkit-flex;
+	    display: flex;
+	    border-radius: 6px;
+	    border: 1px solid #ccc;
+	    margin-bottom: 18px;
+	    background: white;
+}
+.code {
+	-webkit-flex-shrink: 1;
+	        flex-shrink: 1;
+	width: calc(100% - 8px);
+	height: 40px;
+	line-height: 40px;
+	padding: 0 4px;
+}
+.scan {
+	font-family: iconfont;
+	-webkit-flex-shrink: 0;
+	        flex-shrink: 0;
+	width: 50px;
+	height: 40px;
+	line-height: 40px;
+	text-align: center;
+	font-size: 25px;
+	color: #2882d8;
+}
+.search {
+	width: 100%;
+	height: 40px;
+	line-height: 40px;
+	text-align: center;
+	color: white;
+	background: #2882d8;
+	border-radius: 6px;
+	left: 0;
+	position: static;
+}
+.banner_bottom {
+	position: absolute;
+	bottom: 130rpx;
+	left: 0;
+	width: 100%;
+}
+
+/* 帮助中心 */
+.head{
+  width: 700rpx;
+  height: 160rpx;
+  background: #fff;
+  /* border: 1px solid red; */
+ 
+  border-radius: 20rpx;
+  position: relative;
+  top: -80rpx;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+}
+.head_item{
+  text-align: center;
+  color:#2882d8;
+  font-size: 15px;
+}
+.head_item_box{
+display: -webkit-box;
+display: -webkit-flex;
+display: flex;
+-webkit-justify-content: space-around;
+        justify-content: space-around;
+-webkit-box-align: center;
+-webkit-align-items: center;
+        align-items: center;
+}
+.head_name{
+	    padding: 24rpx;
+	    color:  #000;
+	    font-size: 16px;
+	    font-weight: 700;
+}
+.kf_btn{
+      position: fixed;
+      bottom: 40rpx;
+      left: 50rpx;
+      width: 650rpx;
+      height: 90rpx;
+      line-height: 90rpx;
+      text-align: center;
+      color: white;
+      font-size: 32rpx;
+      border-radius: 50rpx;
+      box-shadow: 0 8rpx 16rpx rgba(80, 168, 255, 0.5);
+      background: -webkit-linear-gradient(left, #2882d8, #50a8ff);
+}
+.question_body{
+  width: 660rpx;
+  height: auto;
+  background: #fff;
+  border-radius: 20rpx;
+  /* border: 1px solid red; */
+  position: relative;
+  top: -60rpx;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  padding: 0 20rpx 0 20rpx;
+  color: grey;
+}
+.question_item{
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+          align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+          justify-content: space-between;
+  padding: 25rpx 20rpx;
+  border-bottom: 1px solid rgb(243, 246, 250);
+  color: #666;
+  font-size: 14px;
+}
+.common{
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+          align-items: center;
+  -webkit-justify-content: space-around;
+          justify-content: space-around;
+}
+button::after {
+  border: none;
+}
+
+
+

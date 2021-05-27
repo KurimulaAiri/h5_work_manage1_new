@@ -7,142 +7,68 @@
 		    }
 		},
 		{
-			"path": "pages/express/express",
-			"style": {
-				"navigationBarTitleText": "快递猫"
+            "path" : "pages/bannerDetail/bannerDetail",
+            "style" : {
+				"navigationBarTitleText": "私人寄件"
+				
+			}
+        },
+		{
+            "path" : "pages/express/pointDisplay",
+            "style" : {
+				"navigationBarTitleText": "寄件点显示设置"
+				
+			}
+        },
+		
+		{
+		    "path" : "pages/Management/Management",
+		    "style" : {
+				"navigationBarTitleText": "管理员"
+				
+			}
+		},
+		
+		
+		{
+		    "path" : "pages/Management/account_info",
+		    "style" : {
+				"navigationBarTitleText": "账号信息"
+				
 			}
 		},
 		{
-		    "path" : "pages/storeInfo/storeInfo",
+		    "path" : "pages/Management/bind_phone",
 		    "style" : {
-				"navigationBarTitleText": "快递猫"
+				"navigationBarTitleText": "绑定手机"
+				
 			}
-		}
-		,
+		},
 		{
-            "path" : "pages/checkExpress/checkExpress",
-            "style" : {
-				"navigationBarTitleText": "包裹",
-				"enablePullDownRefresh": true
+		    "path" : "pages/Management/ChangePassword",
+		    "style" : {
+				"navigationBarTitleText": "修改密码"
+				
 			}
-        }
-        ,{
-            "path" : "pages/inputReceiver/inputReceiver",
-            "style" : {
-				"navigationBarTitleText": "设置收件人信息"
+		},
+		
+		{
+		    "path" : "pages/Management/Package_info",
+		    "style" : {
+				"navigationBarTitleText": "套餐说明"
+				
 			}
-        }
-        ,{
-            "path" : "pages/inputSender/inputSender",
-            "style" : {
-				"navigationBarTitleText": "设置寄件人信息"
-			}
-        }
-        ,{
-            "path" : "pages/senderList/senderList",
-            "style" : {
-				"navigationBarTitleText": "选择寄件人"
-			}
-        }
-        ,{
-            "path" : "pages/receiverList/receiverList",
-            "style" : {
-				"navigationBarTitleText": "选择收件人"
-			}
-        }
-        ,{
-            "path" : "pages/authentication-before/authentication-before",
-            "style" : {
-				"navigationBarTitleText": "实名认证"
-			}
-        }
-        ,{
-            "path" : "pages/authentication-info/authentication-info",
-            "style" : {
-				"navigationBarTitleText": "实名认证"
-			}
-        }
-        ,{
-            "path" : "pages/handleImg/handleImg",
-            "style" : {
-				"navigationBarTitleText": "图片剪切"
-			}
-        }
-        ,{
-            "path" : "pages/checkExpress/express-search/express-search",
-            "style" : {
-				"navigationBarTitleText": "搜索"
-			}
-        }
-        ,{
-            "path" : "pages/checkExpress/search-place/search-place",
-            "style" : {
-				"navigationBarTitleText": "地区搜索"
-			}
-        }
-        ,{
-            "path" : "pages/scanPrint/scanPrint",
-            "style" : {
-				"navigationBarTitleText": "扫码打印"
-			}
-        }
-        ,{
-            "path" : "pages/checkExpress/searchExpress-info/searchExpress-info",
-            "style" : {
-				"navigationBarTitleText": "物流信息"
-			}
-        }
-        ,{
-            "path" : "pages/checkExpress/logistics-info/logistics-info",
-            "style" : {
-				"navigationBarTitleText": "物流信息"
-			}
-        }
-        ,{
-            "path" : "pages/checkExpress/searchPhone-list/searchPhone-list",
-            "style" : {
-				"navigationBarTitleText": "物流查询"
-			}
-        }
-        ,{
-            "path" : "pages/bannerDetail/bannerDetail",
-            "style" : {
-				"navigationBarTitleText": "广告详情"
-			}
-        }
-        ,{
-            "path" : "pages/stamp/stamp",
-            "style" : {
-				"navigationBarTitleText": "邮寄码"
-			}
-        }
-        ,{
-            "path" : "pages/stamp/stamp-complete/stamp-complete",
-            "style" : {
-				"navigationBarTitleText": "邮寄码"
-			}
-        }
-        ,{
-            "path" : "pages/shareReceiver/shareReceiver",
-            "style" : {
-				"navigationBarTitleText": "分享收件人信息"
-			}
-        }
-        ,{
-            "path" : "pages/checkExpress/logistics-info/logistics-info-sub/logistics-info-sub",
-            "style" : {}
-        },{
-			"path": "pages/help/help",
-			"style": {
-				"navigationBarTitleText": "帮助中心"
+		},
+		{
+		    "path" : "pages/Management/Company_info",
+		    "style" : {
+				"navigationBarTitleText": "公司信息"
+				
 			}
 		}
-		,{
-			"path": "pages/help/help_details",
-			"style": {
-				"navigationBarTitleText": "问题详情"
-			}
-		}
+		       
+       
+       
        
     ],
 	    // "tabBar": {

@@ -1,0 +1,1 @@
+<view><web-view src="{{url}}"></web-view><view data-event-opts="{{[['tap',[['returnPoint']]]]}}" class="returnPoint" bindtap="__e"><image class="img" src="../../static/images/back_jjzs.png"></image></view></view>

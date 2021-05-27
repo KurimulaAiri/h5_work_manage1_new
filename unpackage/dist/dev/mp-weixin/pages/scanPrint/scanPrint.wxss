@@ -1,0 +1,92 @@
+
+page {
+	width: 100%;
+	font-family: '微软雅黑';
+	background-color: #dedede;
+	overflow: hidden;
+}
+.listBox {
+	padding-top: 5px;
+	position: absolute;
+	height: 95%;
+	width: 95%;
+	margin: 20rpx;
+	background-color: white;
+	border-radius: 15rpx
+}
+.listBox-topcircle {
+	position: absolute;
+	right: -16rpx;
+	bottom: calc(35% - 10%);
+	width: 32rpx;
+	height: 32rpx;
+	border-radius: 15rpx;
+	background-color: #dedede;
+}
+.listBox-bottomcircle {
+	position: absolute;
+	left: -16rpx;
+	bottom: calc(35% - 10%);
+	width: 32rpx;
+	height: 32rpx;
+	border-radius: 15rpx;
+	background-color: #dedede;
+}
+.scan_code_style {
+	width: 90%;
+	height: 50%;
+	margin: 40rpx
+}
+.lier {
+	border-top: 1rpx dashed #a7aaac;
+	position: absolute;
+	width: 95%;
+	bottom: 0rpx;
+	margin-left: 16rpx;
+	height: 26%;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-box-pack: center;
+	-webkit-justify-content: center;
+	        justify-content: center;
+}
+.title_1 {
+	font-size: 12pt;
+	color: rgb(51, 51, 51);
+	text-align: center
+}
+.title_2 {
+	font-size: 12pt;
+	color: rgb(153, 153, 153);
+	text-align: center;
+	margin-top: 5rpx
+}
+.title_3 {
+	color: rgb(40, 130, 216);
+	font-size: 10pt;
+	text-align: center;
+	width: 90%;
+	background-color: rgba(40, 130, 216, 0.1);
+	padding: 20rpx 15rpx 20rpx 15rpx;
+	margin: 20rpx;
+	border-radius: 15rpx;
+	position: absolute;
+	bottom: 0rpx
+}
+.c_btn {
+	width: 300rpx;
+	height: 90rpx;
+	border-radius: 45rpx;
+	margin-top: 8%;
+	background-color: #3c9afd !important;
+	color: #fff;
+}
+.btn_flex{
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-justify-content: space-around;
+	        justify-content: space-around;
+}
+

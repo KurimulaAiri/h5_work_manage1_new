@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "问题详情",
+  "usingComponents": {
+    "bottom-producer": "/compomets/bottom-producer/bottom-producer"
+  }
+}

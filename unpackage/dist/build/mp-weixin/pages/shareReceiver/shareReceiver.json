@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "分享收件人信息",
+  "usingComponents": {
+    "simple-address": "/compomets/simple-address/simple-address"
+  }
+}

@@ -6,66 +6,181 @@
 */
 <template>
 	<view>
+
+
+		<!--banner广告-->
+		<!--默认头部背景图片-->
+		<view class="wrap-banner" v-if="bannerList.banner.length != 0" :style="[{height: swiperHeight+ 'px'}]">
+			<swiper class="swiper" circular="true" indicator-dots="true" autoplay="true"
+				indicator-active-color="#ffffff" indicator-color="rgba(255, 255, 255, .3)"
+				:style="[{height: swiperHeight+ 'px'}]">
+
+				<!--#ifdef MP-ALIPAY || H5 -->
+				<swiper-item v-for="item in bannerList.banner" :key='item.value'>
+					<!--  <image :src="item.value" class='bgimg' @click="goBanner(item)" :data-url='item.url'></image> -->
+					<img :src="item.value" class='bgimg' @click="goBanner(item)" :data-url='item.url' />
+				</swiper-item>
+				<!--  #endif -->
+			</swiper>
+		</view>
+		<!--banner广告-->
+
+		<!-- 搜索框 -->
 		<view class="wrap-search">
 			<view class='section'>
 				<view class='section-wrap'>
-					<view class='section-wrap-icon'>&#xe6d8;</view>
-					<input class='section-wrap-input' placeholder='请输入寄件点名称' placeholder-class="placeholder" @input='keywordChange'
-					 v-model="keyword"></input>
+
+					<input class='section-wrap-input' placeholder='请输入寄件点名称' placeholder-class="placeholder"
+						@input='keywordChange' confirm-type="search" @confirm="getPointList()"
+						v-model="keyword"></input>
 					<view v-if="keyword.length > 0" class='section-wrap-icon' @tap="keyword =''">&#xe6c6;</view>
+					<view class='section-wrap-icon' style="    font-weight: 600;" @tap='getPointList()'>&#xe6d8;</view>
 				</view>
-				<view class="search-btn" @tap='getPointList()'>搜索</view>
+				<!-- <view class="search-btn" @tap='getPointList()' >搜索</view> -->
+
+			</view>
+			<view style="display: inline-block;vertical-align: bottom;position: relative;">
+				<image class='install_icon' src='../../static/images/install_icon.png' @tap="go_Management"></image>
+				<view class="install_reminder" v-if="adminpop == true">
+					企业管理入口<br>
+					进入管理后台，支持快递公司设置、寄件点管理、云打印机设置等
+					<view class="install_konw" @tap="adminpop = false">
+						我知道了
+					</view>
+				</view>
 			</view>
 		</view>
-	
-		
 
-
-
-
-		<view class="wrap-banner" v-if="bannerList.banner.length != 0">
-				 <swiper class="swiper" circular="true" indicator-dots="true" autoplay="true" indicator-active-color="#ffffff" indicator-color="rgba(255, 255, 255, .3)">
-					<!--#ifdef MP-WEIXIN -->
-					<swiper-item v-for="item in bannerList.banner" :key='item' @click="goBanner1(bannerList)">
-						<image :src="item.value"></image>
-					</swiper-item>
-					<!--  #endif -->
-					<!--#ifdef MP-ALIPAY || H5 -->
-					<swiper-item v-for="item in bannerList.banner" :key='item.value'>
-						<image :src="item.value" @click="goBanner" :data-url='item.value'></image>
-					</swiper-item>
-					<!--  #endif -->
-				</swiper>
+		<!-- 定位--寄件点设置 -->
+		<view class="location-box" v-if="sceneFirst != ''">
+			<image class="location_icon" src='../../static/images/location-icon.png'></image>
+			<view class="location_name" v-if="province != ''">
+				{{province}}{{city}}
 			</view>
-			<!--banner广告-->
-			<!--默认头部背景图片-->
-			<image v-else class='bgimg' src='../../static/images/jjd.png'></image>
+			<view class="location_name" v-else>
+				定位信息错误
+				<image style="width: 32rpx; height: 32rpx;vertical-align: bottom;margin-left: 10rpx;"
+					src='../../static/images/txxxxx.png' @tap="showLocationMsg = true"></image>
+			</view>
+
+			<view class="point_install" @tap="go_pointDisplay">
+				寄件点显示设置 >>
+			</view>
+
+		</view>
+		<!-- 定位错误说明 -->
+		<template>
+			<e-modal :visible.sync="showLocationMsg" @cancel="handleCancel">
+				<view class="Location_Msg">
+					<view class="">
+						定位错误说明 ：<br>
+						定位信息错误，请检查手机是否已打开“定位”功能、企业微信应用是否有“定位/位置”应用权限。
+					</view>
+					<image class="initial_close" src='../../static/images/close.png' @tap='showLocationMsg = false '>
+					</image>
+				</view>
+
+			</e-modal>
+		</template>
+
+		<!-- 定位提醒 -->
+		<template>
+			<e-modal :visible.sync="showLocationReminder" @cancel="handleCancel">
+				<view class="Location_Msg">
+					<view class="Location_Reminder" style="padding-bottom: 20rpx;">
+						定位提醒
+						<image @tap="changeReminder" class='Location_Reminder_icon'
+							:src=" location_notice == 1  ? require('../../static/images/2_btn_6@2x.png') : require('../../static/images/2_btn_5@2x.png') ">
+						</image>
+
+					</view>
+					<image class="location_icon" src='../../static/images/location-icon.png'></image>
+					<view class="location_name">{{province}}{{city}} </view>
+					<view class="location_name" v-if="site_list.length > 0"
+						style="  font-size: 24rpx;color: #777777; margin: 10rpx;margin-left: 60rpx;">
+						以下为最近的寄件点，点击进入寄件 </view>
+
+					<view class="pointList" v-if="site_list.length > 0">
+						<view class="point-item" :class=" item.expired ? 'point-item-no': ''"
+							v-for="(item, index) in site_list" :key='index' @tap='pointChange(item)'>
+
+							<view class="point-dq" v-if="item.expired">
+								<image class='point-dqimg' src="../../static/images/jjd-dq.png"></image>
+							</view>
+							<view class="point-logo">
+								<image class='point-logoimg' :src="item.site_pic_url || logo_url"></image>
+							</view>
+
+
+							<view class="point-name">
+								<view>{{item.site_name}}</view>
+							</view>
+
+							<view class="distance_txt">
+								{{item.distance}}
+							</view>
+						</view>
+					</view>
+					<view v-else style="    text-align: center; margin-bottom: 30rpx;margin-top: 20rpx;">
+
+						该定位无最近寄件点
+						<view class="point_install" @tap="go_pointDisplay"
+							style="position: relative;display: block; margin-top: 10rpx;right: 0; ">
+							（点击查看或设置寄件点显示）
+						</view>
+
+					</view>
+
+
+
+					<image class="initial_close" src='../../static/images/close.png'
+						@tap='showLocationReminder = false '></image>
+				</view>
+
+			</e-modal>
+		</template>
 
 
 
 
 
+		<!-- 寄件点 -->
+		<view class="pointList" v-if="DeliveryPointList.length > 0">
+			<view class="point-item" :class=" item.expired ? 'point-item-no': ''"
+				v-for="(item, index) in DeliveryPointList" :key='index' @tap='pointChange(item)'>
 
-
-
-
-		<view class="pointList">
-			<view class="point-item"   :class=" item.expired ? 'point-item-no': ''" v-for="(item, index) in DeliveryPointList" :key='index' @tap='pointChange(item)'>
-				
 				<view class="point-dq" v-if="item.expired">
 					<image class='point-dqimg' src="../../static/images/jjd-dq.png"></image>
 				</view>
 				<view class="point-logo">
 					<image class='point-logoimg' :src="item.site_pic_url || logo_url"></image>
 				</view>
-				
+
+
 				<view class="point-name">
 					<view>{{item.site_name}}</view>
 				</view>
-				
+
+				<view class="distance_txt" v-if="item.distance">
+					距离您{{item.distance}}
+				</view>
 			</view>
 		</view>
 
+		<view v-if="sceneFirst == ''" style=" text-align:  center; margin-top:  50px;color: #333;">
+			暂无关联账号，请联系管理员添加关联
+		</view>
+		<view v-if="DeliveryPointList == '' && sceneFirst != ''"
+			style=" text-align:  center; margin-top:  50px;color: #333;">
+			该定位无最近寄件点
+			<view class="point_install" @tap="go_pointDisplay"
+				style="position: relative;display: block; margin-top: 10rpx;right: 0; ">
+				（点击查看或设置寄件点显示）
+			</view>
+		</view>
+
+
+		<!-- 关联授权 -->
 		<template>
 			<e-modal :visible.sync="showEmpower" @cancel="handleCancel">
 				<form class="Empower-form">
@@ -80,26 +195,33 @@
 						<radio-group style=" margin-left: 20rpx;">
 
 							<label class="radio" style=" margin-right: 20rpx;" @tap="Edition ='1'">
-								<radio value="1" checked="true" style="transform:scale(0.7);color: rgb(40, 130, 216)" />企业版</label>
+								<radio value="1" checked="true" style="transform:scale(0.7);color: rgb(40, 130, 216)" />
+								企业版
+							</label>
 							<label class="radio" @tap="Edition ='0'">
-								<radio value="2" style="transform:scale(0.7);color: rgb(40, 130, 216)" />通用版</label>
+								<radio value="2" style="transform:scale(0.7);color: rgb(40, 130, 216)" />通用版
+							</label>
 						</radio-group>
 					</view>
 
 					<view class="uni-form-item uni-column" :class="inputUsername">
 						<view class="title"> <text style="color: #e00;">*</text>授权账号</view>
-						<input class="uni-input" placeholder='请输入快递猫账号' placeholder-class="placeholder" v-model="username ">
-						<view v-if="username.length > 0" class='section-wrap-icon' @tap="username =''">&#xe6c6;</view></input>
-							
+						<input class="uni-input" placeholder='请输入快递猫账号' placeholder-class="placeholder"
+							v-model="username ">
+						<view v-if="username.length > 0" class='section-wrap-icon' @tap="username =''">&#xe6c6;</view>
+						</input>
+
 					</view>
 
 					<view class="uni-form-item uni-column" :class="inputPassword">
 						<view class="title"><text style="color: #e00;">*</text>密码</view>
-						<input password class="uni-input" placeholder='请输入密码' placeholder-class="placeholder" v-model="password">
-						<view v-if="password.length > 0" class='section-wrap-icon' @tap="password =''">&#xe6c6;</view></input>
+						<input password class="uni-input" placeholder='请输入密码' placeholder-class="placeholder"
+							v-model="password">
+						<view v-if="password.length > 0" class='section-wrap-icon' @tap="password =''">&#xe6c6;</view>
+						</input>
 
 					</view>
-					<view class="uni-form-item uni-column" :class="inputCompany">
+					<!-- 	<view class="uni-form-item uni-column" :class="inputCompany">
 						<view class="title"><text style="color: #e00;">*</text>公司名称</view>
 						<input class="uni-input" placeholder='请输入公司名称' placeholder-class="placeholder" v-model="company">
 						<view v-if="company.length > 0" class='section-wrap-icon' @tap="company =''">&#xe6c6;</view></input>
@@ -117,16 +239,17 @@
 						<view v-if="invitation.length > 0" class='section-wrap-icon' @tap="invitation =''">&#xe6c6;</view></input>
 
 					</view>
-
+ -->
 					<view class="Empower-phone">
 						如有问题可联系：0592-5735632
 					</view>
 
 					<view class="uni-btn-v">
-						<div class="uni-modal__btn uni-modal__btn_default" style="color: rgb(0, 0, 0);border-right: 1px solid #d5d5d6;"
-						 @tap='formReset()'>
+						<div class="uni-modal__btn uni-modal__btn_default"
+							style="color: rgb(0, 0, 0);border-right: 1px solid #d5d5d6;" @tap='formReset()'>
 							取消</div>
-						<div class="uni-modal__btn uni-modal__btn_primary" style="color: rgb(0, 122, 255);" @tap='formSubmit()'>
+						<div class="uni-modal__btn uni-modal__btn_primary" style="color: rgb(0, 122, 255);"
+							@tap='formSubmit()'>
 							确定</div>
 
 					</view>
@@ -134,7 +257,37 @@
 				</form>
 			</e-modal>
 		</template>
+
+		<!-- 初始弹框--选择关联--直接生成 -->
+		<template>
+			<e-modal :visible.sync="showInitialbox" @cancel="handleCancel" class="initial_box">
+
+				<view class="initial_bg">
+
+					<view class="initial_btns initial_btn1" @tap="get_wx_work_auto_register()">
+						我没有快递猫账号
+						<view class="initial_msg">
+							（点击自动生成账号）
+						</view>
+					</view>
+					<view class="initial_btns initial_btn2" @tap=" showEmpower = true,showInitialbox = false ">
+						我已有快递猫账号
+						<view class="initial_msg">
+							（点击关联已有账号）
+						</view>
+					</view>
+				</view>
+				<image class="initial_close" src='../../static/images/close.png' @tap='showInitialbox = false '></image>
+			</e-modal>
+		</template>
+
+
+
 		<view class="showError" v-if="doShow">{{something}}</view>
+
+
+		<!-- 个人寄件 -->
+		<dragBall></dragBall>
 
 
 	</view>
@@ -142,20 +295,30 @@
 
 <script>
 	import Http from '../../static/utils/http.js';
+	import dragBall from '../../components/geek-cat-dragball/drag_ball.vue'
 	export default {
+
 		onShow: function(options) {
+				//修改高度
+			uni.onWindowResize((res) => {
+			 this.getCurrentSwiperHeight('.bgimg');
+			})
 
 			//#ifdef H5
 
-
 			
+			this.getBanners() //获取banner广告
+
 			uni.removeStorageSync('sceneFirst');
 
 			//企业微信端寄件助手H5设置 打包时在h5的manifest.json配置中进行配置运行的路径/h5_send_work/
-			// uni.setStorageSync('domain', 'https://dev.kuaidimao.com'); //本地调试的
+			// uni.setStorageSync('domain', 'http://d.kuaidimao.com'); //本地调试的
+
 
 			let url = window.location.origin;
-			uni.setStorageSync('domain', url);
+			// uni.setStorageSync('domain', url);
+
+			//存openid
 			let openId = window.location.href.indexOf('openid=') === -1;
 			if (openId) {
 				return;
@@ -163,42 +326,58 @@
 				let openid = window.location.href.split('openid=')[1].split('&')[0];
 				uni.setStorageSync('openid', openid);
 			}
-			if (window.location.href.indexOf('state=') === -1 ) {
+			//存is_admin
+			if (window.location.href.indexOf('is_admin=') === -1) {
+				return
+			} else {
+				let is_admin = window.location.href.split('is_admin=')[1].split('&')[0];
+				uni.setStorageSync('is_admin', is_admin);
+
+			}
+			if (window.location.href.indexOf('state=') === -1) {
 				return
 			} else {
 				let state = window.location.href.split('state=')[1].split('#')[0];
-				if (uni.getStorageSync('sceneFirst')) {
-					this.getPointList() //获取初始列表
+				uni.setStorageSync('sceneFirst', state)
+				if (uni.getStorageSync('sceneFirst') == '') {
+					if (uni.getStorageSync('is_admin') == '1') {
+						this.showInitialbox = true
+					}
 					return
-				}else{
-					uni.setStorageSync('sceneFirst', state)
+				} else {
+					this.getLocation() // 获取定位信息
 				}
+
 			}
-			if (uni.getStorageSync('sceneFirst')) {
-				this.getPointList() //获取初始列表
-			} else {
-				this.showEmpower = true
-				return
-			}
+			this.sceneFirst = uni.getStorageSync('sceneFirst')
 			// //企业微信端寄件助手H5设置
+			console.log('打印传入参数', uni.getStorageSync('openid'), uni.getStorageSync('is_admin'), uni.getStorageSync(
+				'sceneFirst'))
+
+
 			//#endif
 
 			// if (this.once) {
 			// 	//设置初始化参数
 			// 	this.setFormData();
 			// }
-			this.getBanners()//获取banner广告
+		
 			
-			
+
+
 		},
+
+
+
 
 		data() {
 			return {
+				sceneFirst: "", //有没有关联账号
 				keyword: "",
 				logo_url: require('../../static/images/jjd-icon.png'), //默认logo
 				DeliveryPointList: [],
-				showEmpower: false,
-				Edition: '1', //版本来源 1企业版 2通用版
+				showEmpower: false, //授权关联
+				Edition: '1', //关联版本来源 1企业版 2通用版
 				username: '', //授权账号
 				password: '', //密码
 				company: '', //公司名称
@@ -211,28 +390,111 @@
 				inputPassword: '', //密码输入框样式
 				inputCompany: '', //公司名称输入框样式
 				inputPhone: '', //联系电话输入框样式
-				bannerList: [],//banner广告
+				bannerList: [], //banner广告
 
-				
-			
+				showInitialbox: false, //授权关联
+				showLocationMsg: false, //定位错误说明
+				showLocationReminder: false, //定位提醒
+
+
+				//定位
+				province: '', //省
+				city: '', //市
+				location_notice: ' ', //定位提醒，1提醒，0不提醒
+				adminpop: ' ', //管理员弹窗
+				site_list: '', //定位点提示展示的寄件点列表
+				lat: '', //当前位置的纬度
+				lng: '', //当前位置的经度
+
+				swiperHeight: '', //滑动高度
+
+
+
+
 
 
 
 
 			}
 		},
+		components: {
+			dragBall
+		},
 		methods: {
-		//获取banner广告
+			// 获取内容高度
+			getCurrentSwiperHeight(element) {
+				setTimeout(() => {
+					let query = uni.createSelectorQuery().in(this);
+					query.select(element).boundingClientRect();
+					query.exec((res) => {
+						if (!res) { //如果没获取到，再调一次
+							this.getCurrentSwiperHeight();
+						} else {
+							this.swiperHeight = res[0].height;
+						}
+					})
+				}, 200)
+			},
+
+
+			getLocation() {
+
+				let root = this;
+				uni.showLoading({
+					title: '加载中'
+				});
+				let doLocation = ''
+				uni.getLocation({
+					type: 'gcj02',
+					success: function(res) {
+						console.log('当前位置的经度：' + res.longitude);
+						console.log('当前位置的纬度：' + res.latitude);
+						root.lng = res.longitude //当前位置的经度
+						root.lat = res.latitude //当前位置的纬度
+						setTimeout(function() {
+							root.getlocation_reminder()
+							uni.hideLoading();
+						}, 500);
+
+					},
+					fail: function(res) {
+						setTimeout(function() {
+							root.getlocation_reminder()
+							uni.hideLoading();
+						}, 500);
+						console.log("获取经纬度失败", res)
+						uni.showToast({
+							title: '获取位置失败',
+							icon: 'none',
+							duration: 2000
+						});
+					}
+				});
+
+				// console.log('没进入');
+
+
+				// setTimeout(function() {
+				// 	root.getlocation_reminder()
+				// 	// uni.hideLoading();
+				// }, 500);
+
+			},
+
+			//获取banner广告
 			getBanners() {
+
 				Http.get('ads', {
-					source: '3'
+					source: '3',
+					position: '1',
 				}).then((res) => {
 					if (res.data.success) {
 						this.bannerList = res.data.data;
+						this.getCurrentSwiperHeight('.bgimg');
 					}
 				})
 			},
-				//广告点击量
+			//广告点击量
 			clickBanner(id) {
 				Http.get('ads_click', {
 					id: id
@@ -242,62 +504,40 @@
 					}
 				})
 			},
-			goBanner1(item){
-				let root = this;
-				if (item.type == '1'){
+			goBanner(item) {
+
+				if (item.type == '1') {
 					uni.navigateTo({
 						url: '../bannerDetail/bannerDetail?url=' + item.url,
 						success(res) {
-							root.clickBanner(item.id);
+							this.clickBanner(item.id);
 						},
 					})
 				}
 			},
-			//点击广告跳转
-			goBanner(bannerList) {
-				let root = this;
-				if (bannerList.type == '1') {
-					uni.navigateTo({
-						url: '../bannerDetail/bannerDetail?url=' + bannerList.url,
-						success(res) {
-							root.clickBanner(bannerList.id);
-						},
-					})
-				} else {
-					//#ifndef H5 || APP-PLUS
-					uni.navigateToMiniProgram({
-						appId: bannerList.app_id,
-						path: bannerList.url,
-						extraData: {
-							foo: 'bar'
-						},
-						envVersion: 'release',
-						success(res) {
-							root.clickBanner(bannerList.id);
-						},
-						fail(res) {
 
-						}
-					})
-					//#endif
-				}
-			},
+
 			//条件搜索输入框
 			keywordChange: function(e) {
 				this.keyword = e.detail.value
 				console.log('this.keyword', this.keyword)
 			},
-			//条件搜索
+			//条件搜索-寄件点列表
 			getPointList: function() {
 				console.log('search.keyword', this.keyword)
 				Http.get('sender_site_list', {
 					state: uni.getStorageSync('sceneFirst'),
-					keyword:this.keyword
+					keyword: this.keyword,
+					openid: uni.getStorageSync('openid'),
+					province: this.province,
+					city: this.city,
+					lat: this.lat,
+					lng: this.lng,
 				}).then((res) => {
 					if (res.data.success) {
-					   
-					   this.DeliveryPointList = res.data.data
-					   console.log('寄件点列表', this.DeliveryPointList)
+
+						this.DeliveryPointList = res.data.data
+						console.log('寄件点列表', this.DeliveryPointList)
 					} else {
 						uni.showModal({
 							title: '提示',
@@ -308,15 +548,18 @@
 			},
 			//寄件点跳转
 			pointChange: function(e) {
-				if(e.expired){
-				  return	
-				}else{
+				if (e.expired) {
+					return
+				} else {
 					uni.setStorageSync('scene', e.p_uuid)
 					console.log('寄件点参数--------', e.p_uuid)
 					console.log('存储寄件点参数-----', uni.getStorageSync('scene'))
-					uni.redirectTo({
-						url: '../express/express'
-					})
+					// uni.redirectTo({
+					// 	url: '../express/express'
+					// })
+
+					window.location.href =
+						`${uni.getStorageSync('domain')}/h5_send_work/#/pages/express/express?state=${e.p_uuid}&sceneFirst=${uni.getStorageSync('sceneFirst')}&is_admin=${uni.getStorageSync('is_admin')}&openid=${uni.getStorageSync('openid')}`;
 				}
 			},
 			//发送授权信息
@@ -326,36 +569,37 @@
 					return;
 				}
 				var para = {
-					openid:uni.getStorageSync('openid'),
+					openid: uni.getStorageSync('openid'),
 					user_login: root.username,
 					password: root.password,
-					company_name: root.company,
-					mobile: root.phone,
-					code: root.invitation,
+					// company_name: root.company,
+					// mobile: root.phone,
+					// code: root.invitation,
 					is_ent: root.Edition
 
 				}
 				console.log('授权信息传递', para)
 				Http.post('bind_company_wc_app', para).then((res) => {
 					if (res.data.success) {
-					 console.log('正确信息',res.data.message);
-					 uni.showModal({
-					 	title: '提示',
-					 	content: '授权成功',
-					 })
-					 uni.setStorageSync('sceneFirst', res.data.data.state)
-					 this.getPointList() //获取初始列表
-					 this.showEmpower = false
+						console.log('正确信息', res.data.message);
+						uni.showModal({
+							title: '提示',
+							content: '授权成功',
+						})
+						uni.setStorageSync('sceneFirst', res.data.data.state)
+						this.getLocation() // 获取定位信息
+						this.getPointList() //获取初始列表
+						this.showEmpower = false
 					} else {
-						console.log('错误信息',res.data.message);
+						console.log('错误信息', res.data.message);
 						uni.showModal({
 							title: '提示',
 							content: res.data.message,
 						})
-						
+
 					}
-				}).catch(() => { });
-			
+				}).catch(() => {});
+
 
 
 
@@ -363,8 +607,9 @@
 			formReset: function(e) {
 				console.log('清空数据')
 				this.showEmpower = false
+				this.showInitialbox = true
 			},
-			
+
 
 			//检查各个输入框不为空、正则判断
 			checkInputData() {
@@ -386,33 +631,33 @@
 				} else {
 					this.inputPassword = '';
 				}
-				//公司名称验证
-				if (root.company == '' || root.company == null) {
-					this.showSomething('请先输入公司名称');
-					this.inputCompany = 'active';
-					return false;
-				} else {
-					this.inputCompany = '';
-				}
+				// //公司名称验证
+				// if (root.company == '' || root.company == null) {
+				// 	this.showSomething('请先输入公司名称');
+				// 	this.inputCompany = 'active';
+				// 	return false;
+				// } else {
+				// 	this.inputCompany = '';
+				// }
 
-				//联系电话验证
-				console.log('phone', root.phone);
-				console.log('tel', root.phone);
-				if ((root.phone == '' || root.phone == null)) {
-					this.showSomething('请先输入联系电话');
-					this.inputPhone = 'active';
-					return false;
-				}
-				// 手机正则 /^1[3456789]\d{9}$/ 固话正则 /^(\d3,4|\d{3,4}-)?\d{7,8}$/
-				if (root.phone != '' && root.phone != null) {
-					if ((root.phone).match(/^1[3456789]\d{9}$/) || (root.phone).match(/^(\d3,4|\d{3,4}-)?\d{7,8}$/)) {
-						this.inputPhone = '';
-					} else {
-						this.showSomething('错误的联系电话');
-						this.inputPhone = 'active';
-						return false;
-					}
-				}
+				// //联系电话验证
+				// console.log('phone', root.phone);
+				// console.log('tel', root.phone);
+				// if ((root.phone == '' || root.phone == null)) {
+				// 	this.showSomething('请先输入联系电话');
+				// 	this.inputPhone = 'active';
+				// 	return false;
+				// }
+				// // 手机正则 /^1[3456789]\d{9}$/ 固话正则 /^(\d3,4|\d{3,4}-)?\d{7,8}$/
+				// if (root.phone != '' && root.phone != null) {
+				// 	if ((root.phone).match(/^1[3456789]\d{9}$/) || (root.phone).match(/^(\d3,4|\d{3,4}-)?\d{7,8}$/)) {
+				// 		this.inputPhone = '';
+				// 	} else {
+				// 		this.showSomething('错误的联系电话');
+				// 		this.inputPhone = 'active';
+				// 		return false;
+				// 	}
+				// }
 
 
 
@@ -431,6 +676,128 @@
 
 
 
+			//修改定位提示
+			changeReminder() {
+				if (this.location_notice == 0) {
+					this.location_notice = 1
+				} else {
+					this.location_notice = 0
+				}
+				Http.post('wx_work_user_config', {
+					openid: uni.getStorageSync('openid'),
+					location_notice: this.location_notice,
+				}).then((res) => {
+					if (res.data.success) {
+						console.log(res.data.data.location_notice)
+
+						uni.showToast({
+							title: this.location_notice == 1 ? '定位提醒已开启' : '定位提醒已关闭',
+							icon: 'none',
+							duration: 2000
+						});
+					}
+				})
+
+
+			},
+
+			//获取微信定位接口
+			getlocation_reminder(longitude, latitude) {
+				Http.get('location_reminder', {
+					openid: uni.getStorageSync('openid'),
+					lat: this.lat,
+					lng: this.lng,
+					state: uni.getStorageSync('sceneFirst'),
+					is_admin: uni.getStorageSync('is_admin'),
+				}).then((res) => {
+					if (res.data.success) {
+						if (res.data.data.address.province != null || res.data.data.address.province != '') {
+							this.province = res.data.data.address.province //省
+							this.city = res.data.data.address.city //市
+						}
+
+						this.location_notice = res.data.data.location_notice, //是否开启定位提醒
+							this.adminpop = res.data.data.pop, //管理员弹窗
+							this.site_list = res.data.data.site_list //定位点提示展示的寄件点列表
+						uni.setStorageSync('kdm_qyb_token', res.data.data.token);
+						uni.setStorageSync('is_ent', res.data.data.is_ent);
+						if (this.location_notice == 1) {
+							this.showLocationReminder = true
+						}
+					}
+					this.getPointList()
+
+
+
+				})
+			},
+			//寄件点显示设置
+			go_pointDisplay() {
+				uni.navigateTo({
+					url: '../express/pointDisplay',
+				})
+			},
+
+			//去管理员页面
+			go_Management() {
+				if (uni.getStorageSync('is_admin') == 1) {
+					uni.navigateTo({
+						url: '../Management/Management',
+					})
+				} else {
+					uni.showToast({
+						title: '无管理员权限不可进入',
+						icon: 'none',
+						duration: 2000
+					})
+				}
+			},
+
+			//（点击自动生成账号）
+			get_wx_work_auto_register() {
+				var root = this
+				Http.get('wx_work_auto_register', {
+					openid: uni.getStorageSync('openid'),
+				}).then((res) => {
+					if (res.data.success) {
+						console.log('正确信息', res.data.message);
+						uni.showModal({
+							title: '提示',
+							content: '生成账号成功',
+						})
+						uni.setStorageSync('sceneFirst', res.data.data.state)
+						this.sceneFirst = uni.getStorageSync('sceneFirst')
+						this.getLocation() // 获取定位信息
+						this.getPointList() //获取初始列表
+						this.showEmpower = false
+						this.showInitialbox = false
+					} else {
+						console.log('错误信息', res.data.message);
+						uni.showModal({
+							title: '提示',
+							content: res.data.message,
+							confirmText: '去关联',
+							success: function(res) {
+								if (res.confirm) {
+									console.log('用户点击确定');
+									root.showInitialbox = false
+									root.showEmpower = true
+								} else if (res.cancel) {
+									console.log('用户点击取消');
+								}
+							}
+						})
+
+					}
+
+
+
+				})
+
+
+			}
+
+
 
 		}
 	}
@@ -442,36 +809,47 @@
 		width: 100%;
 		height: 100%;
 		font-family: '微软雅黑';
-		background-color: #eee;
-		    overflow-x: hidden;
+		background-color: #fff;
+		overflow-x: hidden;
 	}
 
 	.wrap-search {
 		width: 100%;
-		height: 60px;
-		padding: 0 15px;
-		background-image: linear-gradient(0deg,
-			#209df1 0%,
-			#2490e5 50%,
-			#2882d8 100%),
-			linear-gradient(#2882d8,
-			#2882d8);
-		background-blend-mode: normal,
-			normal;
+		height: 120rpx;
+		background: #fff;
+		border-radius: 20rpx 20rpx 0px 0px;
+		z-index: 9;
+		position: relative;
+		top: -20rpx;
+		padding-bottom: 10rpx;
 	}
 
 
 
 	.section {
-		width: calc(100% - 30px);
-
+		width: 570rpx;
+		border: solid 1px #cccccc;
 		display: flex;
-		height: 40px;
-		line-height: 40px;
+		height: 80rpx;
+		line-height: 80rpx;
 		justify-content: space-between;
 		font-size: 16px;
-		padding-top: 6px;
 		color: #ffffff;
+		border-radius: 20rpx;
+		display: inline-block;
+		margin: 40rpx 0 0 25rpx;
+		padding-left: 30rpx;
+		
+	}
+
+	.install_icon {
+		display: inline-block;
+		width: 84rpx;
+		height: 84rpx;
+		bottom: -6rpx;
+		padding-left: 20rpx;
+
+
 	}
 
 
@@ -486,8 +864,7 @@
 		border: 1px solid #ffffff;
 		flex-shrink: 1;
 		display: flex;
-		width: calc(100% - 52px);
-		height: 94%;
+		height: 93%;
 		background-color: #ffffff;
 	}
 
@@ -500,18 +877,18 @@
 	.section-wrap-icon {
 		font-family: iconfont;
 		flex-shrink: 0;
-		width: 25px;
+		width: 40rpx;
 		height: 100%;
 		padding-left: 6px;
-		padding-right: 2px;
-		font-size: 22px;
+		padding-right: 6px;
+		font-size: 20px;
 		color: #bbb;
 		vertical-align: middle;
 	}
 
 	.section-wrap-input {
 		flex-shrink: 1;
-		width: 100%;
+		width: 540rpx;
 		height: 100%;
 		vertical-align: middle;
 		color: #666666;
@@ -543,45 +920,59 @@
 
 	.wrap-banner {
 		position: relative;
-		height: 280rpx;
-		padding: 10px;
+		/* height: 300rpx; */
+		/* 	padding: 10px; */
 	}
 
 	.bgimg {
 		width: 100%;
-		height: 100%;
+		height: auto;
 	}
 
 	.pointList {
 		display: flex;
 		flex-wrap: wrap;
-		padding: 0 10px;
+		padding: 0 25rpx;
 		justify-content: space-between;
-		    overflow-x: hidden;
+		overflow-x: hidden;
 	}
 
 	.point-item {
 		width: 335rpx;
 		height: 120rpx;
 		line-height: 120rpx;
-		background-color: #ffffff;
+		background-color: #f4f4f4;
 		border-radius: 10px;
 		margin-bottom: 10px;
 		position: relative;
-		
-		
+
+
 	}
-	.point-item-no  .point-logoimg,.point-item-no  .point-name{
+
+	.point-item-no .point-logoimg,
+	.point-item-no .point-name {
 		opacity: 0.5;
 	}
-	.point-dqimg{
+
+	.point-dqimg {
 		width: 90rpx;
 		height: 90rpx;
 		position: absolute;
 		right: 0;
 		opacity: 1;
-		z-index: 99;
+		z-index: 8;
 	}
+
+	.distance_txt {
+		position: absolute;
+		z-index: 5;
+		font-size: 20rpx;
+		line-height: 20rpx;
+		bottom: 12rpx;
+		right: 12rpx;
+		color: #999999;
+	}
+
 	.point-logo {
 		width: 64rpx;
 		height: 64rpx;
@@ -603,12 +994,16 @@
 	.point-name {
 		display: inline-block;
 		vertical-align: top;
-		font-size: 30rpx;
+		font-size: 24rpx;
 		color: #666666;
 		width: 220rpx;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+	}
+
+	.Location_Msg .point-name {
+		width: 330rpx;
 	}
 
 	.showError {
@@ -643,12 +1038,14 @@
 	.Empower-form .uni-form-item.active .uni-input {
 		border: 1px solid #e00;
 	}
-    .Empower-form .uni-form-item  .section-wrap-icon{
+
+	.Empower-form .uni-form-item .section-wrap-icon {
 		position: absolute;
-		    right: 124rpx;
-			    font-size: 18px;
-				    height: auto;
+		right: 124rpx;
+		font-size: 18px;
+		height: auto;
 	}
+
 	.Empower-form .uni-form-item .uni-input {
 		height: 68rpx;
 		line-height: 68rpx;
@@ -697,6 +1094,156 @@
 		display: flex;
 
 		color: #333;
-		margin-bottom: 0;
+
+
+	}
+
+	.location-box {
+
+		position: relative;
+		margin-bottom: 30rpx;
+	}
+
+	.location_icon {
+		width: 30rpx;
+		height: 32rpx;
+		display: inline-block;
+		margin-left: 25rpx;
+		vertical-align: middle;
+	}
+
+	.location_name {
+		font-size: 26rpx;
+		color: #999999;
+		display: inline-block;
+		margin-left: 8rpx;
+	}
+
+	.point_install {
+		color: #2882d8;
+		font-size: 26rpx;
+		display: inline-block;
+		position: absolute;
+		top: 5px;
+		right: 10px;
+	}
+
+	.initial_box .initial_bg {
+		width: 680rpx;
+		height: 600rpx;
+		background: url(../../static/images/initial_bg.png) center no-repeat;
+		background-size: 100% 100%;
+		text-align: center;
+		position: relative;
+	}
+
+	.initial_btns {
+		width: 520rpx;
+		height: 130rpx;
+		background-color: #2882d8;
+		border-radius: 20rpx;
+		margin: 0 auto;
+		position: relative;
+		color: #ffffff;
+		font-size: 30rpx;
+		line-height: 80rpx;
+	}
+
+	.initial_btn1 {
+
+		top: 220rpx;
+	}
+
+	.initial_btn2 {
+		top: 270rpx;
+	}
+
+	.initial_msg {
+		color: #ffffff;
+		opacity: 0.5;
+		font-size: 24rpx;
+		line-height: 20rpx;
+	}
+
+	.initial_close {
+		width: 70rpx;
+		height: 70rpx;
+		position: absolute;
+		bottom: -100rpx;
+		left: 305rpx;
+	}
+
+	.install_reminder {
+		position: absolute;
+		background-color: rgba(0, 0, 0, 1);
+		color: #ffffff;
+		font-size: 26rpx;
+		width: 430rpx;
+		left: -330rpx;
+		top: 110rpx;
+		padding: 15rpx;
+		box-sizing: border-box;
+		text-align: left;
+		border-radius: 10rpx;
+		z-index: 9;
+	}
+
+	.install_reminder:after {
+		content: "";
+		display: block;
+		width: 0px;
+		height: 0px;
+		border: 16rpx solid transparent;
+		border-bottom-color: rgba(0, 0, 0, 1);
+		position: absolute;
+		top: -30rpx;
+		left: 87%;
+
+	}
+
+	.install_konw {
+		background-color: #FFFFFF;
+		color: #2882d8;
+		width: 130rpx;
+		text-align: center;
+		float: right;
+		margin-top: 12rpx;
+		height: 50rpx;
+		line-height: 50rpx;
+		border-radius: 10rpx;
+	}
+
+	.Location_Msg {
+		color: #333;
+		padding: 30rpx;
+		font-size: 32rpx;
+		position: relative;
+	}
+
+	.Location_Msg .initial_close {
+		left: 45%;
+	}
+
+	.Location_Msg .point-logo {
+		margin: 20rpx 20rpx;
+	}
+
+	.Location_Msg .point-item {
+		width: 100%;
+		height: 100rpx;
+		line-height: 100rpx;
+	}
+
+	.Location_Reminder {
+		color: #333;
+		padding-left: 30rpx;
+		font-size: 30rpx;
+	}
+
+	.Location_Reminder_icon {
+		width: 68rpx;
+		height: 40rpx;
+		vertical-align: bottom;
+		margin-left: 20rpx;
 	}
 </style>

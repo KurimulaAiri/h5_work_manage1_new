@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "物流信息",
+  "usingComponents": {
+    "bottom-producer": "/compomets/bottom-producer/bottom-producer"
+  }
+}

@@ -451,6 +451,7 @@
 					let query = uni.createSelectorQuery().in(this);
 					query.select(element).boundingClientRect();
 					query.exec((res) => {
+						console.log('res--->', res);
 						if (!res) { //如果没获取到，再调一次
 							this.getCurrentSwiperHeight();
 						} else {
@@ -514,7 +515,9 @@
 				}).then((res) => {
 					if (res.data.success) {
 						this.bannerList = res.data.data;
-						this.getCurrentSwiperHeight('.bgimg');
+						if(this.bannerList && this.bannerList.banner.length > 0){
+							this.getCurrentSwiperHeight('.bgimg');
+						}
 					}
 				})
 			},

@@ -10,6 +10,9 @@
 				<view class="form-cell-tit"><text style="color: #e00;">*</text>验证码:</view>
 				<input class="form-input " placeholder="请输入验证码" v-model="mobile_code"  />
 				<view v-if="mobile_code.length > 0" class='section-wrap-icon' @tap="mobile_code =''">&#xe6c6;</view>
+				<view class="account_ts">
+					绑定手机后，可通过手机号码登录快递猫账号。
+				</view>
 				<button  class="Code_btn" :loading="loadCode" :disabled="code_disabled"  @click="goCode()">
 					{{codeTime}}
 				</button >
@@ -247,8 +250,8 @@
 			height: 50rpx;
 			background: rgba(40, 130, 216, 0.1);
 			text-align: center;
-				color: #2882d8;
-				border-radius: 10rpx;
+			color: #2882d8;
+			border-radius: 10rpx;
 			text-align: center;
 			margin:  0 auto;
 			font-size: 28rpx;
@@ -294,6 +297,19 @@
 			line-height: 80rpx;
 			font-weight: bold;
 			margin-bottom: 40rpx;
-			margin-top: 60rpx;
+			margin-top: 100rpx;
+	}
+	.account_ts {
+		/* width: 120rpx; */
+		height: 45rpx;
+		background: rgba(40, 130, 216, 0.1);
+		text-align: center;
+		border-radius: 10rpx;
+		font-size: 24rpx;
+		font-weight: normal;
+		font-stretch: normal;
+		line-height: 45rpx;
+		color: #2882d8;
+		margin-top: 20rpx;
 	}
 </style>

@@ -10,7 +10,7 @@
 
 		<!--banner广告-->
 		<!--默认头部背景图片-->
-		<view class="wrap-banner" v-if="bannerList.banner.length != 0" :style="[{height: swiperHeight+ 'px'}]">
+		<view class="wrap-banner" v-if="bannerList.banner && bannerList.banner.length != 0" :style="[{height: swiperHeight+ 'px'}]">
 			<swiper class="swiper" circular="true" indicator-dots="true" autoplay="true"
 				indicator-active-color="#ffffff" indicator-color="rgba(255, 255, 255, .3)"
 				:style="[{height: swiperHeight+ 'px'}]">
@@ -288,6 +288,11 @@
 
 		<!-- 个人寄件 -->
 		<dragBall></dragBall>
+		
+		<view class="bottom-box">
+			<view :class='index0' @click.stop="selectHeader(0)">问题反馈</view>
+			<view :class='index1' @click.stop="selectHeader(1)">我的包裹</view>
+		</view>
 
 
 	</view>
@@ -372,6 +377,9 @@
 
 		data() {
 			return {
+				index0: 'bottom-box-left bottom-box-select',
+				index1: 'bottom-box-right',
+				
 				sceneFirst: "", //有没有关联账号
 				keyword: "",
 				logo_url: require('../../static/images/jjd-icon.png'), //默认logo
@@ -421,6 +429,22 @@
 			dragBall
 		},
 		methods: {
+			//顶部菜单选择 0 问题反馈 1 我的包裹
+			selectHeader(num) {
+				if (num == 0) {
+					this.index0 = 'bottom-box-left bottom-box-select';
+					this.index1 = 'bottom-box-right';
+					uni.navigateTo({
+						url: './questionnaire'
+					})
+				}
+				if (num == 1) {
+					this.index0 = 'bottom-box-left';
+					this.index1 = 'bottom-box-right bottom-box-select';
+					window.location.href =
+						`${uni.getStorageSync('domain')}/h5_send_work/#/pages/checkExpress/checkExpress?&openid=${uni.getStorageSync('openid')}`;
+				}
+			},
 			// 获取内容高度
 			getCurrentSwiperHeight(element) {
 				setTimeout(() => {
@@ -755,6 +779,9 @@
 
 			//（点击自动生成账号）
 			get_wx_work_auto_register() {
+				uni.navigateTo({
+					url: '/pages/Management/account_info',
+				})
 				var root = this
 				Http.get('wx_work_auto_register', {
 					openid: uni.getStorageSync('openid'),
@@ -767,10 +794,14 @@
 						})
 						uni.setStorageSync('sceneFirst', res.data.data.state)
 						this.sceneFirst = uni.getStorageSync('sceneFirst')
-						this.getLocation() // 获取定位信息
-						this.getPointList() //获取初始列表
+						// this.getLocation() // 获取定位信息
+						// this.getPointList() //获取初始列表
 						this.showEmpower = false
 						this.showInitialbox = false
+						
+						uni.navigateTo({
+							url: '/pages/Management/account_info',
+						})
 					} else {
 						console.log('错误信息', res.data.message);
 						uni.showModal({
@@ -789,11 +820,7 @@
 						})
 
 					}
-
-
-
 				})
-
 
 			}
 
@@ -1245,5 +1272,48 @@
 		height: 40rpx;
 		vertical-align: bottom;
 		margin-left: 20rpx;
+	}
+	
+	.bottom-box {
+		position: fixed;
+		bottom: 30px;
+		display: flex;
+		justify-content: center;
+		width: 100%;
+		height: 28px;
+		background: white;
+		padding-top: 5px;
+		padding-bottom: 5px;
+	}
+	
+	.bottom-box-left {
+		min-width: 150px;
+		line-height: 28px;
+		text-align: center;
+		color: #2882d8;
+		border-top: 1rpx solid #2882d8;
+		border-left: 1rpx solid #2882d8;
+		border-bottom: 1rpx solid #2882d8;
+		border-top-left-radius: 4px;
+		border-bottom-left-radius: 4px;
+	}
+	
+	.bottom-box-right {
+		min-width: 150px;
+		line-height: 28px;
+		text-align: center;
+		color: #2882d8;
+		border-top: 1rpx solid #2882d8;
+		border-right: 1rpx solid #2882d8;
+		border-bottom: 1rpx solid #2882d8;
+		border-top-right-radius: 4px;
+		border-bottom-right-radius: 4px;
+	}
+	.bottom-box-select {
+		background: #2882d8;
+		color: white;
+		border-top: 1rpx solid #2882d8;
+		border-left: 1rpx solid #2882d8;
+		border-bottom: 1rpx solid #2882d8;
 	}
 </style>

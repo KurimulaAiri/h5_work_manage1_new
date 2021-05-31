@@ -7,6 +7,12 @@
 		    }
 		},
 		{
+		    "path" : "pages/express/questionnaire",
+		    "style": {
+		    	"navigationBarTitleText": "问题反馈"
+		    }
+		},
+		{
             "path" : "pages/bannerDetail/bannerDetail",
             "style" : {
 				"navigationBarTitleText": "私人寄件"
@@ -70,6 +76,15 @@
        
        
        
+        ,{
+            "path" : "pages/express/questionnaire",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "",
+                "enablePullDownRefresh": false
+            }
+            
+        }
     ],
 	    // "tabBar": {
 	    //     "color": "#7A7E83",

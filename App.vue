@@ -20,10 +20,10 @@
 				//#endif
 			});
 			if (process.env.NODE_ENV === 'development') {
-				uni.setStorageSync('domain', 'https://www.kuaidimao.com');
+				uni.setStorageSync('domain', 'https://d.kuaidimao.com');
 				
 			} else {
-				uni.setStorageSync('domain', 'https://www.kuaidimao.com');
+				uni.setStorageSync('domain', 'https://d.kuaidimao.com');
 			}
 			uni.hideLoading();
 

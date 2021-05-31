@@ -9,10 +9,10 @@
 			</view>
 			<view class="account_msg">
 				<view >账号：{{userInfo.user_login}}</view>
-				<view class="account_btn"  @tap="copy()">
+				<view class="account_btn" @tap="copy()">
 					复制
 				</view>
-				<view class="account_ts"  v-if="!set_password">
+				<view class="account_ts" v-if="!set_password">
 					默认密码：123456，请及时修改密码！
 				</view>
 			</view>
@@ -20,7 +20,7 @@
 		</view>
 		<!-- 页面跳转 -->
 		<view class="info" >
-			<view class="form-cell" @tap="go_bind_phone()" v-if="!bind_mobile" >
+			<view class="form-cell" @tap="go_bind_phone()" v-if="!bind_mobile">
 				绑定手机
 				<image class="right_icon" src="../../static/images/right_icon.png" mode=""></image>
 			</view>
@@ -33,6 +33,56 @@
 		<view class="set_button" @tap="showEmpower = true">
 			切换账号
 		</view>
+		
+		<view class="explain" v-if="!explainShow && remind == '0'">
+			<view class="tip">
+				企业版初始化设置说明
+				<view class="no_reminders" @tap="dono_reminders()">
+					不再提醒
+				</view>
+			</view>
+			<view style="font-size: 14px;">1、复制以下地址</view>
+			<view class="copy">
+				<view class="copy_url">{{ copyMsg }}</view>
+				<image @tap="copy1()" class="copy_btn" src="../../static/images/copy_but.png"></image>
+			</view>
+			<view style="font-size: 14px;">2、点击企业微信登录，企业微信管理员扫码登录</view>
+			<view style="text-align: center; margin-top: 10rpx;">
+				<image src="../../static/images/image1111.png" style="width: 520rpx; height: 280rpx;"></image>
+			</view>
+			<view style="font-size: 14px;">其他登录方式：</view>
+			<view style="font-size: 14px; color: grey;">复制账号通过账号密码登录；</view>
+			<view style="font-size: 14px; color: grey;">绑定手机号码通过手机号码密码登录。</view>
+			<view style="font-size: 14px; margin: 30rpx 0;">3、根据新手引导完成【快递月结设置】、【面单打印设置】。</view>
+			<view style="font-size: 14px; text-align: center;">联系客服：0592-5735632</view>
+		</view>
+		
+		<template v-if="remind == '0'">
+			<e-modal :visible.sync="explainShow" @cancel="handleCancel" class="initial_box">
+				<view style="padding: 20rpx;">
+					<view class="tip">
+						企业版初始化设置说明
+						<view class="no_reminders" style="color: #000;" @tap="explainShow = false">
+							关闭
+						</view>
+					</view>
+					<view style="font-size: 14px;">1、复制以下地址</view>
+					<view class="copy">
+						<view class="copy_url">{{ copyMsg }}</view>
+						<image @tap="copy1()" class="copy_btn" src="../../static/images/copy_but.png" style="padding-left: 0;"></image>
+					</view>
+					<view style="font-size: 14px;">2、点击企业微信登录，企业微信管理员扫码登录</view>
+					<view style="text-align: center; margin-top: 10rpx;">
+						<image src="../../static/images/image1111.png" style="width: 520rpx; height: 280rpx;"></image>
+					</view>
+					<view style="font-size: 14px;">其他登录方式：</view>
+					<view style="font-size: 14px; color: grey;">复制账号通过账号密码登录；</view>
+					<view style="font-size: 14px; color: grey;">绑定手机号码通过手机号码密码登录。</view>
+					<view style="font-size: 14px; margin: 30rpx 0;">3、根据新手引导完成【快递月结设置】、【面单打印设置】。</view>
+					<view style="font-size: 14px; text-align: center;">联系客服：0592-5735632</view>
+				</view>
+			</e-modal>
+		</template>
 		
 		<!-- 关联授权 -->
 		<template>
@@ -99,6 +149,11 @@
 	export default {
 		data() {
 			return {
+				copyMsg: 'http://www.kuaidimao.com/business/#/login',
+				explainShow: true,
+				remind: '0', //不再提醒
+				
+				
 				showEmpower: false, //授权关联
 				Edition: '1', //授权版本来源 1企业版 2通用版
 				username: '', //授权账号
@@ -115,7 +170,14 @@
 		},
 		onShow: function(options) {
 			
-			
+			if(uni.getStorageSync('remind')){
+				console.log('111');
+				this.remind = uni.getStorageSync('remind'); //不再提醒
+			}else{
+				console.log('222');
+			}
+			console.log('remind--->', this.remind);
+
 			if(uni.getStorageSync('is_ent') == true){
 				this.is_ent = true
 			}else{
@@ -125,6 +187,29 @@
 
 		},
 		methods: {
+			//复制信息
+			copy1() {
+				let content = this.copyMsg; // 复制内容，必须字符串，数字需要转换为字符串
+				let result = h5Copy(content);
+				if (result === false) {
+					uni.showToast({
+						title: '不支持复制',
+					})
+				} else {
+					uni.showToast({
+						title: '网址已复制',
+						icon: 'none'
+					})
+				}
+			},
+			//本次不再提醒
+			 dono_reminders(){
+				this.remind = '1';
+				uni.setStorageSync('remind', '1'); //设置不再提示
+			 },
+			
+			
+			
 			//去绑定手机
 			go_bind_phone(){
 				uni.navigateTo({
@@ -466,5 +551,54 @@
 		font-weight: bold;
 		margin-bottom: 40rpx;
 		margin-top: 60rpx;
+	}
+	
+	
+	.explain{
+		width: 700rpx;
+		height: auto;
+		background-color: #ffffff;
+		border-radius: 20rpx;
+		margin: 20rpx auto;
+		padding: 20rpx;
+		box-sizing: border-box;
+	}
+	.tip{
+		font-size: 32rpx;
+		font-weight: bold;
+		line-height: 32rpx;
+		color: #333333;
+		padding: 20rpx 0 ;
+		
+	}
+	.no_reminders{
+		float: right;
+		font-size: 26rpx;
+		line-height: 36rpx;
+		font-weight: normal;
+		color: #2882d8;
+	}
+	.copy{
+		margin-top: 30rpx;
+		margin-bottom: 30rpx;
+	}
+	.copy_url{
+		width: 580rpx;
+		height: 60rpx;
+		background-color: #ffffff;
+		border-radius: 20rpx;
+		border: solid 1rpx #cccccc;
+		font-size: 24rpx;
+		color: #666666;
+		padding: 10rpx 20rpx;
+		box-sizing: border-box;
+		display: inline-block;
+	}
+	.copy_btn{
+		width: 60rpx;
+		height: 60rpx;
+		display: inline-block;
+		vertical-align: text-top;
+		padding-left: 20rpx;
 	}
 </style>

@@ -783,10 +783,7 @@
 
 			//（点击自动生成账号）
 			get_wx_work_auto_register() {
-				uni.navigateTo({
-					url: '/pages/Management/account_info',
-				})
-				var root = this
+				let root = this;
 				Http.get('wx_work_auto_register', {
 					openid: uni.getStorageSync('openid'),
 				}).then((res) => {

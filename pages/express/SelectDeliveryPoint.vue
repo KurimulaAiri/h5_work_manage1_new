@@ -441,8 +441,9 @@
 				if (num == 1) {
 					this.index0 = 'bottom-box-left';
 					this.index1 = 'bottom-box-right bottom-box-select';
+					//state=noSite 没有寄件点
 					window.location.href =
-						`${uni.getStorageSync('domain')}/h5_send_work/#/pages/checkExpress/checkExpress?state=${e.p_uuid}&sceneFirst=${uni.getStorageSync('sceneFirst')}&is_admin=${uni.getStorageSync('is_admin')}&openid=${uni.getStorageSync('openid')}`;
+						`${uni.getStorageSync('domain')}/h5_send_work/#/pages/checkExpress/checkExpress?state=noSite&sceneFirst=${uni.getStorageSync('sceneFirst')}&is_admin=${uni.getStorageSync('is_admin')}&openid=${uni.getStorageSync('openid')}`;
 				}
 			},
 			// 获取内容高度

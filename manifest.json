@@ -91,7 +91,7 @@
     },
     "h5" : {
         "router" : {
-            "base" : "/h5_send_work/"
+            "base" : "/h5_work_manage1/"
         },
         "devServer" : {
             // "https" : true,

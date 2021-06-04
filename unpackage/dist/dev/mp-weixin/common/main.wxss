@@ -251,6 +251,12 @@
 
 
 
+
+
+
+
+
+
 /*每个页面公共css */
 @font-face {
 	font-family: 'iconfont';
@@ -263,5 +269,7 @@
 .snow-container{
 	height: 100% !important;
 }
-
+.Location_Msg  .pointList{
+	    overflow-x: inherit;
+}
 

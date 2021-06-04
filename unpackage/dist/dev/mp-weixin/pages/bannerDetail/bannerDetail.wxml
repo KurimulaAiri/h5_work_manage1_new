@@ -1,1 +1,1 @@
-<view><web-view src="{{url}}"></web-view><view data-event-opts="{{[['tap',[['returnPoint']]]]}}" class="returnPoint" bindtap="__e"><image class="img" src="../../static/images/back_jjzs.png"></image></view></view>
+<view><web-view src="{{url}}"></web-view><drag-ball2 vue-id="52e856a0-1" bind:__l="__l"></drag-ball2></view>

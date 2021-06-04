@@ -1,6 +1,4 @@
 {
   "navigationBarTitleText": "快递猫",
-  "usingComponents": {
-    "e-modal": "/components/e-modal/e-modal"
-  }
+  "usingComponents": {}
 }

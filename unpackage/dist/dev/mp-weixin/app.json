@@ -1,49 +1,35 @@
 {
-   "pages": [
-      "pages/express/SelectDeliveryPoint",
-      "pages/express/express",
-      "pages/storeInfo/storeInfo",
-      "pages/checkExpress/checkExpress",
-      "pages/inputReceiver/inputReceiver",
-      "pages/inputSender/inputSender",
-      "pages/senderList/senderList",
-      "pages/receiverList/receiverList",
-      "pages/authentication-before/authentication-before",
-      "pages/authentication-info/authentication-info",
-      "pages/handleImg/handleImg",
-      "pages/checkExpress/express-search/express-search",
-      "pages/checkExpress/search-place/search-place",
-      "pages/scanPrint/scanPrint",
-      "pages/checkExpress/searchExpress-info/searchExpress-info",
-      "pages/checkExpress/logistics-info/logistics-info",
-      "pages/checkExpress/searchPhone-list/searchPhone-list",
-      "pages/bannerDetail/bannerDetail",
-      "pages/stamp/stamp",
-      "pages/stamp/stamp-complete/stamp-complete",
-      "pages/shareReceiver/shareReceiver",
-      "pages/checkExpress/logistics-info/logistics-info-sub/logistics-info-sub",
-      "pages/help/help",
-      "pages/help/help_details"
-   ],
-   "subPackages": [],
-   "window": {
-      "navigationBarTextStyle": "white",
-      "navigationBarTitleText": "快递猫",
-      "navigationBarBackgroundColor": "#2882d8",
-      "backgroundColor": "#eeeeee"
-   },
-   "plugins": {
-      "WechatSI": {
-         "version": "0.3.3",
-         "provider": "wx069ba97219f66d99"
-      }
-   },
-   "navigateToMiniProgramAppIdList": [
-      "wxbb81658242934f36",
-      "wx4eaadd60fdfde06c",
-      "wx2d1141f5ac548b0f",
-      "wxd194ab547e03d06b"
-   ],
-   "usingComponents": {},
-   "sitemapLocation": "sitemap22.json"
+  "pages": [
+    "pages/express/SelectDeliveryPoint",
+    "pages/express/questionnaire",
+    "pages/bannerDetail/bannerDetail",
+    "pages/express/pointDisplay",
+    "pages/Management/Management",
+    "pages/Management/account_info",
+    "pages/Management/bind_phone",
+    "pages/Management/ChangePassword",
+    "pages/Management/Package_info",
+    "pages/Management/Company_info",
+    "pages/express/questionnaire"
+  ],
+  "subPackages": [],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "快递猫",
+    "navigationBarBackgroundColor": "#2882d8",
+    "backgroundColor": "#eeeeee"
+  },
+  "plugins": {
+    "WechatSI": {
+      "version": "0.3.3",
+      "provider": "wx069ba97219f66d99"
+    }
+  },
+  "navigateToMiniProgramAppIdList": [
+    "wxbb81658242934f36",
+    "wx4eaadd60fdfde06c",
+    "wx2d1141f5ac548b0f",
+    "wxd194ab547e03d06b"
+  ],
+  "usingComponents": {}
 }

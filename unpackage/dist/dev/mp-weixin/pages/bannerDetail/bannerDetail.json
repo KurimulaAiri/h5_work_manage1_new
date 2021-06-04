@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "私人寄件",
-  "usingComponents": {}
+  "usingComponents": {
+    "drag-ball2": "/components/geek-cat-dragball/drag_ball2"
+  }
 }

@@ -272,4 +272,10 @@
 	.Location_Msg  .pointList{
 		    overflow-x: inherit;
 	}
+	@font-face {
+	  font-family: 'iconfont';  /* Project id 2638203 */
+	  src: url('//at.alicdn.com/t/font_2638203_9zvmmbot9lq.woff2?t=1624872426867') format('woff2'),
+	       url('//at.alicdn.com/t/font_2638203_9zvmmbot9lq.woff?t=1624872426867') format('woff'),
+	       url('//at.alicdn.com/t/font_2638203_9zvmmbot9lq.ttf?t=1624872426867') format('truetype');
+	}
 </style> 

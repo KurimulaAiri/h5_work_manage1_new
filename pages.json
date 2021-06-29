@@ -72,10 +72,7 @@
 				
 			}
 		}
-		       
-       
-       
-       
+		      
         ,{
             "path" : "pages/express/questionnaire",
             "style" :                                                                                    
@@ -84,6 +81,25 @@
                 "enablePullDownRefresh": false
             }
             
+        },
+		
+		{
+		    "path" : "pages/Set/express_set",
+		    "style" : {
+				"navigationBarTitleText": "快递设置"
+				
+			}
+		},
+		{
+		    "path" : "pages/Set/initial_set",
+		    "style" : {
+				"navigationBarTitleText": "快递设置"
+				
+			}
+		}
+        ,{
+            "path" : "pages/Set/No_month",
+            "style" : {}
         }
     ],
 	    // "tabBar": {

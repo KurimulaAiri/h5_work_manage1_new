@@ -1,0 +1,131 @@
+<template>
+	<view>
+		<view class="set_bg"></view>
+		<!-- 去月结 -->
+		<view class="set_item " style="margin-top: -110rpx;"  @click="goUrl('mouth')">
+			<image class="set_item_img" src="../../static/images/setl_icon1.png" mode=""></image>
+			<view class="set_msg">
+				<view class="tit">
+					自有月结
+				</view>
+				<view class="msg">
+					和快递公司签订月结协议，可通过绑定月结账号下单
+				</view>
+			</view>
+			<view class="goUrl" >
+				→
+			</view>
+		</view>
+		<!-- 去月结 -->
+
+
+		<!-- 无月结 -->
+		<view class="set_item " @click="goUrl('no')">
+			<image class="set_item_img" src="../../static/images/setl_icon2.png" mode=""></image>
+			<view class="set_msg">
+				<view class="tit">
+					无月结
+				</view>
+				<view class="msg">
+					在线支付运费，公司账户预先充值，寄件享受折扣
+				</view>
+			</view>
+			<view class="goUrl" >
+				→
+			</view>
+		</view>
+		<!-- 无月结 -->
+	</view>
+</template>
+
+<script>
+	import Http from '../../static/utils/http.js';
+	export default {
+		data() {
+			return {
+
+			}
+		},
+		methods: {
+				goUrl(str){
+					if( str == 'mouth'){
+						uni.navigateTo({
+							url: './express_set',
+						})
+					}else{
+						uni.navigateTo({
+							url: './No_month',
+						})
+					}
+					
+				},
+		}
+	}
+</script>
+
+<style>
+	page {
+		width: 100%;
+		height: 100%;
+		font-family: '微软雅黑';
+		background-color: #f4f4f4;
+	}
+
+	.set_bg {
+		width: 750rpx;
+		height: 300rpx;
+		background: url(../../static/images/setl_bg.png) no-repeat center;
+		background-size: 100%;
+
+	}
+
+	.set_item {
+		width: 700rpx;
+		height: 220rpx;
+		background-color: #ffffff;
+		border-radius: 20rpx;
+		margin: 0 auto;
+		margin-bottom: 20rpx;
+		padding: 50rpx 40rpx;
+		box-sizing: border-box;
+		display: flex;
+		justify-content: space-around;
+		align-items: center;
+	}
+
+	.set_item_img {
+		width: 120rpx;
+		height: 120rpx;
+	}
+
+	.set_msg {
+		width: 359rpx;
+
+	}
+
+	.set_msg .tit {
+		font-size: 36rpx;
+		color: #333333;
+		font-weight: bold;
+		line-height: 36rpx;
+		margin-bottom: 20rpx;
+	}
+
+	.set_msg .msg {
+		font-size: 24rpx;
+		line-height: 30rpx;
+		color: #666666;
+	}
+
+	.goUrl {
+		width: 46rpx;
+		height: 46rpx;
+		background-color: #2882d8;
+		border-radius: 50%;
+		color: #FFFFFF;
+		text-align: center;
+		line-height: 46rpx;
+		font-size: 30rpx;
+
+	}
+</style>

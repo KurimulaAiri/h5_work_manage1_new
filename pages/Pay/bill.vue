@@ -141,7 +141,7 @@
 	}
 	.select{
 		padding-left: 20rpx;
-		width: 71rpx;
+		width: 100rpx;
 		height: 80rpx;
 		font-size: 30rpx;
 		line-height: 80rpx;
@@ -150,9 +150,7 @@
 	.right_icon {
 		width: 15rpx;
 		height: 26rpx;
-		position: absolute;
-		right: 0;
-		top: 30rpx;
+		margin-left: 10rpx;
 		transform: rotate(90deg);
 		-ms-transform: rotate(90deg); 	/* IE 9 */
 		-moz-transform: rotate(90deg); 	/* Firefox */

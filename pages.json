@@ -116,7 +116,10 @@
                 "navigationBarTitleText": "账单",
                 "enablePullDownRefresh": false
             }
-            
+			}
+        ,{  
+            "path" : "pages/Pay/Pay_details",
+            "style" : {}
         }
     ],
 	    // "tabBar": {

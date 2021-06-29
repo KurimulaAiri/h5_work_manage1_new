@@ -278,4 +278,10 @@
 	       url('//at.alicdn.com/t/font_2638203_9zvmmbot9lq.woff?t=1624872426867') format('woff'),
 	       url('//at.alicdn.com/t/font_2638203_9zvmmbot9lq.ttf?t=1624872426867') format('truetype');
 	}
+	@font-face {
+	  font-family: 'iconfont';  /* Project id 2502392 */
+	  src: url('//at.alicdn.com/t/font_2502392_m6pjhco62y.woff2?t=1624263346081') format('woff2'),
+	       url('//at.alicdn.com/t/font_2502392_m6pjhco62y.woff?t=1624263346081') format('woff'),
+	       url('//at.alicdn.com/t/font_2502392_m6pjhco62y.ttf?t=1624263346081') format('truetype');
+	}
 </style> 

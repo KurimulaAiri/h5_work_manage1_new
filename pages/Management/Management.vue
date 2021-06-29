@@ -304,6 +304,7 @@
 		height: auto;
 		background-color: #ffffff;
 		padding: 0 45rpx;
+		box-sizing: border-box;
 	}
 
 	.form-cell {
@@ -313,7 +314,6 @@
 		font-size: 32rpx;
 		color: #333333;
 		position: relative;
-		margin-right: 50rpx;
 
 
 	}
@@ -482,10 +482,10 @@
 				line-height: 80rpx;
 				position: absolute;
 				top: 100rpx;
-				right: 70rpx;
+				right: 80rpx;
 	}
 	.fund_box .right_icon{
 		top: 127rpx;
-		right: 30rpx;
+		right: 45rpx;
 	}
 </style>

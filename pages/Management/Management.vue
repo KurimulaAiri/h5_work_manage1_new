@@ -303,7 +303,7 @@
 		width: 750rpx;
 		height: auto;
 		background-color: #ffffff;
-		padding: 0 25rpx;
+		padding: 0 45rpx;
 	}
 
 	.form-cell {

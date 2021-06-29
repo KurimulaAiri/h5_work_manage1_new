@@ -7,7 +7,14 @@
 			<view class="t4">寄件运费9000元，退款1000元</view>
 		</view>
 		<view>
-			<view class="select">6月</view>
+			<view class="select">
+				<picker mode = selector @change="bindPickerChange" :value="index" :range="array" range-key="label">
+					<view class="uni-input">
+						{{array[index].label}}
+						<image class="right_icon" src="../../static/images/right_icon.png"></image>
+					</view>
+				</picker>
+			</view>
 			<view class="box">
 				<view class="item">
 					<view class="left">
@@ -50,8 +57,8 @@
 						</view>
 					</view>
 					<view class="right">
-						<view class="right_t1">待揽收</view>
-						<view class="right_t2">冻结15.4</view>
+						<view class="right_t1_">退款</view>
+						<view class="right_t2_">15.4</view>
 					</view>
 				</view>
 			</view>
@@ -63,11 +70,54 @@
 	export default {
 		data() {
 			return {
-				
+				array: [
+					{
+						label: '1月',
+						value: '1'
+					}, {
+						label: '2月',
+						value: '2'
+					}, {
+						label: '3月',
+						value: '3'
+					}, {
+						label: '4月',
+						value: '4'
+					}, {
+						label: '5月',
+						value: '5'
+					}, {
+						label: '6月',
+						value: '6'
+					}, {
+						label: '7月',
+						value: '7'
+					}, {
+						label: '8月',
+						value: '8'
+					}, {
+						label: '9月',
+						value: '9'
+					}, {
+						label: '10月',
+						value: '10'
+					}, {
+						label: '11月',
+						value: '11'
+					}, {
+						label: '12月',
+						value: '12'
+					}
+				],
+				index: 0
 			}
 		},
 		methods: {
-			
+			bindPickerChange: function(e) {
+				console.log('picker发送选择改变，携带值为', e.target.value);
+				this.index = e.target.value;
+
+			},
 		}
 	}
 </script>
@@ -90,11 +140,24 @@
 		align-items: center;
 	}
 	.select{
+		padding-left: 20rpx;
 		width: 71rpx;
 		height: 80rpx;
 		font-size: 30rpx;
 		line-height: 80rpx;
 		color: #333333;
+	}
+	.right_icon {
+		width: 15rpx;
+		height: 26rpx;
+		position: absolute;
+		right: 0;
+		top: 30rpx;
+		transform: rotate(90deg);
+		-ms-transform: rotate(90deg); 	/* IE 9 */
+		-moz-transform: rotate(90deg); 	/* Firefox */
+		-webkit-transform: rotate(90deg); /* Safari 和 Chrome */
+		-o-transform: rotate(90deg); 	/* Opera */
 	}
 	.t1{
 		font-size: 30rpx;
@@ -157,5 +220,14 @@
 		margin-top: 21rpx;
 		font-size: 24rpx;
 		color: #df1515;
+	}
+	.right_t1_{
+		font-size: 30rpx;
+		color: #999999;
+	}
+	.right_t2_{
+		margin-top: 21rpx;
+		font-size: 24rpx;
+		color: #999999;
 	}
 </style>

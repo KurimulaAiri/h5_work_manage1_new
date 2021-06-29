@@ -15,6 +15,33 @@
 			</view>
 		</view>
 
+		<!-- 账户资金 -->
+		<view class="fund_box">
+			<view class="fund_tit">
+				<text class="icon">&#xe9f8;</text>资金账户
+			</view>
+			<view class="fund_msg">
+				<view class="fund_msg_tit">
+					当前可用余额(元)
+				</view>
+				<view class="fund_balance">
+					10000.00
+				</view>
+				<view class="fund_freeze">
+					冻结300.50
+				</view>
+			</view>
+
+			<view class="btn_recharge">
+				充值
+			</view>
+
+			<image class="right_icon" src="../../static/images/right_icon.png" mode=""></image>
+		</view>
+
+		<!-- 账户资金 -->
+
+
 		<!-- 页面跳转 -->
 		<view class="from">
 			<view class="form-cell" @tap="go_account_info()">
@@ -30,7 +57,7 @@
 		</view>
 
 		<!-- 更多设置操作说明	 -->
-		
+
 		<view class="Operating" v-if="showOperating_1">
 			<view class="tit">
 				更多设置操作说明
@@ -38,65 +65,65 @@
 					本次不再提醒
 				</view>
 			</view>
-			
+
 			<view class="Operating_items">
 				<view class="Operating_item">
 					<image class="Operating_item_img" src="../../static/images/Operating1.png" mode=""></image>
-				    <view class="Operating_item_msg">登录企业微信管理后台</view>
+					<view class="Operating_item_msg">登录企业微信管理后台</view>
 				</view>
-			
-				<view class="Operating_item" >
+
+				<view class="Operating_item">
 					<image class="Operating_item_img" src="../../static/images/Operating2.png" mode=""></image>
 					<!-- 企业版 -->
-					 <view v-if="is_ent" class="Operating_item_msg">快递猫企业版应用>业务设置>前往服务商后台</view>
+					<view v-if="is_ent" class="Operating_item_msg">快递猫企业版应用>业务设置>前往服务商后台</view>
 					<!-- 通用版 -->
 					<view v-else class="Operating_item_msg">快递猫通用版应用》业务设置》前往服务商后台</view>
 				</view>
-			
+
 				<!-- 企业版 -->
 				<view class="Operating_item" v-if="is_ent">
 					<image class="Operating_item_img" src="../../static/images/Operating3-1.png" mode=""></image>
-					 <view class="Operating_item_msg">进入快递猫企业版设置</view>
+					<view class="Operating_item_msg">进入快递猫企业版设置</view>
 				</view>
 				<!-- 通用版 -->
 				<view class="Operating_item" v-else>
 					<image class="Operating_item_img" src="../../static/images/Operating3-2.png" mode=""></image>
-					 <view class="Operating_item_msg">进入快递猫通用版设置</view>
+					<view class="Operating_item_msg">进入快递猫通用版设置</view>
 				</view>
 			</view>
-			
+
 			<view class="copy">
 				<view class="copy_url">或登录{{copyMsg}}</view>
 				<image @tap="copy()" class="copy_btn" src="../../static/images/copy_but.png" mode=""></image>
 			</view>
-			
+
 		</view>
-		
-		
+
+
 
 
 	</view>
 </template>
 
 <script>
-		import Http from '../../static/utils/http.js';
-		import h5Copy from '../../static/junyi-h5-copy/junyi-h5-copy.js';
-		
+	import Http from '../../static/utils/http.js';
+	import h5Copy from '../../static/junyi-h5-copy/junyi-h5-copy.js';
+
 	export default {
-		
-	
+
+
 		data() {
 			return {
-				showOperating_1:true, //提示
-				companyName:'', //公司名称
-				version:'', //版本信息
-				versionImage:'', //版本LOGO
-				is_ent:'', //是不是企业版
+				showOperating_1: true, //提示
+				companyName: '', //公司名称
+				version: '', //版本信息
+				versionImage: '', //版本LOGO
+				is_ent: '', //是不是企业版
 			}
 		},
 		onShow: function(options) {
 			this.showOperating_1 = uni.getStorageSync('showOperating_1') //不再提醒
-			
+
 			if (uni.getStorageSync('is_ent') == true) {
 				this.is_ent = true
 				this.getEnt_Version() //获取版本信息--企业
@@ -108,19 +135,19 @@
 				this.copyMsg = 'https://www.kuaidimao.com/webstore'
 				this.getCompany() //获取公司名称
 			}
-			
-			
-			
+
+
+
 		},
 		methods: {
 			//获取公司信息
 			getCompany() {
 				var root = this;
 				let url = ''
-				if(this.is_ent == true){
-					 url =  'ent_get_company_info'//企业
-				}else{
-					 url =  'company_info' //通用
+				if (this.is_ent == true) {
+					url = 'ent_get_company_info' //企业
+				} else {
+					url = 'company_info' //通用
 				}
 				Http.get(url).then((res) => {
 					// uni.showLoading()
@@ -129,59 +156,59 @@
 						root.companyName = (companyinfo.name == null || companyinfo.name == '') ? '' : companyinfo.name;
 					}
 					uni.setStorageSync('companyinfo', res.data.data); //存公司信息
-			
+
 				})
 			},
 			//获取版本信息--企业
-			getEnt_Version(){
+			getEnt_Version() {
 				Http.get('ent_version').then((res) => {
-				    if (res.data.success) {
-				    	 this.version = res.data.data;	
-						 this.versionImage = this.version.ownerEdition.image
-						
-				    }
+					if (res.data.success) {
+						this.version = res.data.data;
+						this.versionImage = this.version.ownerEdition.image
+
+					}
 				}).catch(() => {})
 			},
-		
-			
+
+
 			//获取版本信息--通用
-			 getCur_Version() {
-			      Http.get("is_experience", {})
-			        .then((res) => {
-			          if (res.data.success) {
-						 this.version = res.data.data;
-						 if(this.version.ed_id == 4){
-							 this.versionImage = require('../../static/images/versionImage_4.png')
-						 }else{
-							 this.versionImage = require('../../static/images/versionImage_1.png')
-						 }
-						 
-					
-			          }
-			        }) .catch(() => {});
-			    },
-			
-			
-			
+			getCur_Version() {
+				Http.get("is_experience", {})
+					.then((res) => {
+						if (res.data.success) {
+							this.version = res.data.data;
+							if (this.version.ed_id == 4) {
+								this.versionImage = require('../../static/images/versionImage_4.png')
+							} else {
+								this.versionImage = require('../../static/images/versionImage_1.png')
+							}
+
+
+						}
+					}).catch(() => {});
+			},
+
+
+
 			//本次不再提醒
-			 dono_reminders(){
+			dono_reminders() {
 				this.showOperating_1 = false
 				uni.setStorageSync('showOperating_1', false); //设置提示--管理员页面	
-			 },
-		//去账号信息
-			go_account_info(){
+			},
+			//去账号信息
+			go_account_info() {
 				uni.navigateTo({
 					url: '../Management/account_info',
 				})
 			},
 			//去公司信息
-			go_Company_info(){
+			go_Company_info() {
 				uni.navigateTo({
 					url: '../Management/Company_info',
 				})
 			},
 			//去版本页面
-			go_Package_info(){
+			go_Package_info() {
 				uni.navigateTo({
 					url: '../Management/Package_info',
 				})
@@ -201,11 +228,11 @@
 					})
 				}
 			}
-			
-			
-			
-			
-			
+
+
+
+
+
 		}
 	}
 </script>
@@ -215,7 +242,7 @@
 		width: 100%;
 		height: 100%;
 		font-family: '微软雅黑';
-		background-color:#f4f4f4;
+		background-color: #f4f4f4;
 		overflow-x: hidden;
 	}
 
@@ -223,7 +250,7 @@
 		width: 100%;
 		height: 100rpx;
 		background-color: #2882d8;
-		margin-bottom: 150rpx;
+		margin-bottom: 120rpx;
 	}
 
 	.Management_msg {
@@ -252,7 +279,7 @@
 		height: 50rpx;
 		background: rgba(40, 130, 216, 0.1);
 		text-align: center;
-			color: #2882d8;
+		color: #2882d8;
 		border-radius: 10rpx;
 		font-size: 24rpx;
 		font-weight: normal;
@@ -286,101 +313,179 @@
 		font-size: 32rpx;
 		color: #333333;
 		position: relative;
-		    margin-right: 50rpx;
-			
-		
+		margin-right: 50rpx;
+
+
 	}
 
 	.form-cell:last-child {
 		border-bottom: none
 	}
-	.form_cell_icon{
-			width: 40rpx;
-			height: 38rpx;
-			    vertical-align: sub;
-				padding-right: 20rpx;
+
+	.form_cell_icon {
+		width: 40rpx;
+		height: 38rpx;
+		vertical-align: sub;
+		padding-right: 20rpx;
 	}
-	.right_icon{
+
+	.right_icon {
 		width: 15rpx;
 		height: 26rpx;
 		position: absolute;
 		right: 0;
-		 top: 30rpx;
+		top: 30rpx;
 
 	}
-	.Operating{
+
+	.Operating {
 		width: 700rpx;
-			height: auto;
-			background-color: #ffffff;
-			border-radius: 20rpx;
-			position: fixed;
-			bottom: 30rpx;
-			left: 25rpx;
-			padding: 0 20rpx ;
-			box-sizing: border-box;
-			
+		height: auto;
+		background-color: #ffffff;
+		border-radius: 20rpx;
+		position: fixed;
+		bottom: 30rpx;
+		left: 25rpx;
+		padding: 0 20rpx;
+		box-sizing: border-box;
+
 	}
-	.Operating .tit{
+
+	.Operating .tit {
 		font-size: 32rpx;
 		font-weight: bold;
 		line-height: 32rpx;
 		color: #333333;
-		padding: 40rpx 0 ;
-		
+		padding: 40rpx 0;
+
 	}
-	.no_reminders{
+
+	.no_reminders {
 		float: right;
 		font-size: 26rpx;
 		line-height: 36rpx;
 		font-weight: normal;
 		color: #2882d8;
 	}
-	.Operating_items{
+
+	.Operating_items {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: space-between;
 		overflow-x: hidden;
 	}
-	.Operating_item{
-			width: 180rpx;
-			position: relative;
-			    display: inline-block;
+
+	.Operating_item {
+		width: 180rpx;
+		position: relative;
+		display: inline-block;
 
 	}
-	.Operating_item_img{
+
+	.Operating_item_img {
 		width: 200rpx;
-			height: 200rpx;
+		height: 200rpx;
 	}
-	.Operating_item_msg{
+
+	.Operating_item_msg {
 		width: 180rpx;
-			font-size: 24rpx;
-			line-height: 36rpx;
-			color: #666666;
-			margin:  0 auto;
-			text-align: center;
-			margin-top: 10rpx;
+		font-size: 24rpx;
+		line-height: 36rpx;
+		color: #666666;
+		margin: 0 auto;
+		text-align: center;
+		margin-top: 10rpx;
 	}
-	.copy{
+
+	.copy {
 		margin-top: 30rpx;
-	  margin-bottom: 30rpx;
+		margin-bottom: 30rpx;
 	}
-	.copy_url{
+
+	.copy_url {
 		width: 580rpx;
-			height: 60rpx;
-			background-color: #ffffff;
-			border-radius: 20rpx;
-			border: solid 1rpx #cccccc;
-			font-size: 24rpx;
-		    color: #666666;
-			padding: 10rpx 20rpx;
-			box-sizing: border-box;
-			display: inline-block;
+		height: 60rpx;
+		background-color: #ffffff;
+		border-radius: 20rpx;
+		border: solid 1rpx #cccccc;
+		font-size: 24rpx;
+		color: #666666;
+		padding: 10rpx 20rpx;
+		box-sizing: border-box;
+		display: inline-block;
 	}
-	.copy_btn{
+
+	.copy_btn {
 		width: 60rpx;
-			height: 60rpx;
-			display: inline-block;
-			    vertical-align: text-top;
-				padding-left: 20rpx;
+		height: 60rpx;
+		display: inline-block;
+		vertical-align: text-top;
+		padding-left: 20rpx;
+	}
+
+	.fund_box {
+		width: 750rpx;
+		height: 280rpx;
+		background-color: #ffffff;
+		box-sizing: border-box;
+		padding: 30rpx 45rpx;
+		margin-bottom: 20rpx;
+		position: relative;
+	}
+
+	.fund_tit {
+		font-size: 30rpx;
+		color: #333333;
+	}
+
+	.fund_tit .icon {
+		font-family: iconfont;
+		color: #2882d8;
+		font-size: 38rpx;
+		padding-right: 20rpx;
+	}
+
+	.fund_msg {
+		margin-left: 60rpx;
+		margin-top: 25rpx;
+	}
+
+	.fund_msg_tit {
+		font-size: 24rpx;
+		color: #333333;
+		margin-bottom: 4rpx;
+	}
+
+	.fund_balance {
+		font-size: 48rpx;
+		color: #2882d8;
+		font-weight: bold;
+	}
+
+	.fund_freeze {
+		font-size: 24rpx;
+		color: #2882d8;
+		padding: 14rpx 20rpx;
+		background: rgba(40, 130, 216, 0.1);
+		border-radius: 10rpx;
+		display: inline-block;
+	}
+	.btn_recharge{
+			width: 140rpx;
+			height: 80rpx;
+			background-color: #2882d8;
+			border-radius: 20rpx;
+				font-weight: bold;
+				font-size: 30rpx;
+				color: #ffffff;
+				text-align: center;
+				line-height: 80rpx;
+				position: absolute;
+				top: 100rpx;
+				right: 70rpx;
+	}
+	.fund_box .right_icon{
+		top: 127rpx;
+		right: 30rpx;
 	}
 </style>

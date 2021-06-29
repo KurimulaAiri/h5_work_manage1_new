@@ -101,6 +101,14 @@
             "path" : "pages/Set/No_month",
             "style" : {}
         }
+        ,{
+            "path" : "pages/Set/ready_go",
+            "style" : {}
+        }
+        ,{
+            "path" : "pages/Pay/Pay",
+            "style" : {}
+        }
     ],
 	    // "tabBar": {
 	    //     "color": "#7A7E83",

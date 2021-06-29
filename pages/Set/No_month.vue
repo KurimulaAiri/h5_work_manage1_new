@@ -37,7 +37,7 @@
 		  
 		  
 		  <!-- 下一步 -->
-		    <view class="next">
+		    <view class="next" @click="goNext()">
 		    	 下一步
 		    </view>
 		   <!-- 下一步 -->
@@ -61,7 +61,11 @@
 			}
 		},
 		methods: {
-			
+			goNext(){
+				uni.navigateTo({
+					url: './ready_go',
+				})
+			},
 		}
 	}
 </script>

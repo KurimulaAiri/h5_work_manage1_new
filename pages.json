@@ -109,6 +109,15 @@
             "path" : "pages/Pay/Pay",
             "style" : {}
         }
+        ,{
+            "path" : "pages/Pay/bill",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "账单",
+                "enablePullDownRefresh": false
+            }
+            
+        }
     ],
 	    // "tabBar": {
 	    //     "color": "#7A7E83",

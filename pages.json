@@ -99,15 +99,24 @@
 		}
         ,{
             "path" : "pages/Set/No_month",
-            "style" : {}
+           "style" : {
+           	"navigationBarTitleText": "快递设置"
+           	
+           }
         }
         ,{
             "path" : "pages/Set/ready_go",
-            "style" : {}
+           "style" : {
+           	"navigationBarTitleText": "快递设置"
+           	
+           }
         }
         ,{
             "path" : "pages/Pay/Pay",
-            "style" : {}
+            "style" : {
+            	"navigationBarTitleText": "资金管理"
+            	
+            }
         }
         ,{
             "path" : "pages/Pay/bill",
@@ -119,7 +128,24 @@
 			}
         ,{  
             "path" : "pages/Pay/Pay_details",
-            "style" : {}
+           "style" : {
+           	"navigationBarTitleText": "充值"
+           	
+           }
+        }
+        ,{
+            "path" : "pages/Pay/record",
+         "style" : {
+         	"navigationBarTitleText": "充值记录"
+         	
+         }
+        }
+        ,{
+            "path" : "pages/Pay/protocol",
+          "style" : {
+          	"navigationBarTitleText": "用户充值协议"
+          	
+          }
         }
     ],
 	    // "tabBar": {

@@ -7,13 +7,8 @@
 			<view class="t4">寄件运费9000元，退款1000元</view>
 		</view>
 		<view>
-			<view class="select">
-				<picker mode = selector @change="bindPickerChange" :value="index" :range="array" range-key="label">
-					<view class="uni-input">
-						{{array[index].label}}
-						<image class="right_icon" src="../../static/images/right_icon.png"></image>
-					</view>
-				</picker>
+			<view class="select">6月
+			<text class="down">&#xe9a3;</text>
 			</view>
 			<view class="box">
 				<view class="item">
@@ -140,12 +135,17 @@
 		align-items: center;
 	}
 	.select{
-		padding-left: 20rpx;
-		width: 100rpx;
 		height: 80rpx;
 		font-size: 30rpx;
 		line-height: 80rpx;
 		color: #333333;
+		margin-left: 25rpx;
+	}
+	.down{
+		font-family: iconfont;
+		color: #333333;
+		font-size: 35rpx;
+			
 	}
 	.right_icon {
 		width: 15rpx;
@@ -163,6 +163,7 @@
 	.t2{
 		margin-top: 20rpx;
 		font-size: 48rpx;
+		font-weight: bold;
 	}
 	.t3{
 		margin-top: 20rpx;

@@ -33,12 +33,12 @@
 
 		<!-- 页面跳转 -->
 		<view class="from">
-			<view class="form-cell">
+			<view class="form-cell" @click="goPay_details()">
 				<text class="form_cell_icon">&#xe9f9;</text>
 				充值
 				<image class="right_icon" src="../../static/images/right_icon.png" mode=""></image>
 			</view>
-			<view class="form-cell" >
+			<view class="form-cell"  @click="goBill()">
 				<text class="form_cell_icon">&#xe9fa;</text>
 				账单<text class="annotation">(仅显示在线支付费用账单)</text>
 				<image class="right_icon" src="../../static/images/right_icon.png" mode=""></image>
@@ -72,8 +72,18 @@
 		},
 		methods: {
 
-
-
+	//去充值详情
+			goPay_details() {
+				uni.navigateTo({
+					url: './Pay_details',
+				})
+			},
+				//去账单
+			goBill() {
+				uni.navigateTo({
+					url: './bill',
+				})
+			},
 
 
 

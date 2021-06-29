@@ -16,7 +16,7 @@
 		</view>
 
 		<!-- 账户资金 -->
-		<view class="fund_box">
+		<view class="fund_box" @click.stop="go_Pay()">
 			<view class="fund_tit">
 				<text class="icon">&#xe9f8;</text>资金账户
 			</view>
@@ -32,7 +32,7 @@
 				</view>
 			</view>
 
-			<view class="btn_recharge">
+			<view class="btn_recharge" @click.stop="goPay_details()">
 				充值
 			</view>
 
@@ -140,6 +140,20 @@
 
 		},
 		methods: {
+			
+			//去充值详情
+			goPay_details() {
+				uni.navigateTo({
+					url: '../Pay/Pay_details',
+				})
+			},
+			
+			//去充值页面
+			go_Pay() {
+				uni.navigateTo({
+					url: '../Pay/Pay',
+				})
+			},
 			//获取公司信息
 			getCompany() {
 				var root = this;
@@ -348,6 +362,7 @@
 		left: 25rpx;
 		padding: 0 20rpx;
 		box-sizing: border-box;
+		margin: 30rpx auto;
 
 	}
 

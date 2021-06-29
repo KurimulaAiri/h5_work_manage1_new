@@ -2,7 +2,7 @@
 	<view>
 		<view class="module_tit">
 			充值金额
-			<view class="go_record">
+			<view class="go_record" @click="gorecord()">
 				充值记录>>
 			</view>
 		</view>
@@ -49,7 +49,7 @@
 				<text @click="isRead = !isRead" class="icon_protocol" :style='isRead?"color: #2882d8;":""'>
 					{{isRead ? '&#xe9c2;' :'&#xe9c1;'}}
 				</text>
-				<text style="color: #2882d8;" @click="goProtocol()">《用户服务协议》</text>
+				<text style="color: #2882d8;" @click="goProtocol()">《用户充值协议》</text>
 			</view>
 			<!-- 用户服务协议 -->
 			
@@ -107,7 +107,21 @@
 			}
 		},
 		methods: {
-
+		//去充值记录
+			gorecord() {
+				uni.navigateTo({
+					url: './record',
+				})
+			},
+			
+			//去协议
+			goProtocol(){
+				uni.navigateTo({
+					url: './protocol',
+				})
+			},
+			
+			
 		}
 	}
 </script>

@@ -25,10 +25,10 @@
 					当前可用余额(元)
 				</view>
 				<view class="fund_balance">
-					10000.00
+					{{balance - frozen_amount }}
 				</view>
 				<view class="fund_freeze">
-					冻结300.50
+					冻结{{frozen_amount}}
 				</view>
 			</view>
 
@@ -119,6 +119,8 @@
 				version: '', //版本信息
 				versionImage: '', //版本LOGO
 				is_ent: '', //是不是企业版
+				balance:'',//总额
+				frozen_amount:''//冻结
 			}
 		},
 		onShow: function(options) {
@@ -151,7 +153,7 @@
 			//去充值页面
 			go_Pay() {
 				uni.navigateTo({
-					url: '../Pay/Pay',
+					url: '../Pay/Pay?balance='+this.balance +'&frozen_amount=' + this.frozen_amount,
 				})
 			},
 			//获取公司信息
@@ -168,6 +170,8 @@
 					let companyinfo = res.data.data;
 					if (companyinfo != null && companyinfo != '') {
 						root.companyName = (companyinfo.name == null || companyinfo.name == '') ? '' : companyinfo.name;
+						root.balance = companyinfo.balance
+						root.frozen_amount = companyinfo.frozen_amount
 					}
 					uni.setStorageSync('companyinfo', res.data.data); //存公司信息
 

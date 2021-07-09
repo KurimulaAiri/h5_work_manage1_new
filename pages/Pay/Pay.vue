@@ -5,7 +5,7 @@
 
 			<view class="pay_balance">
 				<view class="pay_tit">总余额(元)</view>
-				<view class="pay_money">10000.00</view>
+				<view class="pay_money">{{balance}}</view>
 			</view>
 			<view class="pay_msg">
 				<view class="pay_item">
@@ -13,7 +13,7 @@
 					 	当前可用余额(元)
 					 </view>
 					 <view class="pay_item_money">
-					 9900.00
+					{{balance - frozen_amount }}
 					 </view>
 				</view>
 				<view class="pay_item">
@@ -21,7 +21,7 @@
 					 	已冻结(元)
 					 </view>
 					 <view class="pay_item_money">
-					100.00
+					{{frozen_amount}}
 					 </view>
 				</view>
 				
@@ -57,19 +57,19 @@
 
 
 	export default {
-
-
+		onLoad: function(options) {
+		console.log(options)
+		this.balance = options.balance
+		this.frozen_amount = options.frozen_amount
+		
+		},
 		data() {
 			return {
-
+				balance:'',//总额
+				frozen_amount:''//冻结
 			}
 		},
-		onShow: function(options) {
 
-
-
-
-		},
 		methods: {
 
 	//去充值详情

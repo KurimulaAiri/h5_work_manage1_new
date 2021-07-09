@@ -10,15 +10,17 @@
 
 		<!-- 充值金额模块 -->
 		<view class="money_items">
-			<view class="money_item" v-for="(item,index) in moneyList " :key="index">
+			<view class="money_item" v-for="(item,index) in moneyList " :key="index"
+			 :class="Onthis == index ? 'active' :''"
+			 @click="BindChangeMoney(item,index)">
 
 				<view class="item_money">{{item.money}}元</view>
-				<view class="item_msg" v-html="item.msg"></view>
-				<view class="item_mark">{{item.mark}}</view>
+				<view class="item_msg" v-html="item.msg" v-if="isFirst"></view>
+				<view class="item_mark" v-if="isFirst">{{item.mark}}</view>
 			</view>
 
 			<view class="money_item_other">
-				<input class="money_input" type="text" value="" placeholder="请输入整数金额" />
+				<input class="money_input" type="text" :value="Inputmoney" @input="dpINput" @focus='ChangeInput' placeholder="请输入整数金额" />
 			</view>
 
 		</view>
@@ -39,7 +41,7 @@
 		</view>
 
 		<!-- 支付方式模块 -->
-
+		
 
 		<!-- 底部 -->
 		<view class="bottom-box">
@@ -56,14 +58,13 @@
 			<!-- 支付模块 -->
 			<view class="pay_wrap">
 				 <view class="money_msg">
-				 	  <text class="money">50元</text>
-					  <text class="msg">额外赠1元,到账<text style="color: #2882d8;">￥31</text></text>
+				 	  <text class="money">{{showMoney}}元</text>
+					  <text class="msg" v-html="Needitem.msg" v-if="isFirst"></text>
 				 </view>
-				 <view class="btn_recharge">
+				 <view class="btn_recharge" @click="doPay()">
 				 	充值
 				 </view>
 			</view>
-			
 			<!-- 支付模块 -->
 
 		</view>
@@ -78,10 +79,18 @@
 </template>
 
 <script>
+	import Http from '../../static/utils/http.js';
 	export default {
+		onShow: function(options) {
+			this.isFirstPay()
+			this.BindChangeMoney(this.moneyList[0],0)
+			
+			if(uni.getStorageSync('HavePay')){
+				this.papay()
+			}
+		},
 		data() {
 			return {
-
 				moneyList: [{
 						money: '30',
 						msg: '额外赠1元,到账<text style="color: #2882d8;">￥31</text>',
@@ -100,13 +109,26 @@
 						msg: '额外赠20元,到账<text style="color: #2882d8;">￥520</text>',
 						mark: '赠20元'
 					}
-
 				],
 				isRead: false, //阅读用户协议
+				Onthis:0,//选择状态
+				Needitem:{},//下单需求
+				showMoney:'',//下单展示价格
+				Inputmoney:'',
+				PayMsg:'',//充值回传信息
+				isFirst:false,	//是否首次充值
 
 			}
 		},
 		methods: {
+			//是否首次充值
+			isFirstPay(){
+					Http.post('isFirstPay').then((res) => {
+						this.isFirst = res.data.data.isFirst
+					})
+			},
+		
+			
 		//去充值记录
 			gorecord() {
 				uni.navigateTo({
@@ -120,7 +142,97 @@
 					url: './protocol',
 				})
 			},
+			//选择金额
+			BindChangeMoney(item,index){
+					console.log(item,index)
+					  this.Onthis =  index
+					  this.Needitem = item
+					  this.showMoney = item.money
+			},
+			//选择Input
+			ChangeInput(){
+				this.Onthis = -1
+			},
+			//渲染价格
+			dpINput(e){
+					this.showMoney =e.detail.value;
+					this.Needitem = ''
+			},
+			//充值
+			doPay(order){
+				var root = this
+				var para = {}
+				if (!this.isRead) {
+					uni.showToast({
+						title: '请先同意用户服务协议',
+						icon: 'none',
+					})
+					return;
+				}
+				if(order){
+					para.order_no = order
+				}else{
+					para.price =root.showMoney
+				}
+				//清楚上一单状态
+				uni.removeStorageSync('HavePay')
+				uni.removeStorageSync('Payorder')
+				Http.post('initPay', para).then((res) => {
+					root.PayMsg =  res.data.data
+					// window.location.href = root.PayMsg.url
+					uni.setStorageSync('HavePay',true)
+					uni.setStorageSync('Payorder',root.PayMsg.order_no)	
+				})
+				
+				
+			},
 			
+			// 判断是否充值了
+				papay(){
+					var root = this
+					uni.showModal({
+						title: '温馨提示',
+						content: '请确认微信支付是否完成，如遇到问题可重新支付',
+						confirmText: '支付完成',
+						cancelText:'重新支付',
+						success: function(res) {
+							if (res.confirm) {
+								console.log('用户点击确定');	
+								root.getpayResult() //获取支付结果 
+							} else if (res.cancel) {
+								console.log('用户点击取消');
+								root.isRead = true
+								root.doPay(uni.getStorageSync('Payorder'))
+							}
+						}
+					});
+				},
+				
+				
+				//获取支付结果  	订购状态，0:未付款；1已付款；2付款失败 3订单关闭
+				getpayResult(){
+						Http.post('payResult',{
+							order_no:uni.getStorageSync('Payorder')
+						}).then((res) => {
+							if(res.data.data.status == 1){
+								uni.removeStorageSync('HavePay')
+								uni.removeStorageSync('Payorder')
+								uni.redirectTo({
+									url: './Pay',
+								})
+							}else{
+								uni.showToast({
+									title: '充值状态异常，请联系客服处理',
+									icon: 'none',
+								})
+							}
+							
+							
+						})
+					
+				},
+				
+				
 			
 		}
 	}
@@ -171,6 +283,9 @@
 		margin-bottom: 20rpx;
 		box-sizing: border-box;
 		position: relative;
+	}
+	.active{
+		border: solid 1rpx #2882d8;
 	}
 
 	.money_item:nth-child(2n) {

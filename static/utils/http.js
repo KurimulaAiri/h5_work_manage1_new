@@ -3,7 +3,9 @@ class Http {
     this.accept = "application/json"
   }
   getToken() {//每次请求都带上token
- let Token =  uni.getStorageSync('kdm_qyb_token');
+ // let Token =  uni.getStorageSync('kdm_qyb_token');
+ 
+ let Token = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImp0aSI6IjIxMTMifQ.eyJpc3MiOiJzZHQiLCJhdWQiOiJzZHRfY3VzdG9tZXIiLCJqdGkiOiIyMTEzIiwiaWF0IjoxNjI1NzA3Nzk1LCJleHAiOjE2MjU5NjY5OTUsInVpZCI6IjIxMTMiLCJzaGFyZSI6MH0.DoELx-tYEkrlaVjCUhJNRRiyPhqClzZcQFTZ4JyKsqw'
 	
     return Token || undefined;
   }

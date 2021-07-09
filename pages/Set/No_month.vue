@@ -55,16 +55,51 @@
 <script>
 	import Http from '../../static/utils/http.js';
 	export default {
+		onShow:function(){
+			//获取分享寄件参数
+			this.getSetData()
+		},
+
 		data() {
 			return {
-				showSet:true
+				showSet:true,
+					SetData:'',//分享寄件中设置的参数 获取id
 			}
 		},
 		methods: {
 			goNext(){
+				//是在为只显示无月结
+				this.SetMonth_select()
+				uni.setStorageSync('isMouth_code', false); //无月结账号进入， 用于弹出信息
 				uni.navigateTo({
 					url: './ready_go',
 				})
+			},
+			
+			//获取分享寄件中设置的参数
+			getSetData(){
+				
+				Http.get('wxa_pic').then((res) => {
+					if (res.data.success) {
+						this.SetData = res.data.data
+					}
+				}).catch(() => {
+					
+				});
+			},
+			
+			//设置 month_select   0  两个都显示   1 月结   2无月结   为 2 只显示无月结
+			SetMonth_select(){
+				Http.put('wxa_pic', {
+					id: this.SetData.id,
+					month_select: 2,
+				}).then((res) => {
+					if (res.data.success) {
+						console.log('设置 month_select  为 1 月结')
+					}
+				}).catch(() => {
+					
+				});
 			},
 		}
 	}

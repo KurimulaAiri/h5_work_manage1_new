@@ -122,8 +122,7 @@
             "path" : "pages/Pay/bill",
             "style" :                                                                                    
             {
-                "navigationBarTitleText": "账单",
-                "enablePullDownRefresh": false
+                "navigationBarTitleText": "账单"
             }
 			}
         ,{  

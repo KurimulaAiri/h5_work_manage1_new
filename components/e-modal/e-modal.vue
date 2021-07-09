@@ -22,7 +22,7 @@
 			},
 			width: {
 				type: String,
-				default: '75%'
+				default: '680rpx'
 			},
 			animation: {
 				type: Boolean,
@@ -73,7 +73,7 @@
 
 	.e-modal-container {
 		background-color: #fff;
-		border-radius: 3px;
+		border-radius: 12rpx;
 	}
 
 	.e-modal-mask {
@@ -86,7 +86,7 @@
 		visibility: visible;
 	}
 	.initial_box .e-modal .e-modal-container{
-		    width: 680rpx !important;
+		    width: 700rpx ;
 			    position: relative;
 	}
 </style>

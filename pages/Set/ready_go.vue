@@ -17,9 +17,9 @@
 		methods: {
 			//寄件点选择页
 			goSelectDeliveryPoint(){
-				uni.navigateTo({
-					url: '../express/SelectDeliveryPoint',
-				})
+			window.location.href =  uni.getStorageSync('domain') + `/h5_work_manage1?openid=${uni.getStorageSync('openid')}&is_admin=${uni.getStorageSync(
+				'is_admin'
+			)}&state=${uni.getStorageSync('sceneFirst')}`;
 				
 			}
 			

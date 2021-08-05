@@ -1,9 +1,9 @@
 <template>
 	<view>
 		  <view class="tit">无月结：在线支付运费，由公司管理员统一充值，员工下单寄件时预先从账户余额中冻结运费，快递员揽件成功后扣除实际运费</view>
-		  
+		  <!-- <view class="tit">无月结处于内测阶段,如需体验请联系客服：<a href='tel:0592-5735632'>0592-5735632</a></view> -->
 	
-		<view class="exp_box">
+		<view class="exp_box" style="margin-bottom: 80rpx;">
 			<view class="exp_tit">
 				<text class="icon">&#xe9f6;</text>支持<text class="bold">在线支付</text>的快递公司
 			</view>
@@ -11,6 +11,9 @@
 				 <view class="exp_item">
 				 	  <image  class="img" src="../../static/images/logo/logo_sf.png" mode=""></image>
 					  <view class="name">顺丰速运</view>
+					  <view class="nc">
+					  		(内测中)
+					  </view>
 				 </view>
 			</view>
 		</view>
@@ -70,7 +73,7 @@
 			goNext(){
 				//是在为只显示无月结
 				this.SetMonth_select()
-				uni.setStorageSync('isMouth_code', false); //无月结账号进入， 用于弹出信息
+				uni.setStorageSync('isMouth_code', 1); //无月结账号进入， 用于弹出信息
 				uni.navigateTo({
 					url: './ready_go',
 				})
@@ -121,6 +124,10 @@
 			text-align: left;
 			padding: 20rpx 40rpx;
 			box-sizing: border-box;
+}
+.tit a{
+	color: #2882d8;
+	text-decoration: none;
 }
 
 .next{
@@ -201,5 +208,10 @@
 }
 .exp_items2 {
 	justify-content: space-between;
+}
+.nc{
+	color: #2882d8;
+	margin-top: 30rpx;
+
 }
 </style>

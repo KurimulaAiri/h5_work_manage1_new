@@ -58,13 +58,26 @@
 
 	export default {
 		onLoad: function(options) {
-		console.log(options)
-		this.balance = options.balance
-		this.frozen_amount = options.frozen_amount
+		console.log(options)	
+		},
+		
+		onShow: function(options) {
+			this.showOperating_1 = uni.getStorageSync('showOperating_1') //不再提醒
+		
+			if (uni.getStorageSync('is_ent') == true) {
+				this.is_ent = true
+				this.getCompany() //获取公司名称
+			} else {
+				this.is_ent = false
+				this.getCompany() //获取公司名称
+			}
+		
+		
 		
 		},
 		data() {
 			return {
+					is_ent: '', //是不是企业版
 				balance:'',//总额
 				frozen_amount:''//冻结
 			}
@@ -84,7 +97,24 @@
 					url: './bill',
 				})
 			},
-
+			//获取公司信息
+			getCompany() {
+				var root = this;
+				let url = ''
+				if (this.is_ent == true) {
+					url = 'ent_get_company_info' //企业
+				} else {
+					url = 'company_info' //通用
+				}
+				Http.get(url).then((res) => {
+					let companyinfo = res.data.data;
+					if (companyinfo != null && companyinfo != '') {
+						root.balance = companyinfo.balance
+						root.frozen_amount = companyinfo.frozen_amount
+					}
+			
+				})
+			},
 
 
 		}

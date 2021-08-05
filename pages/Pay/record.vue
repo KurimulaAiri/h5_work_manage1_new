@@ -45,7 +45,7 @@
 			return {
 				recordList: [], //记录订单数组
 				month: '全部月份', //月份
-				recordType: ['全部状态', '交易成功', '交易关闭'], //状态 0:未付款；1已付款； 3订单关闭
+				recordType: ['全部状态','待支付', '交易成功','交易关闭'], //状态 0:未付款；1已付款； 3订单关闭
 				TypeIndex: 0, //状态下标 0-0  1-1  2-3
 				status: '0,1,3', //查询状态
 
@@ -65,8 +65,11 @@
 				if (this.TypeIndex == 0) {
 					this.getAllList() //全部 0 1 3
 				} else if (this.TypeIndex == 1) {
-					this.getSucceedList() //交易成功  1
+					this.getUnpaidList() //待支付  0
+			
 				} else if (this.TypeIndex == 2) {
+							this.getSucceedList() //交易成功  1
+				}  else if (this.TypeIndex == 3) {
 					this.getCloseList() //交易关闭 3
 				}
 			},
@@ -101,6 +104,12 @@
 			//交易成功 1
 			getSucceedList() {
 				this.status = '1';
+				this.recordList = [];
+				this.getRecordList();
+			},
+			//待支付 2
+			getUnpaidList() {
+				this.status = '0';
 				this.recordList = [];
 				this.getRecordList();
 			},
@@ -186,7 +195,7 @@
 	.item_order {
 		font-size: 30rpx;
 		color: #333333;
-		font-weight: bold;
+		/* font-weight: bold; */
 		margin-bottom: 10rpx;
 	}
 

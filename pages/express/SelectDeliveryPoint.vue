@@ -96,7 +96,7 @@
 					<view class="location_name" v-if="site_list.length > 0" style="  font-size: 24rpx;color: #777777; margin: 10rpx;margin-left: 60rpx;">
 						以下为最近的寄件点，点击进入寄件 </view>
 
-					<view class="pointList" v-if="site_list.length > 0">
+					<view class="pointList " v-if="site_list.length > 0">
 						<view class="point-item" :class=" item.expired ? 'point-item-no': ''" v-for="(item, index) in site_list" :key='index'
 						 @tap='pointChange(item)'>
 
@@ -139,7 +139,7 @@
 
 
 		<!-- 寄件点 -->
-		<view class="pointList" v-if="DeliveryPointList.length > 0">
+		<view class="pointList margin-b140" v-if="DeliveryPointList.length > 0">
 			<view class="point-item" :class=" item.expired ? 'point-item-no': ''" v-for="(item, index) in DeliveryPointList"
 			 :key='index' @tap='pointChange(item)'>
 
@@ -282,10 +282,10 @@
 						温馨提示
 						<text class="closeIcon" @click.stop="showHaveMouth = false">&#xe9ee;</text>
 					</view>
-					<view class="mouth_msg">您的账号：{{userInfo.user_login}}</view>
+					<view class="mouth_msg">您的账号：{{userInfo.id}}</view>
 					<view class="mouth_msg">初始密码：123456</view>
-					<view class="mouth_msg">当前套餐：{{userInfo.ownerEditionName}}</view>
-					<view class="mouth_msg">{{userInfo.expired_msg}}</view>
+					<view class="mouth_msg">当前套餐：{{userInfo.name}}</view>
+					<view class="mouth_msg">到期时间：{{userInfo.expired_time}}</view>
 					<view class="mouth_btn1" @click.stop="showHaveMouth = false">
 						我知道了
 					</view>
@@ -297,7 +297,7 @@
 
 
 		<!-- 无月结账号弹出框- showNoMouth -->
-		<template>
+	<!-- 	<template>
 			<e-modal :visible.sync="showNoMouth" @cancel="showNoMouth = false">
 				<view class="mouth_box">
 					<view class="mouth_title">
@@ -319,8 +319,50 @@
 				</view>
 
 			</e-modal>
+		</template> -->
+		
+		
+		<template>
+			<e-modal :visible.sync="showNoMouth" @cancel="showNoMouth = false">
+				<view class="mouth_box">
+					<view class="mouth_title">
+						温馨提示
+						<text class="closeIcon" @click.stop="showNoMouth = false">&#xe9ee;</text>
+					</view>
+					<view class="mouth_msg2">当前选择的是无月结模式，一键下单，高效上门收件，支持顺丰速运，京东快递，德邦快递，
+					<text style="color: #2882D8;" @click="pointChange(DeliveryPointList[0])">立即寄件</text>~
+					</view>
+					<view class="btn_box">
+						<view class="mouth_btn2  mouth_btn3" @click.stop="showNoMouth = false">
+							关闭
+						</view>
+						<view class="mouth_btn2" @click="pointChange(DeliveryPointList[0])" >
+							立即寄件
+						</view>
+					</view>
+				
+				</view>
+		
+			</e-modal>
 		</template>
-
+		
+		
+		<!-- 无内测资格  qualification-->
+<!-- 		<template>
+			<e-modal :visible.sync="qualification" @cancel="qualification = false" width="680rpx">
+				<view class="mouth_box">
+					<view class="mouth_title">
+						温馨提示
+						<text class="closeIcon" @click.stop="qualification = false">&#xe9ee;</text>
+					</view>
+					<view class="mouth_msg2">无月结处于内测阶段,如需体验请联系客服：<a href='tel:0592-5735632'>0592-5735632</a></view>
+					<view class="mouth_btn1" @click="doCall()">
+						<a href='tel:0592-5735632'>联系客服</a>
+					</view>
+				</view>
+			</e-modal>
+		</template> -->
+		<!-- 无内测资格 -->
 
 
 
@@ -345,6 +387,7 @@
 	export default {
 
 		onShow: function(options) {
+			
 			//修改高度
 			uni.onWindowResize((res) => {
 				this.getCurrentSwiperHeight('.bgimg');
@@ -378,7 +421,6 @@
 			} else {
 				let is_admin = window.location.href.split('is_admin=')[1].split('&')[0];
 				uni.setStorageSync('is_admin', is_admin);
-
 			}
 			if (window.location.href.indexOf('state=') === -1) {
 				return
@@ -418,6 +460,10 @@
 
 		data() {
 			return {
+				qualification:false, //内测资格
+				Isnomonth_company:false, //内测资格
+				
+				
 				index0: 'bottom-box-left bottom-box-select',
 				index1: 'bottom-box-right',
 
@@ -459,11 +505,7 @@
 
 				showHaveMouth: false, //展示设置完月结快递的弹框	
 				showNoMouth: false, //展示无月结快递的弹框
-				userInfo: { //用户账号信息
-					user_login: 'wwwwyxhhhhhh', //账号
-					expired_msg: '版本到期时间：2021-12-28 23:59:59', //账号时间信息
-					ownerEditionName: '尊享版', //版本名称
-				},
+				userInfo: {},
 
 
 
@@ -477,6 +519,25 @@
 			dragBall
 		},
 		methods: {
+			
+			doCall(){
+					uni.makePhoneCall({
+						phoneNumber: '0592-5735632' 
+					});
+			},
+			//（判断公司是否支持无月结）
+			get_probation(str) {
+				let root = this;
+				Http.post('get_nomonth_company', {}).then((res) => {
+					if (res.data.success) {
+						this.Isnomonth_company = true
+					}else{
+						this.Isnomonth_company = false
+					}
+					uni.setStorageSync('Isnomonth_company',this.Isnomonth_company)
+				})
+			
+			},
 			// 去充值页面
 			goPay(){
 				uni.navigateTo({
@@ -551,14 +612,13 @@
 						});
 					}
 				});
-
 				// console.log('没进入');
 
 
-				// setTimeout(function() {
-				// 	root.getlocation_reminder()
-				// 	// uni.hideLoading();
-				// }, 500);
+				setTimeout(function() {
+					// root.getlocation_reminder()
+					uni.hideLoading();
+				}, 2000);
 
 			},
 
@@ -673,6 +733,8 @@
 						this.getLocation() // 获取定位信息
 						this.getPointList() //获取初始列表
 						this.showEmpower = false
+						window.location.href =
+							`${uni.getStorageSync('domain')}/h5_work_manage1?openid=${uni.getStorageSync('openid')}&is_admin=${uni.getStorageSync('is_admin')}&state=${uni.getStorageSync('sceneFirst')}`;
 					} else {
 						console.log('错误信息', res.data.message);
 						uni.showModal({
@@ -800,22 +862,32 @@
 						}
 
 						this.location_notice = res.data.data.location_notice, //是否开启定位提醒
-							this.adminpop = res.data.data.pop, //管理员弹窗
-							this.site_list = res.data.data.site_list //定位点提示展示的寄件点列表
+						this.adminpop = res.data.data.pop, //管理员弹窗
+						this.site_list = res.data.data.site_list //定位点提示展示的寄件点列表
 						uni.setStorageSync('kdm_qyb_token', res.data.data.token);
 						uni.setStorageSync('is_ent', res.data.data.is_ent);
 						if (this.location_notice == 1) {
 							this.showLocationReminder = true
 						}
+						this.get_probation() //判断公司是否支持无月结
 
 
+
+						
+						console.log('isMouth_code',uni.getStorageSync('isMouth_code') == false)
+						
 						// 通过设置月结无月结账后首次进来之后 区别判断弹框 isMouth_code true 月结， false无月结
-
-						if (uni.getStorageSync('isMouth_code') == true) {
+						if (uni.getStorageSync('isMouth_code') == 2  ) {
+							this.userInfo = uni.getStorageSync('userInfo')
 							this.showHaveMouth = true
 							uni.removeStorageSync('isMouth_code')
-						} else if (uni.getStorageSync('isMouth_code') == false) {
-							this.showNoMouth = true
+						}  
+						if (uni.getStorageSync('isMouth_code') == 1  ) {
+							if(this.Isnomonth_company){
+								this.showNoMouth = true
+							}else{
+								this.qualification = true
+							}
 							uni.removeStorageSync('isMouth_code')
 						}
 
@@ -861,7 +933,9 @@
 							title: '提示',
 							content: '生成账号成功',
 						})
+						// uni.setStorageSync('userInfo', res.data.data )
 						uni.setStorageSync('sceneFirst', res.data.data.state)
+						uni.setStorageSync('kdm_qyb_token', res.data.data.token);
 						this.sceneFirst = uni.getStorageSync('sceneFirst')
 						// this.getLocation() // 获取定位信息
 						// this.getPointList() //获取初始列表
@@ -906,7 +980,7 @@
 		height: 100%;
 		font-family: '微软雅黑';
 		background-color: #fff;
-		overflow-x: hidden;
+		/* overflow-x: hidden; */
 	}
 
 	.wrap-search {
@@ -1345,7 +1419,7 @@
 
 	.bottom-box {
 		position: fixed;
-		bottom: 30px;
+		bottom: 40rpx;
 		display: flex;
 		justify-content: center;
 		width: 100%;
@@ -1419,7 +1493,10 @@
 		margin: 0 20rpx;
 		margin-bottom: 10rpx;
 	}
-
+	.mouth_msg2 a{
+		color: #333333;
+		text-decoration: none;
+	}
 	.mouth_btn1 {
 		width: 360rpx;
 		height: 80rpx;
@@ -1431,6 +1508,10 @@
 		color: #ffffff;
 		font-weight: bold;
 		margin: 40rpx auto;
+	}
+	.mouth_btn1 a{
+			color: #ffffff;
+			text-decoration: none;
 	}
 	.btn_box{
 		display: flex;
@@ -1450,5 +1531,8 @@
 	}
 	.mouth_btn3{
 		background-color:#dddddd;
+	}
+	.margin-b140{
+		padding-bottom: 140rpx;
 	}
 </style>

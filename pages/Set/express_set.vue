@@ -9,14 +9,16 @@
 
 		<!-- 循环快递 - 快运 -->
 		<view class="Setexp_items">
-			<view class="Setexp_item" v-for="(item,index) in expressList" :key='index'  v-if="item.categories == DataCategories ">
+			<view class="Setexp_item" v-for="(item,index) in expressList" :key='index'  v-if="(item.categories == DataCategories ) && (item.shipper_code != 'JD')">
 				<view class="Setexp_item_top">
 					<view class="name_img">
 						<image class="Setexp_item_img" :src="item.personal_logo" mode=""></image>
 						<view class="name">{{item.eps_name}}</view>
 					</view>
-					<view class="checkbox">
-						<checkbox style="transform: scale(0.8);" :checked="item.checked" @click="doShowSet(item,index)" />
+					<view class="checkbox" @click="doShowSet(item,index)">
+						<img src="../../static/images/checked0.png"  v-if="item.checked == false"></image>
+						<img src="../../static/images/checked1.png"  v-else></image>
+						
 					</view>
 				</view>
 				<view class="Setexp_item_line" v-if="item.site"></view>
@@ -27,109 +29,127 @@
 							<view class="msg_news">{{item.site}}</view>
 						</view>
 						<!-- EMS -->
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'EMS' ">
+						<view  v-if="item.shipper_code == 'EMS' ">
+						<view class="bottom_msg_item">
 							<view class="msg_name">大客户代码</view>
 							<view class="msg_news">{{item.app_id}} </view>
 						</view>
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'EMS' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">密码</view>
 							<view class="msg_news">{{item.app_key}}</view>
+						</view>
 						</view>
 						<!-- EMS -->
 
 						<!-- 中通速递 -->
-						<view class="bottom_msg_item" v-else-if="item.shipper_code == 'ZTO' ">
+						<view  v-if="item.shipper_code == 'ZTO' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">客户账号</view>
 							<view class="msg_news">{{item.app_id}} </view>
 						</view>
-						<view class="bottom_msg_item" v-else-if="item.shipper_code == 'ZTO' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">接口密码</view>
 							<view class="msg_news">{{item.app_key}}</view>
+						</view>
 						</view>
 						<!-- 中通速递 -->
 
 						<!-- 中通快运 -->
-						<view class="bottom_msg_item" v-else-if="item.shipper_code == 'ZTOKY' ">
+						<view  v-if="item.shipper_code == 'ZTOKY' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">商家CP</view>
 							<view class="msg_news">{{item.app_id}} </view>
 						</view>
-						<view class="bottom_msg_item" v-else-if="item.shipper_code == 'ZTOKY' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">商户秘钥</view>
 							<view class="msg_news">{{item.app_key}}</view>
+						</view>
 						</view>
 						<!-- 中通快运 -->
 
 						<!-- 圆通速递 -->
-						<view class="bottom_msg_item" v-else-if="item.shipper_code == 'YTO' ">
+						<view  v-if="item.shipper_code == 'YTO' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">商家代码</view>
 							<view class="msg_news">{{item.app_id}} </view>
 						</view>
-						<view class="bottom_msg_item" v-else-if="item.shipper_code == 'YTO' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">秘钥串</view>
 							<view class="msg_news">{{item.app_key}}</view>
+						</view>
 						</view>
 						<!-- 圆通速递 -->
 
 						<!-- 极兔快递 -->
-						<view class="bottom_msg_item" v-else-if="item.shipper_code == 'JTSD' ">
+						<view  v-if="item.shipper_code == 'JTSD' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">客户编号</view>
 							<view class="msg_news">{{item.app_id}} </view>
 						</view>
-						<view class="bottom_msg_item" v-else-if="item.shipper_code == 'JTSD' ">
+						<view class="bottom_msg_item">
 							<view class="msg_name">密码</view>
 							<view class="msg_news">{{item.app_key}}</view>
+						</view>
 						</view>
 						<!-- 极兔快递 -->
 
 						<!-- 申通 -->
-						<view class="bottom_msg_item" v-else-if="item.shipper_code == 'STO' ">
+							<view  v-if="item.shipper_code == 'STO' ">
+						<view class="bottom_msg_item">
 							<view class="msg_name">网点编码</view>
 							<view class="msg_news">{{item.site_code}} </view>
 						</view>
-						<view class="bottom_msg_item" v-else-if="item.shipper_code == 'STO' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">客户编码</view>
 							<view class="msg_news">{{item.app_id}} </view>
 						</view>
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'STO' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">电子面单密码</view>
 							<view class="msg_news">{{item.app_key}} </view>
 						</view>
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'STO' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">月结客户编码</view>
 							<view class="msg_news">{{item.month_code}}</view>
+						</view>
 						</view>
 						<!-- 申通 -->
 
 						<!-- 百世汇通 -->
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'HTKY' ">
+						<view  v-if="item.shipper_code == 'HTKY' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">站点账户</view>
 							<view class="msg_news">{{item.app_id}} </view>
 						</view>
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'HTKY' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">站点密码</view>
 							<view class="msg_news">{{item.app_key}} </view>
+						</view>
 						</view>
 						<!-- 百世汇通 -->
 
 						<!-- 邮政包裹 -->
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'YZPY' ">
+						<view  v-if="item.shipper_code == 'YZPY' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">大客户代码</view>
 							<view class="msg_news">{{item.app_id}} </view>
 						</view>
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'YZPY' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">密码</view>
 							<view class="msg_news">{{item.app_key}} </view>
+						</view>
 						</view>
 						<!-- 邮政包裹 -->
 
 						<!-- 韵达快递 - 韵达快运 -->
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'YD' || item.shipper_code == 'YDKY' ">
+							<view  v-if="item.shipper_code == 'YD' || item.shipper_code == 'YDKY' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">客户ID</view>
 							<view class="msg_news">{{item.app_id}} </view>
 						</view>
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'YD'  || item.shipper_code == 'YDKY'">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">接口联调密码</view>
 							<view class="msg_news">{{item.app_key}} </view>
+						</view>
 						</view>
 						<!-- 韵达快递 -韵达快运 -->
 
@@ -141,13 +161,15 @@
 						<!-- 顺丰速运 -->
 
 						<!-- 德邦快递 -->
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'DBL' ">
+						<view   v-if="item.shipper_code == 'DBL' ">
+						<view class="bottom_msg_item">
 							<view class="msg_name">面单账号</view>
 							<view class="msg_news">{{item.app_id}} </view>
 						</view>
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'DBL' ">
+						<view class="bottom_msg_item">
 							<view class="msg_name">面单密码</view>
 							<view class="msg_news">{{item.app_key}} </view>
+						</view>
 						</view>
 						<!-- 德邦快递 -->
 
@@ -159,85 +181,101 @@
 						<!-- 德邦快运 -->
 
 						<!-- 跨越快运 -->
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'KYE' ">
+						<view   v-if="item.shipper_code == 'KYE' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">面单账号</view>
 							<view class="msg_news">{{item.app_id}} </view>
 						</view>
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'KYE' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">面单密码</view>
 							<view class="msg_news">{{item.app_key}} </view>
+						</view>
 						</view>
 						<!-- 跨越快运 -->
 
 						<!-- 百世快运 -->
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'KYE' ">
+						<view   v-if="item.shipper_code == 'BTWL' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">商家账户</view>
 							<view class="msg_news">{{item.app_id}} </view>
 						</view>
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'KYE' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">账户密码</view>
 							<view class="msg_news">{{item.app_key}} </view>
+						</view>
 						</view>
 						<!-- 百世快运 -->
 
 
 						<!-- 天地华宇 -->
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'HOAU' ">
+						<view   v-if="item.shipper_code == 'HOAU' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">网点编号</view>
 							<view class="msg_news">{{item.app_id}} </view>
 						</view>
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'HOAU' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">网点代码</view>
 							<view class="msg_news">{{item.app_key}} </view>
 						</view>
+							</view>
 						<!-- 天地华宇 -->
 
 						<!-- 安能快运-->
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'ANKY' ">
+						<view   v-if="item.shipper_code == 'ANKY' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">客户编号</view>
 							<view class="msg_news">{{item.app_id}} </view>
 						</view>
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'ANKY' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">客户密钥</view>
 							<view class="msg_news">{{item.app_key}} </view>
+						</view>
 						</view>
 						<!-- 安能快运 -->
 
 						<!-- 速尔快递-->
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'SURE' ">
+						<view   v-if="item.shipper_code == 'SURE' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">网点编号</view>
 							<view class="msg_news">{{item.app_id}} </view>
 						</view>
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'SURE' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">客户编号</view>
 							<view class="msg_news">{{item.app_key}} </view>
 						</view>
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'SURE' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">取件员编号</view>
 							<view class="msg_news">{{item.month_code}} </view>
+						</view>
 						</view>
 						<!-- 速尔快递 -->
 
 						<!-- 优速快递-->
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'UC' ">
+						<view   v-if="item.shipper_code == 'UC' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">面单账号</view>
 							<view class="msg_news">{{item.app_id}} </view>
 						</view>
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'UC' ">
+						<view class="bottom_msg_item" >
 							<view class="msg_name">面单密码</view>
 							<view class="msg_news">{{item.app_key}} </view>
+						</view>
 						</view>
 						<!-- 优速快递 -->
 
 						<!-- 壹米滴答-->
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'YMDD' ">
-							<view class="msg_name">商家id</view>
-							<view class="msg_news">{{item.app_id}} </view>
+						
+						<view   v-if="item.shipper_code == 'YMDD' ">
+							<view class="bottom_msg_item">
+								<view class="msg_name">商家id</view>
+								<view class="msg_news">{{item.app_id}} </view>
+							</view>
+							<view class="bottom_msg_item" >
+								<view class="msg_name">订购申请id</view>
+								<view class="msg_news">{{item.app_key}} </view>
+							</view>
 						</view>
-						<view class="bottom_msg_item" v-if="item.shipper_code == 'YMDD' ">
-							<view class="msg_name">订购申请id</view>
-							<view class="msg_news">{{item.app_key}} </view>
-						</view>
+					
 						<!-- 壹米滴答 -->
 
 						<!-- 京东快递-->
@@ -277,7 +315,7 @@
 						<text class="closeIcon" @click.stop="closeSet()">&#xe9ee;</text>
 					</view>
 					<view class="Set_item">
-						<view class="title">网点名称</view>
+						<view class="title"><text style="color: red;">*</text>网点名称</view>
 						<input class="set-input" v-model="temporaryItem.site" placeholder='输入网点信息，便于区分' placeholder-class="placeholder"></input>
 					</view>
 
@@ -352,7 +390,7 @@
 					<!-- 申通快递 -->
 					<view class="pd_shipper_code" v-if="temporaryItem.shipper_code == 'STO' ">
 						<view class="Set_item">
-							<view class="title">网点编码</view>
+							<view class="title"><text style="color: red;">*</text>网点编码</view>
 							<input class="set-input" v-model="temporaryItem.site_code" placeholder='请输入网点编码，可联系网点提供' placeholder-class="placeholder"></input>
 						</view>
 						<view class="Set_item">
@@ -595,11 +633,20 @@
 <script>
 	import Http from '../../static/utils/http.js';
 	export default {
-		// onLoad: function() {
-		// 	this.getSelectExpress() //获取快递快运的公司
+		onLoad: function() {
+			if(uni.getStorageSync('userInfo').express_company_num_limit_type ==2){
+				var  userInfo = uni.getStorageSync('userInfo')
+				this.ExpMaxnumber = userInfo.express_company_num_limit
+				console.log('this.ExpMaxnumber',this.ExpMaxnumber)
+			}else{
+				this.ExpMaxnumber = 100
+			}
 			
-		// },
+		},
 		onShow:function(){
+		
+			
+			
 			//获取分享寄件参数
 			this.getSetData()
 			
@@ -617,6 +664,7 @@
 				temporaryItem: {}, //临时数据
 				cantBtn:false, //防止多次点击提交
 				SetData:'',//分享寄件中设置的参数 获取id
+				ExpMaxnumber:'' //快递上限数
 				
 				
 			}
@@ -639,8 +687,8 @@
 				  	root.addConfig(root.expressList[i])
 				  }
 				  //最后一个数组后 进入下一步
-				  if (i = root.expressList.length -1 ) {
-					uni.setStorageSync('isMouth_code', true); //月结账号进入， 用于弹出信息
+				  if (i == root.expressList.length -1  ) {
+					uni.setStorageSync('isMouth_code', 2); //月结账号进入， 用于弹出信息
 				  	uni.navigateTo({
 				  		url: './ready_go',
 				  	})
@@ -675,35 +723,41 @@
 				});
 			},
 			
-			
-
 			// 确认添加快递公司
 			addConfig(item) {
-			
+				var root = this
 				const para = {
 					site: item.site,
 					shipper_code: item.shipper_code,
 					seq: 0,
-					app_id: item.app_id,
-					app_key: item.app_key,
-					month_code: item.month_code,
-					tmpl_id: 85, //通用一联单76*130
+					app_id: item.app_id ?  item.app_id : '',
+					app_key: item.app_key ?  item.app_key : '',
+					month_code: item.month_code ?  item.month_code : '',
 					account_type: 0,
-					site_code: item.site_code
+					site_code: item.site_code ?  item.site_code : '',
 				};
-
+				if(item.shipper_code == 'JD'){ 
+					para.tmpl_id = 55 //京东两联100*113
+				}else{
+					para.tmpl_id = 85 //通用一联单76*130 
+				}				
 				Http.post('/expressconfig', para).then((res) => {
 					if (res.data.success) {
+							
 						uni.showToast({
-							title: item.eps_name + '添加成功',
+							title:  '添加成功',
 							icon: 'none',
 							duration: 5000
 						})
+					}else{
+						uni.showToast({
+							title: res.data.message,
+							icon: 'none',
+							duration: 2000
+						})
 					}
 				}).catch(() => {
-	
 				});
-				
 			},
 
 
@@ -728,19 +782,45 @@
 			doShowSet(item, index) {
 				var root = this
 				console.log("item,index", item, index, item.site)
-				if (item.checked) { //选中改为未选择
-					item.checked = false
-				} else { //未选择改为选中 
-					item.checked = true
-					if (item.site == undefined) { //没有添加过信息打开填写
-						root.showSet = true
-						root.temporaryItem = {} // 置空临时数组--防止保留之前数据
-						root.temporaryItem.ExpressIndex = index
-						root.temporaryItem.eps_name = item.eps_name
-						root.temporaryItem.shipper_code = item.shipper_code
-						console.log('root.temporaryItem------', root.temporaryItem)
-					}
-				}
+				//先判断选择的快递是不是已经大于快递最大值
+				 var total = 0;
+				      for (var i = root.expressList.length - 1; i >= 0; i--) {
+				         root.expressList[i].checked == true ? total++ : ''
+				 }
+				 console.log('最大个数',total)
+				 
+				 if(root.ExpMaxnumber <= total && item.checked == false){
+					 console.log('到达最大个数')
+						uni.showModal({
+							title: '提示',
+							content: uni.getStorageSync('userInfo').name+'套餐仅支持'+ root.ExpMaxnumber +'家快递公司',
+							showCancel:false,
+							confirmText:'我知道了',
+							success: (res) => {
+								root.expressList[index].checked = false
+							}
+						});
+					 return
+				 }else{
+					 if (item.checked) { //选中改为未选择
+					 	item.checked = false
+					 } else { //未选择改为选中 
+					 	item.checked = true
+					 	if (item.site == undefined) { //没有添加过信息打开填写
+					 		root.showSet = true
+					 		root.temporaryItem = {} // 置空临时数组--防止保留之前数据
+					 		root.temporaryItem.ExpressIndex = index
+					 		root.temporaryItem.eps_name = item.eps_name
+					 		root.temporaryItem.shipper_code = item.shipper_code
+					 		console.log('root.temporaryItem------', root.temporaryItem)
+					 	}
+					 }
+				 }
+				 
+
+				 
+				
+			
 
 			},
 			//关闭弹框
@@ -764,6 +844,15 @@
 			//填写快递信息 
 			doSetMsg() {
 				var root = this
+				
+				if (root.temporaryItem.site == '' || root.temporaryItem.site == undefined) {
+					uni.showToast({
+						title: '请输入网点名称!',
+						icon: 'none',
+						duration: 2000
+					})
+					return;
+				}
 
 				// 中通速递
 				if (root.temporaryItem.shipper_code == 'ZTO') {
@@ -846,7 +935,15 @@
 				}
 
 				// 申通
-				if (root.temporaryItem.shipper_code == 'STO') {
+				if (root.temporaryItem.shipper_code == 'STO') {					
+					if (root.temporaryItem.site_code == '' || root.temporaryItem.site_code == undefined) {
+						uni.showToast({
+							title: '请输入网点编码，可联系网点提供!',
+							icon: 'none',
+							duration: 2000
+						})
+						return;
+					}
 					if (root.temporaryItem.app_id == '' || root.temporaryItem.app_id == undefined) {
 						uni.showToast({
 							title: '请输入客户编号，可联系网点提供!',
@@ -1178,7 +1275,7 @@
 	.Setexp_items {
 		width: 700rpx;
 		margin: 20rpx auto;
-		margin-bottom: 160rpx;
+		padding-bottom: 160rpx;
 
 	}
 
@@ -1331,5 +1428,9 @@
 
 	.Setexp_item_bottom {
 		margin-top: 20rpx;
+	}
+	.checkbox img{
+		width: 34rpx;
+		height: 34rpx;
 	}
 </style>

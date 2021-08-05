@@ -2,7 +2,7 @@
 	<view>
 		<view class="set_bg"></view>
 		<!-- 去月结 -->
-		<view class="set_item " style="margin-top: -110rpx;"  @click="goUrl('mouth')">
+		<view class="set_item " style="margin-top: -110rpx;"  @click="get_probation('mouth')">
 			<image class="set_item_img" src="../../static/images/setl_icon1.png" mode=""></image>
 			<view class="set_msg">
 				<view class="tit">
@@ -20,7 +20,7 @@
 
 
 		<!-- 无月结 -->
-		<view class="set_item " @click="goUrl('no')">
+		<view class="set_item " @click="get_probation('no')">
 			<image class="set_item_img" src="../../static/images/setl_icon2.png" mode=""></image>
 			<view class="set_msg">
 				<view class="tit">
@@ -47,18 +47,61 @@
 			}
 		},
 		methods: {
-				goUrl(str){
-					if( str == 'mouth'){
-						uni.navigateTo({
-							url: './express_set',
-						})
-					}else{
-						uni.navigateTo({
-							url: './No_month',
-						})
-					}
+				// goUrl(str){
+				// 	if( str == 'mouth'){
+				// 		uni.navigateTo({
+				// 			url: './express_set',
+				// 		})
+				// 	}else{
+				// 		uni.navigateTo({
+				// 			url: './No_month',
+				// 		})
+				// 	}
 					
-				},
+				// },
+				
+				//（点击分配套餐）
+				get_probation(str) {
+					let root = this;
+					Http.post('probation', {
+						openid: uni.getStorageSync('openid'),
+						is_nomonth:str == 'mouth' ? '0' :'1' , //是否无月结 1 是 0 否
+					}).then((res) => {
+						if (res.data.success) {
+							console.log('正确信息', res.data.message);
+							uni.setStorageSync('userInfo', res.data.data )
+							if( str == 'mouth'){
+								uni.navigateTo({
+									url: './express_set',
+								})
+							}else{
+								uni.navigateTo({
+									url: './No_month',
+								})
+							}
+							
+						} else {
+							console.log('错误信息', res.data.message);
+							uni.showModal({
+								title: '提示',
+								content: res.data.message,
+								confirmText: '确定',
+								success: function(res) {
+									if (res.confirm) {
+										console.log('用户点击确定');
+									} else if (res.cancel) {
+										console.log('用户点击取消');
+									}
+								}
+							})
+				
+						}
+					})
+				
+				}
+				
+				
+				
 		}
 	}
 </script>

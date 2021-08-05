@@ -20,7 +20,8 @@
 			</view>
 
 			<view class="money_item_other">
-				<input class="money_input" type="text" :value="Inputmoney" @input="dpINput" @focus='ChangeInput' placeholder="请输入整数金额" />
+				<input class="money_input" type="number" v-model="Inputmoney"    @blur.prevent="dpINput(Inputmoney)"   @focus='ChangeInput' placeholder="请输入大于10的整数金额" />
+				<text v-if="Inputmoney != '' " class="pla_y">元</text>
 			</view>
 
 		</view>
@@ -93,30 +94,32 @@
 			return {
 				moneyList: [{
 						money: '30',
-						msg: '额外赠1元,到账<text style="color: #2882d8;">￥31</text>',
+						msg: '赠1元,到账<text style="color: #2882d8;">￥31</text>',
 						mark: '赠1元'
 					},
 					{
 						money: '50',
-						msg: '额外赠2元,到账<text style="color: #2882d8;">￥52</text>',
+						msg: '赠2元,到账<text style="color: #2882d8;">￥52</text>',
 						mark: '赠2元'
 					}, {
 						money: '100',
-						msg: '额外赠5元,到账<text style="color: #2882d8;">￥105</text>',
+						msg: '赠5元,到账<text style="color: #2882d8;">￥105</text>',
 						mark: '赠5元'
 					}, {
 						money: '500',
-						msg: '额外赠20元,到账<text style="color: #2882d8;">￥520</text>',
+						msg: '赠20元,到账<text style="color: #2882d8;">￥520</text>',
 						mark: '赠20元'
 					}
 				],
-				isRead: false, //阅读用户协议
+				isRead: true, //阅读用户协议
 				Onthis:0,//选择状态
 				Needitem:{},//下单需求
 				showMoney:'',//下单展示价格
 				Inputmoney:'',
 				PayMsg:'',//充值回传信息
 				isFirst:false,	//是否首次充值
+				isDiscount:0,	//是否需要赠送 0 无 1 有
+				
 
 			}
 		},
@@ -148,15 +151,30 @@
 					  this.Onthis =  index
 					  this.Needitem = item
 					  this.showMoney = item.money
+					  if(this.isFirst == true){
+						   this.isDiscount = 1
+					  }
 			},
 			//选择Input
 			ChangeInput(){
 				this.Onthis = -1
+				this.isDiscount = 0
 			},
 			//渲染价格
 			dpINput(e){
-					this.showMoney =e.detail.value;
-					this.Needitem = ''
+					console.log('111',e)
+					if(e < 10){
+						uni.showToast({
+							title: '请输入大于10的整数金额',
+							icon: 'none',
+						})
+						this.Inputmoney = '10'
+						this.showMoney = '10'
+						this.Needitem = ''
+					}else{
+						this.showMoney = e;
+						this.Needitem = ''
+					}
 			},
 			//充值
 			doPay(order){
@@ -174,12 +192,14 @@
 				}else{
 					para.price =root.showMoney
 				}
+				para.isDiscount = root.isDiscount
 				//清楚上一单状态
 				uni.removeStorageSync('HavePay')
 				uni.removeStorageSync('Payorder')
 				Http.post('initPay', para).then((res) => {
 					root.PayMsg =  res.data.data
-					// window.location.href = root.PayMsg.url
+					console.log(root.PayMsg)
+					window.location.href = root.PayMsg.url
 					uni.setStorageSync('HavePay',true)
 					uni.setStorageSync('Payorder',root.PayMsg.order_no)	
 				})
@@ -406,5 +426,16 @@
 				text-align: center;
 				line-height: 80rpx;
 
+	}
+	.money_item_other{
+		position: relative;
+	}
+	.money_item_other .pla_y{
+		position: absolute;
+		right: 20rpx;
+		top: 20rpx;
+		font-size: 18px;
+		color: #333333;
+		font-weight: bold;
 	}
 </style>

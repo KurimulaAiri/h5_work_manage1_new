@@ -16,7 +16,7 @@
 		</view>
 
 		<!-- 账户资金 -->
-		<view class="fund_box" @click.stop="go_Pay()">
+		<view class="fund_box" @click.stop="go_Pay()" v-if="is_ent &&  Isnomonth_company">
 			<view class="fund_tit">
 				<text class="icon">&#xe9f8;</text>资金账户
 			</view>
@@ -98,6 +98,24 @@
 			</view>
 
 		</view>
+		
+		
+		<!-- 无内测资格  qualification-->
+<!-- 		<template>
+			<e-modal :visible.sync="qualification" @cancel="qualification = false" width="680rpx">
+				<view class="mouth_box">
+					<view class="mouth_title">
+						温馨提示
+						<text class="closeIcon" @click.stop="qualification = false">&#xe9ee;</text>
+					</view>
+					<view class="mouth_msg2">无月结处于内测阶段,如需体验请联系客服：<a href='tel:0592-5735632'>0592-5735632</a></view>
+					<view class="mouth_btn1" @click="doCall()">
+						<a href='tel:0592-5735632'>联系客服</a>
+					</view>
+				</view>
+			</e-modal>
+		</template> -->
+		<!-- 无内测资格 -->
 
 
 
@@ -114,6 +132,8 @@
 
 		data() {
 			return {
+				// qualification: false, //内测资格
+				Isnomonth_company: false, //内测资格
 				showOperating_1: true, //提示
 				companyName: '', //公司名称
 				version: '', //版本信息
@@ -125,7 +145,9 @@
 		},
 		onShow: function(options) {
 			this.showOperating_1 = uni.getStorageSync('showOperating_1') //不再提醒
-
+			this.Isnomonth_company = uni.getStorageSync('Isnomonth_company')
+			
+			
 			if (uni.getStorageSync('is_ent') == true) {
 				this.is_ent = true
 				this.getEnt_Version() //获取版本信息--企业
@@ -142,19 +164,37 @@
 
 		},
 		methods: {
+			doCall(){
+					uni.makePhoneCall({
+						phoneNumber: '0592-5735632' 
+					});
+			},
 			
 			//去充值详情
 			goPay_details() {
-				uni.navigateTo({
-					url: '../Pay/Pay_details',
-				})
+				if(this.Isnomonth_company){
+					uni.navigateTo({
+						url: '../Pay/Pay_details',
+					})
+				}else{
+					// this.qualification = true
+				}
+				
+				
 			},
 			
 			//去充值页面
 			go_Pay() {
-				uni.navigateTo({
-					url: '../Pay/Pay?balance='+this.balance +'&frozen_amount=' + this.frozen_amount,
-				})
+				if(this.Isnomonth_company){
+					uni.navigateTo({
+						url: '../Pay/Pay?balance='+this.balance +'&frozen_amount=' + this.frozen_amount,
+					})
+				}else{
+					// this.qualification = true
+				}
+
+				
+				
 			},
 			//获取公司信息
 			getCompany() {
@@ -361,12 +401,14 @@
 		height: auto;
 		background-color: #ffffff;
 		border-radius: 20rpx;
-		position: fixed;
+		/* position: fixed; */
 		bottom: 30rpx;
 		left: 25rpx;
 		padding: 0 20rpx;
 		box-sizing: border-box;
 		margin: 30rpx auto;
+		margin-top: 60rpx;
+		padding-bottom: 10rpx;
 
 	}
 
@@ -506,5 +548,60 @@
 	.fund_box .right_icon{
 		top: 127rpx;
 		right: 45rpx;
+	}
+	
+	
+	
+	.mouth_title {
+		font-size: 36rpx;
+		line-height: 62rpx;
+		color: #282c32;
+		font-weight: bold;
+		text-align: center;
+		padding: 20rpx;
+		position: relative;
+	}
+	
+	.closeIcon {
+		font-family: iconfont;
+		font-size: 30rpx;
+		color: #999999;
+		position: absolute;
+		right: 30rpx;
+	}
+	
+	.mouth_msg {
+		color: #333333;
+		font-size: 28rpx;
+		text-align: left;
+		margin-left: 100rpx;
+		margin-bottom: 10rpx;
+	}
+	.mouth_msg2 {
+		color: #333333;
+		font-size: 28rpx;
+		text-align: center;
+		margin: 0 20rpx;
+		margin-bottom: 10rpx;
+	}
+	.mouth_msg2 a{
+		color: #333333;
+		text-decoration: none;
+	}
+	.mouth_btn1 {
+		width: 360rpx;
+		height: 80rpx;
+		background-color: #2882d8;
+		border-radius: 20rpx;
+		text-align: center;
+		line-height: 80rpx;
+		font-size: 30rpx;
+		color: #ffffff;
+		font-weight: bold;
+		margin: 40rpx auto;
+	}
+	.mouth_btn1 a{
+			color: #ffffff;
+			text-decoration: none;
 	}
 </style>

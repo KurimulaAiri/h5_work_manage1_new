@@ -3,9 +3,9 @@ class Http {
     this.accept = "application/json"
   }
   getToken() {//每次请求都带上token
- // let Token =  uni.getStorageSync('kdm_qyb_token');
+ let Token =  uni.getStorageSync('kdm_qyb_token');
  
- let Token = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImp0aSI6IjIxMTMifQ.eyJpc3MiOiJzZHQiLCJhdWQiOiJzZHRfY3VzdG9tZXIiLCJqdGkiOiIyMTEzIiwiaWF0IjoxNjI1NzA3Nzk1LCJleHAiOjE2MjU5NjY5OTUsInVpZCI6IjIxMTMiLCJzaGFyZSI6MH0.DoELx-tYEkrlaVjCUhJNRRiyPhqClzZcQFTZ4JyKsqw'
+ // let Token = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImp0aSI6IjIxMTMifQ.eyJpc3MiOiJzZHQiLCJhdWQiOiJzZHRfY3VzdG9tZXIiLCJqdGkiOiIyMTEzIiwiaWF0IjoxNjI1ODIyODQ5LCJleHAiOjE2MjYwODIwNDksInVpZCI6IjIxMTMiLCJzaGFyZSI6MH0.927QH5HF2bylXsJljePvPDrR0DFpjOnFxOf0HTpizC8'
 	
     return Token || undefined;
   }
@@ -26,7 +26,7 @@ class Http {
         method: type, 
         success: function(res){//每次请求得到的token都刷新storage
           resolve(res);
-        },
+        },	
         fail: function(res) {
           reject(res);
         }

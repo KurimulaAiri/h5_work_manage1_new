@@ -1,7 +1,7 @@
 <template>
 	<view>
 		<view class="head">
-			<view class="t1">{{(month)}}月累计消费(元)</view>
+			<view class="t1">{{(month)}}月累计支出(元)</view>
 			<view class="t2">{{record.sum}}</view>
 			<view class="t3"></view>
 			<view class="t4">寄件运费{{record.freight}}元，退款{{record.refund}}元</view>
@@ -29,6 +29,7 @@
 					</view>
 				</view>
 			</view>
+			
 			<!-- 没有查件记录-->
 			<view v-if="orderList.length == 0" style="text-align: center;">
 				<image class="no_records" src="../../static/images/1_image@2x.png" mode=""></image>
@@ -239,6 +240,7 @@
 
 	.right {
 		margin-right: 30rpx;
+		text-align: right;
 	}
 
 	.left_t1 {

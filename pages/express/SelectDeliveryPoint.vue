@@ -883,11 +883,12 @@
 							uni.removeStorageSync('isMouth_code')
 						}  
 						if (uni.getStorageSync('isMouth_code') == 1  ) {
-							if(this.Isnomonth_company){
-								this.showNoMouth = true
-							}else{
-								this.qualification = true
-							}
+							this.showNoMouth = true
+							// if(this.Isnomonth_company){
+							// 	this.showNoMouth = true
+							// }else{
+							// 	this.qualification = true
+							// }
 							uni.removeStorageSync('isMouth_code')
 						}
 

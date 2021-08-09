@@ -163,7 +163,7 @@
 			//渲染价格
 			dpINput(e){
 					console.log('111',e)
-					if(e < 10){
+					if(e < 10 || !(/(^[1-9]\d*$)/.test(e)) ){
 						uni.showToast({
 							title: '请输入大于10的整数金额',
 							icon: 'none',
@@ -176,6 +176,7 @@
 						this.Needitem = ''
 					}
 			},
+		
 			//充值
 			doPay(order){
 				var root = this

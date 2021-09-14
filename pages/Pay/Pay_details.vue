@@ -84,8 +84,6 @@
 	export default {
 		onShow: function(options) {
 			this.isFirstPay()
-			this.BindChangeMoney(this.moneyList[0],0)
-			
 			if(uni.getStorageSync('HavePay')){
 				this.papay()
 			}
@@ -128,6 +126,7 @@
 			isFirstPay(){
 					Http.post('isFirstPay').then((res) => {
 						this.isFirst = res.data.data.isFirst
+						this.BindChangeMoney(this.moneyList[0],0)
 					})
 			},
 		

@@ -43,9 +43,15 @@
 	export default {
 		data() {
 			return {
-
+				// isHave:false, //是否已经试用过
 			}
 		},
+		onShow:function(){
+			//获取选择套餐结果
+			this.get_select_result()
+		},
+		
+		
 		methods: {
 				// goUrl(str){
 				// 	if( str == 'mouth'){
@@ -59,6 +65,28 @@
 				// 	}
 					
 				// },
+				
+				//获取选择套餐结果
+				get_select_result(){
+					Http.get('get_select_result').then((res) => {
+						if (res.data.success) { 
+							if(res.data.data.pay_type_flag == 1){  //1：有月结 2 无月结
+								uni.navigateTo({
+									url: './express_set',
+								})
+							}
+							if(res.data.data.pay_type_flag == 2){  //1：有月结 2 无月结
+								uni.navigateTo({
+									url: './No_month',
+								})
+							}
+						}
+					}).catch(() => {
+						
+					});
+				},
+				
+				
 				
 				//（点击分配套餐）
 				get_probation(str) {

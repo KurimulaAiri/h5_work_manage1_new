@@ -83,9 +83,13 @@
 				expire: true, //到期
 			}
 		},
-		onShow: function(options) {
+		onLoad: function(options) {
 			this.showOperating_2 = uni.getStorageSync('showOperating_2')
-
+			if(options.token){
+				document.querySelector('.uni-page-head-hd').style.display = 'none'  
+				uni.setStorageSync('kdm_qyb_token', options.token);
+				uni.setStorageSync('is_ent', options.is_ent == 0 ? false : true);
+			}
 			if (uni.getStorageSync('is_ent') == true) {
 				this.is_ent = true
 				this.getEnt_Version() //获取版本信息--企业

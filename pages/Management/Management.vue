@@ -54,6 +54,11 @@
 				公司信息
 				<image class="right_icon" src="../../static/images/right_icon.png" mode=""></image>
 			</view>
+			<view class="form-cell" @tap="go_order_detail()">
+				<image class="form_cell_icon" src="../../static/images/icon01.png" mode=""></image>
+				寄件明细
+				<image class="right_icon" src="../../static/images/right_icon.png" mode=""></image>
+			</view>
 		</view>
 
 		<!-- 更多设置操作说明	 -->
@@ -164,6 +169,12 @@
 
 		},
 		methods: {
+			//取寄件明细
+			go_order_detail(){
+				uni.navigateTo({
+					url:'../checkExpress/checkExpress'
+				})
+			},
 			doCall(){
 					uni.makePhoneCall({
 						phoneNumber: '0592-5735632' 

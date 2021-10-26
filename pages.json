@@ -7,6 +7,18 @@
 		    }
 		},
 		{
+		    "path" : "pages/checkExpress/checkExpress",   //企业微信寄件点选择页
+		    "style": {
+		    	"navigationBarTitleText": "寄件明细"
+		    }
+		},
+		{
+		    "path" : "pages/express/express-search",   //企业微信寄件点选择页
+		    "style": {
+		    	"navigationBarTitleText": "搜索"
+		    }
+		},
+		{
 		    "path" : "pages/express/questionnaire",
 		    "style": {
 		    	"navigationBarTitleText": "问题反馈"

@@ -1,9 +1,0 @@
-{
-  "navigationBarTitleText": "包裹",
-  "enablePullDownRefresh": true,
-  "usingComponents": {
-    "bottom-producer": "/compomets/bottom-producer/bottom-producer",
-    "min-popup": "/components/min-popup",
-    "tui-actionsheet": "/compomets/tui-actionsheet/tui-actionsheet"
-  }
-}

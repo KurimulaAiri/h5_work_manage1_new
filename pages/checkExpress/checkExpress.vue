@@ -105,9 +105,12 @@
 											</view>
 
 											<!-- #endif -->
-
+														
 											<!-- 企业版 -->
 											<view class="againOrder2" v-if="edition == 'ent'">
+												<view class="againOrder3" v-if="item.logistic_code == ''||item.logistic_code == null"@click.stop='deleteOrder(item)'>
+													删除订单
+												</view>
 												<view class="againOrder3" v-if="item.cancel == true" @click.stop='cancelOrder(item)'>
 													取消订单
 												</view>
@@ -115,6 +118,9 @@
 											</view>
 											<!-- 通用版 -->
 											<view class="againOrder2" v-if="edition != 'ent'">
+												<view class="againOrder3" v-if="item.logistic_code == ''||item.logistic_code == null"@click.stop='deleteOrder(item)'>
+													删除订单
+												</view>
 												<view class="p-l" v-if="item.cancel == true" @click.stop='cancelOrder(item)'>
 													取消订单
 												</view>
@@ -284,8 +290,7 @@
 				create_endtime: "",
 				shipper_code: "",
 				status: "",
-				area_search: "",
-				biz_code: 7003,
+				biz_code: 7001,
 			}
 			uni.showLoading({
 				title: '刷新中',
@@ -621,7 +626,7 @@
 				searchInfo.wc_openid = openid;
 				searchInfo.page = root.searchPageNo;
 				console.log('searchInfo', searchInfo);
-				Http.get('wxa_order', searchInfo).then((res) => {
+				Http.get('query_order', searchInfo).then((res) => {
 					if (res.data.success) {
 						let data = res.data.data;
 						//如果第一次加载没有数据则显示没有数据

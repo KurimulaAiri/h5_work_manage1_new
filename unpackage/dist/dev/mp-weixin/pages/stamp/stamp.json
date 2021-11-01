@@ -1,7 +1,0 @@
-{
-  "navigationBarTitleText": "邮寄码",
-  "usingComponents": {
-    "kps-image-cutter": "/compomets/ksp-image-cutter/ksp-image-cutter",
-    "simple-address": "/compomets/simple-address/simple-address"
-  }
-}

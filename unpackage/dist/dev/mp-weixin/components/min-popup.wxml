@@ -1,1 +1,0 @@
-<block wx:if="{{show}}"><view class="{{['min-popup data-v-3fa1ab74',isShow?'min-show':'min-hide']}}"><view data-event-opts="{{[['tap',[['close',['$event']]]]]}}" class="min-overlay data-v-3fa1ab74" bindtap="__e"></view><view class="{{['data-v-3fa1ab74',size?'min-content-'+size:'min-content']}}"><slot></slot></view></view></block>

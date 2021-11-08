@@ -17,6 +17,7 @@
 				<view :class='index0' @click.stop="selectHeader(0)">我的包裹</view>
 				<view :class='index1' @click.stop="selectHeader(1)">查询包裹</view>
 			</view> -->
+			<view class="search_tip" v-if="headerIndex==0">默认显示最近一个月，更多包裹可通过搜索查询</view>
 			<view class='header-bottom' v-if="headerIndex == 0" @click='goExpressSearch()'>
 				<view class='header-bottom-box'>
 					<text class='header-bottom-search'>&#xe6d8;</text>
@@ -255,7 +256,7 @@
 				root.searchPageNo = 1;
 				root.orderList = [];
 				uni.removeStorageSync("searchInfo");
-				root.getOrderList();
+				root.getOrderList('qucikSearch');
 			}
 			this.version = getApp().globalData.version;
 			this.getUser()
@@ -618,14 +619,18 @@
 				})
 			},
 			//查询包裹订单数据
-			getOrderList() {
+			getOrderList(str) {
 				let root = this;
 				let openid = uni.getStorageSync('openid');
 				let searchInfo = root.searchInfo;
 				// searchInfo.status = status;
 				searchInfo.wc_openid = openid;
 				searchInfo.page = root.searchPageNo;
-				console.log('searchInfo', searchInfo);
+				if(str!='qucikSearch'){
+					searchInfo.create_starttime = this.$moment().add(-1,'month').format('YYYY-MM-DD');
+					searchInfo.create_endtime = this.$moment().format('YYYY-MM-DD');
+				}
+				console.log('searchInfo', JSON.stringify(searchInfo));
 				Http.get('query_order', searchInfo).then((res) => {
 					if (res.data.success) {
 						let data = res.data.data;
@@ -1724,5 +1729,12 @@
 	.ExpSheet_img {
 		width: 100%;
 		height: auto;
+	}
+	.search_tip{
+		display: flex;
+		justify-content: center;
+		background:white;
+		padding:10rpx 0;
+		font-size: 30rpx;
 	}
 </style>

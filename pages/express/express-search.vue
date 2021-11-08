@@ -54,6 +54,7 @@
 					<picker @change="bindShipperChange" :value="shipper_index" :range="shipper_nameArr"><view>{{shipper_nameArr[shipper_index]}}</view></picker>
 				</view>
 			</view>
+			
 
 		<!-- 	<view class='section-title'>
 				<text class='section-title-icon-text'>物流状态</text>
@@ -75,6 +76,15 @@
 			<view class='section'>
 				<view class='section-view3' @tap='goSearchPlace'>{{searchInfo.area_search==""?"全国":searchInfo.area_search}}</view>
 			</view> -->
+			
+			<view class='section-title'>
+				<text class='section-title-icon-text'>企业微信审批状态</text>
+			</view>
+			<view class='section'>
+				<view class='section-view3'>
+					<picker @change="changeStatusByWechat" :value="status_index" :range="status_arr" range-key="name"><view>{{status_arr[status_index].name||'全部'}}</view></picker>
+				</view>
+			</view>
 		</view>
 		<view class='bottom'>
 			<view class='reset' @tap='reset'>重置</view>
@@ -88,6 +98,8 @@
 	export default {
 		onLoad: function() {
 			this.getExpress();
+			//默认填充最近一个月的时间
+			this.setDefaultTime()
 		},
 		onShow: function() {
 			let area_search = uni.getStorageSync("area_search");
@@ -125,10 +137,26 @@
 				statusIndex1:false,
 				statusIndex2:false,
 				statusIndex3:false,
-				statusIndex4:false
+				statusIndex4:false,
+				status_arr:[{name:"全部"},{name:"审批中"},{name:"已通过"},{name:"已驳回"},{name:"已取消"}],
+				status_index:0,
 			}
 		},
 		methods: {
+			//企业微信状态改变
+			changeStatusByWechat(option){
+				console.log(option.detail.value,'12321213')
+				//企业微信审批状态参数
+				// this.searchInfo.create_endtime = option.detail.value;
+				this.status_index = option.detail.value
+			},
+			setDefaultTime(){
+				let startTime=this.$moment().add(-1,'month').format('YYYY-MM-DD');
+				let endTime=this.$moment().format('YYYY-MM-DD');
+				// console.log(startTime,endTime);
+				this.searchInfo.create_starttime = startTime;
+				this.searchInfo.create_endtime = endTime;
+			},
 			//获取可选包裹
 			getExpress() {
 				let root = this;

@@ -626,7 +626,7 @@
 				// searchInfo.status = status;
 				searchInfo.wc_openid = openid;
 				searchInfo.page = root.searchPageNo;
-				if(str!='qucikSearch'){
+				if(str!='qucikSearch'&&str){
 					searchInfo.create_starttime = this.$moment().add(-1,'month').format('YYYY-MM-DD');
 					searchInfo.create_endtime = this.$moment().format('YYYY-MM-DD');
 				}

@@ -82,7 +82,7 @@
 			</view>
 			<view class='section'>
 				<view class='section-view3'>
-					<picker @change="changeStatusByWechat" :value="status_index" :range="status_arr" range-key="name"><view>{{status_arr[status_index].name||'全部'}}</view></picker>
+					<picker @change="changeStatusByWechat" :value="approve_status" :range="status_arr" range-key="name"><view>{{status_arr[approve_status].name||'全部'}}</view></picker>
 				</view>
 			</view>
 		</view>
@@ -113,20 +113,22 @@
 		data() {
 			return {
 				searchInfo: {
+					approve_status: "", //审批状态，全部不传，传状态则查对应状态：1-审批中；2-已同意；3-已驳回；4-已转审
 					keyword: "",
 					create_starttime: "",
 					create_endtime: "",
 					shipper_code: "",
 					status: "",
-					biz_code: 7001,
+					biz_code: 7005,
 				},
 				searchReset: {
+					approve_status: "", //审批状态，全部不传，传状态则查对应状态：1-审批中；2-已同意；3-已驳回；4-已转审
 					keyword: "",
 					create_starttime: "",
 					create_endtime: "",
 					shipper_code: "",
 					status: "",
-					biz_code: 7001,
+					biz_code: 7005,
 				},
 				shipper_nameArr: [],
 				shipper_codeArr: [],
@@ -138,8 +140,8 @@
 				statusIndex2:false,
 				statusIndex3:false,
 				statusIndex4:false,
-				status_arr:[{name:"全部"},{name:"审批中"},{name:"已通过"},{name:"已驳回"},{name:"已取消"}],
-				status_index:0,
+				status_arr:[{name:"全部"},{name:"审批中"},{name:"已通过"},{name:"已驳回"},{name:"已取消"},{name:'未提交'}],
+				approve_status:0,
 			}
 		},
 		methods: {
@@ -294,6 +296,9 @@
 			search: function() {
 				let root = this;
 				let searchInfo = root.searchInfo;
+				if(searchInfo.approve_status == 0) {
+					searchInfo.approve_status = ''
+				}
 				searchInfo.status = root.getStatus();
 				searchInfo.shipper_code = root.shipper_codeArr[root.shipper_index];
 				uni.setStorageSync("searchInfo", searchInfo);

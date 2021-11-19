@@ -408,7 +408,7 @@
 					shipper_code: "", //包裹类型
 					status: "0,1,2,3,4,5,7,9", //物流状态
 					area_search: "", //地区
-					biz_code: 7003,
+					biz_code: 7001,
 				},
 				bannerList: { //广告信息
 					app_id: '', //跳转小程序ID
@@ -623,7 +623,7 @@
 				let openid = uni.getStorageSync('openid');
 				let searchInfo = root.searchInfo;
 				// searchInfo.status = status;
-				searchInfo.wc_openid = openid;
+				// searchInfo.wc_openid = openid;
 				searchInfo.page = root.searchPageNo;
 				console.log('searchInfo', searchInfo);
 				Http.get('query_order', searchInfo).then((res) => {
@@ -713,7 +713,6 @@
 			},
 			//跳转查看物流信息详情
 			checkExp(item) {
-				console.log(676, item)
 				var logisticsInfo = item
 				if (logisticsInfo.logistic_code != null) {
 					uni.setStorageSync('logisticsInfo', logisticsInfo);

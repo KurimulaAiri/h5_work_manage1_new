@@ -20,7 +20,8 @@
 				//#endif
 			});
 			if (process.env.NODE_ENV === 'development') {
-				uni.setStorageSync('domain', 'https://c.kuaidimao.com');
+
+				uni.setStorageSync('domain', 'https://www.kuaidimao.com');
 			} else {
 				uni.setStorageSync('domain', 'https://www.kuaidimao.com');
 			}
@@ -191,66 +192,7 @@
 			},
 			
 			
-			
-			// //地址调度器
-			// getDomain() {
-			// 	uni.showLoading({
-			// 		title: '加载中',
-			// 		//#ifdef H5 || MP-WEIXIN || MP-BAIDU
-			// 		mask: true, //支付宝不支持mask
-			// 		//#endif
-			// 	});
-			// 	if (process.env.NODE_ENV === 'development') {
-			// 		uni.setStorageSync('domain', 'https://c.kuaidimao.com');
-			// 	} else {
-			// 		uni.setStorageSync('domain', 'https://www.kuaidimao.com');
-			// 	}
-			// 	uni.hideLoading();
-			// 	this.isGetOpenid();
-			// },
-			// //是否获取openid
-			// isGetOpenid() {
-			// 	let root = this;
-			// 	if (uni.getStorageSync('openid') == '' || uni.getStorageSync('openid') == null) {
-			// 		//根据不同平台使用login登录方法		
-			// 		uni.getProvider({
-			// 			service: 'oauth',
-			// 			success: function(res) {
-			// 				uni.login({
-			// 					provider: res.provider,
-			// 					success: function(res) {
-			// 						root.getOpenid(res.code);
-			// 					}
-			// 				});
-			// 			}
-			// 		});
-			// 	}
-			// },
-			// //获取并存储openid
-			// getOpenid(code) {
-			// 	//#ifdef MP-ALIPAY
-			// 	Http.get('alipay_user_id', {
-			// 		code: code
-			// 	}).then(
-			// 		(res) => {
-			// 			uni.setStorageSync('openid', res.data.data.user_id);
-			// 		}
-			// 	);
-			// 	//#endif
-				
-			// 	//#ifdef MP-WEIXIN
-			// 	Http.get('wxa_openid', {
-			// 		js_code: code,
-			// 		app_type: 'X_HELP'
-			// 	}).then(
-			// 		(res) => {
-			// 			console.log('----------openid-------1---', res.data.data.openid);
-			// 			uni.setStorageSync('openid', res.data.data.openid);
-			// 			uni.setStorageSync('session_key', res.data.data.session_key);
-			// 		}
-			// 	);
-			// 	//#endif
-			// },
+
 		}
 	}
 </script>

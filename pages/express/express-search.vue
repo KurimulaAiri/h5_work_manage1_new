@@ -54,6 +54,7 @@
 					<picker @change="bindShipperChange" :value="shipper_index" :range="shipper_nameArr"><view>{{shipper_nameArr[shipper_index]}}</view></picker>
 				</view>
 			</view>
+			
 
 		<!-- 	<view class='section-title'>
 				<text class='section-title-icon-text'>物流状态</text>
@@ -75,6 +76,15 @@
 			<view class='section'>
 				<view class='section-view3' @tap='goSearchPlace'>{{searchInfo.area_search==""?"全国":searchInfo.area_search}}</view>
 			</view> -->
+			
+			<view class='section-title'>
+				<text class='section-title-icon-text'>企业微信审批状态</text>
+			</view>
+			<view class='section'>
+				<view class='section-view3'>
+					<picker @change="changeStatusByWechat" :value="approve_statusIndex" :range="status_arr" range-key="name"><view>{{status_arr[approve_statusIndex].name||'全部'}}</view></picker>
+				</view>
+			</view>
 		</view>
 		<view class='bottom'>
 			<view class='reset' @tap='reset'>重置</view>
@@ -88,6 +98,8 @@
 	export default {
 		onLoad: function() {
 			this.getExpress();
+			//默认填充最近一个月的时间
+			this.setDefaultTime()
 		},
 		onShow: function() {
 			let area_search = uni.getStorageSync("area_search");
@@ -101,20 +113,22 @@
 		data() {
 			return {
 				searchInfo: {
+					approve_status: "", //审批状态，全部不传，传状态则查对应状态：1-审批中；2-已同意；3-已驳回；4-已转审
 					keyword: "",
 					create_starttime: "",
 					create_endtime: "",
 					shipper_code: "",
 					status: "",
-					biz_code: 7001,
+					biz_code: 7005,
 				},
 				searchReset: {
+					approve_status: "", //审批状态，全部不传，传状态则查对应状态：1-审批中；2-已同意；3-已驳回；4-已转审
 					keyword: "",
 					create_starttime: "",
 					create_endtime: "",
 					shipper_code: "",
 					status: "",
-					biz_code: 7001,
+					biz_code: 7005,
 				},
 				shipper_nameArr: [],
 				shipper_codeArr: [],
@@ -125,10 +139,26 @@
 				statusIndex1:false,
 				statusIndex2:false,
 				statusIndex3:false,
-				statusIndex4:false
+				statusIndex4:false,
+				status_arr:[{name:"全部"},{name:"审批中"},{name:"已通过"},{name:"已驳回"},{name:"已取消"},{name:'未提交'}],
+				approve_statusIndex:0,
 			}
 		},
 		methods: {
+			//企业微信状态改变
+			changeStatusByWechat(option){
+				console.log(option.detail.value,'12321213')
+				//企业微信审批状态参数
+				// this.searchInfo.create_endtime = option.detail.value;
+				this.approve_statusIndex = option.detail.value
+			},
+			setDefaultTime(){
+				let startTime=this.$moment().add(-1,'month').format('YYYY-MM-DD');
+				let endTime=this.$moment().format('YYYY-MM-DD');
+				// console.log(startTime,endTime);
+				this.searchInfo.create_starttime = startTime;
+				this.searchInfo.create_endtime = endTime;
+			},
 			//获取可选包裹
 			getExpress() {
 				let root = this;
@@ -266,6 +296,11 @@
 			search: function() {
 				let root = this;
 				let searchInfo = root.searchInfo;
+				if(root.approve_statusIndex == 0) {
+					searchInfo.approve_status = ''
+				}else{
+					searchInfo.approve_status = root.approve_statusIndex
+				}
 				searchInfo.status = root.getStatus();
 				searchInfo.shipper_code = root.shipper_codeArr[root.shipper_index];
 				uni.setStorageSync("searchInfo", searchInfo);

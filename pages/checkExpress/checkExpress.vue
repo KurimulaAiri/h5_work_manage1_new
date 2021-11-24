@@ -17,6 +17,7 @@
 				<view :class='index0' @click.stop="selectHeader(0)">我的包裹</view>
 				<view :class='index1' @click.stop="selectHeader(1)">查询包裹</view>
 			</view> -->
+			<view class="search_tip" v-if="headerIndex==0">默认显示最近一个月，更多包裹可通过搜索查询</view>
 			<view class='header-bottom' v-if="headerIndex == 0" @click='goExpressSearch()'>
 				<view class='header-bottom-box'>
 					<text class='header-bottom-search'>&#xe6d8;</text>
@@ -56,7 +57,13 @@
 									<view class='listBox-topcircle'></view>
 									<view class='listBox-bottomcircle'></view>
 									<view class="list-logistics" @click='checkExp(item)'>
-
+										<view class="approve_img">
+											<img v-if="item.approve_status == 1" src="../../static/images/examine_icon_1.png" mode="" />
+											<img v-if="item.approve_status == 2" src="../../static/images/examine_icon_2.png" mode="" />
+											<img v-if="item.approve_status == 3" src="../../static/images/examine_icon_3.png" mode="" />
+											<img v-if="item.approve_status == 4" src="../../static/images/examine_icon_4.png" mode="" />
+											<img v-if="item.approve_status == 5" src="../../static/images/examine_icon_5.png" mode="" />
+										</view>
 										<view class="expNum">
 											<view>{{item.eps_name}}：<text selectable='true'>{{item.logistic_code == '' || item.logistic_code == null ? '无' : item.logistic_code}}</text>
 												<span v-if="item.is_sub_order != 0" style="margin-left: 20rpx;">
@@ -108,7 +115,7 @@
 														
 											<!-- 企业版 -->
 											<view class="againOrder2" v-if="edition == 'ent'">
-												<view class="againOrder3" v-if="item.logistic_code == ''||item.logistic_code == null"@click.stop='deleteOrder(item)'>
+												<view class="againOrder3" v-if="item.logistic_code == ''||item.logistic_code == null" @click.stop='deleteOrder(item)'>
 													删除订单
 												</view>
 												<view class="againOrder3" v-if="item.cancel == true" @click.stop='cancelOrder(item)'>
@@ -118,7 +125,7 @@
 											</view>
 											<!-- 通用版 -->
 											<view class="againOrder2" v-if="edition != 'ent'">
-												<view class="againOrder3" v-if="item.logistic_code == ''||item.logistic_code == null"@click.stop='deleteOrder(item)'>
+												<view class="againOrder3" v-if="item.logistic_code == ''||item.logistic_code == null" @click.stop='deleteOrder(item)'>
 													删除订单
 												</view>
 												<view class="p-l" v-if="item.cancel == true" @click.stop='cancelOrder(item)'>
@@ -170,27 +177,7 @@
 					</view>
 				</view>
 			</min-popup>
-			<!--底部菜单-->
-		<!-- 	<view class='bottom'>
-				<view class="bottom-view" @click="goStoreInfo()">
-					<view class='bottom-view-image'>
-						<image src='/static/images/toolbar_icon01.png'></image>
-					</view>
-					<view class='bottom-view-text'>首页</view>
-				</view>
-				<view class="bottom-view" @click="goExpressIndex()">
-					<view class='bottom-view-image'>
-						<image src='/static/images/toolbar_icon02.png' style='width: 66rpx; height: 66rpx;'></image>
-					</view>
-					<view class='bottom-view-text'>新建包裹</view>
-				</view>
-				<view class='bottom-view' style='color: #2882d8;'>
-					<view class='bottom-view-image'>
-						<image src='/static/images/toolbar_sel_icon03.png'></image>
-					</view>
-					<view class='bottom-view-text'>查包裹</view>
-				</view>
-			</view> -->
+
 			<!-- 快递公司列表 -->
 			<tui-actionsheet :show="exprssShow" :item-list="exprsslistArr" @click="changeExpress" @cancel="cancelExpress">
 			</tui-actionsheet>
@@ -255,7 +242,7 @@
 				root.searchPageNo = 1;
 				root.orderList = [];
 				uni.removeStorageSync("searchInfo");
-				root.getOrderList();
+				root.getOrderList('qucikSearch');
 			}
 			this.version = getApp().globalData.version;
 			this.getUser()
@@ -285,6 +272,7 @@
 			// root.orderList = [];
 			root.searchLoading = false;
 			root.searchInfo = {
+				approve_status: "",// 审批状态，全部不传，传状态则查对应状态：1-审批中；2-已同意；3-已驳回；4-已转审 5-未提交
 				keyword: "",
 				create_starttime: "",
 				create_endtime: "",
@@ -314,30 +302,7 @@
 					root.getCancelList();
 			}
 		},
-		//页面滑动加载
-		onPageScroll: function(e) {
-			// let root = this;
-			// if (e.scrollTop == 0) {
-			// 	root.searchPageNo = 1
-			// 	root.orderList = []
-			// 	root.searchComplete = false
-			// 	root.searchLoading = false
-			// 	root.searchInfo = {
-			// 		keyword: "",
-			// 		create_starttime: "",
-			// 		create_endtime: "",
-			// 		shipper_code: "",
-			// 		status: "",
-			// 		area_search: "",
-			// 		biz_code: 7003,
-			// 	}
-			// 	uni.showLoading({
-			// 		title: '刷新中',
-			// 		mask: true
-			// 	})
-			// 	root.getOrderList()
-			// }
-		},
+
 		//用户点击右上角分享
 		onShareAppMessage: function(res) {
 			var shareItem = res.target.dataset.info;
@@ -402,13 +367,18 @@
 				logistic_code: '', //运单号
 				phoneNumber: '', //授权获取微信的手机号
 				searchInfo: {
+					approve_status: "",// 审批状态，全部不传，传状态则查对应状态：1-审批中；2-已同意；3-已驳回；4-已转审
 					keyword: "", //搜索关键词
 					create_starttime: "", //下单时间--开始
 					create_endtime: "", //下单时间--结束
 					shipper_code: "", //包裹类型
 					status: "0,1,2,3,4,5,7,9", //物流状态
 					area_search: "", //地区
+<<<<<<< HEAD
 					biz_code: 7001,
+=======
+					biz_code: 7005,
+>>>>>>> origin/企业微信审批
 				},
 				bannerList: { //广告信息
 					app_id: '', //跳转小程序ID
@@ -618,14 +588,18 @@
 				})
 			},
 			//查询包裹订单数据
-			getOrderList() {
+			getOrderList(str) {
 				let root = this;
 				let openid = uni.getStorageSync('openid');
 				let searchInfo = root.searchInfo;
 				// searchInfo.status = status;
 				// searchInfo.wc_openid = openid;
 				searchInfo.page = root.searchPageNo;
-				console.log('searchInfo', searchInfo);
+				if(str!='qucikSearch'){
+					searchInfo.create_starttime = this.$moment().add(-1,'month').format('YYYY-MM-DD');
+					searchInfo.create_endtime = this.$moment().format('YYYY-MM-DD');
+				}
+				console.log('searchInfo', JSON.stringify(searchInfo));
 				Http.get('query_order', searchInfo).then((res) => {
 					if (res.data.success) {
 						let data = res.data.data;
@@ -1724,4 +1698,20 @@
 		width: 100%;
 		height: auto;
 	}
+	.search_tip{
+		display: flex;
+		justify-content: center;
+		background:white;
+		padding:10rpx 0;
+		font-size: 30rpx;
+	}
+	.approve_img img{
+		position: absolute;
+		right: 40rpx;
+		top: 40rpx;
+		z-index: 9999;
+		    width: 160rpx;
+			height: 144rpx;
+	}
+	
 </style>

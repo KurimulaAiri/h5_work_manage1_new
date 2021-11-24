@@ -82,7 +82,7 @@
 			</view>
 			<view class='section'>
 				<view class='section-view3'>
-					<picker @change="changeStatusByWechat" :value="approve_status" :range="status_arr" range-key="name"><view>{{status_arr[approve_status].name||'全部'}}</view></picker>
+					<picker @change="changeStatusByWechat" :value="approve_statusIndex" :range="status_arr" range-key="name"><view>{{status_arr[approve_statusIndex].name||'全部'}}</view></picker>
 				</view>
 			</view>
 		</view>
@@ -141,7 +141,7 @@
 				statusIndex3:false,
 				statusIndex4:false,
 				status_arr:[{name:"全部"},{name:"审批中"},{name:"已通过"},{name:"已驳回"},{name:"已取消"},{name:'未提交'}],
-				approve_status:0,
+				approve_statusIndex:0,
 			}
 		},
 		methods: {
@@ -150,7 +150,7 @@
 				console.log(option.detail.value,'12321213')
 				//企业微信审批状态参数
 				// this.searchInfo.create_endtime = option.detail.value;
-				this.status_index = option.detail.value
+				this.approve_statusIndex = option.detail.value
 			},
 			setDefaultTime(){
 				let startTime=this.$moment().add(-1,'month').format('YYYY-MM-DD');
@@ -296,8 +296,10 @@
 			search: function() {
 				let root = this;
 				let searchInfo = root.searchInfo;
-				if(searchInfo.approve_status == 0) {
+				if(root.approve_statusIndex == 0) {
 					searchInfo.approve_status = ''
+				}else{
+					searchInfo.approve_status = root.approve_statusIndex
 				}
 				searchInfo.status = root.getStatus();
 				searchInfo.shipper_code = root.shipper_codeArr[root.shipper_index];

@@ -225,4 +225,7 @@
 	       url('//at.alicdn.com/t/font_2502392_m6pjhco62y.woff?t=1624263346081') format('woff'),
 	       url('//at.alicdn.com/t/font_2502392_m6pjhco62y.ttf?t=1624263346081') format('truetype');
 	}
+	uni-page-head{
+		display: none;
+	}
 </style> 

@@ -374,11 +374,7 @@
 					shipper_code: "", //包裹类型
 					status: "0,1,2,3,4,5,7,9", //物流状态
 					area_search: "", //地区
-<<<<<<< HEAD
-					biz_code: 7001,
-=======
 					biz_code: 7005,
->>>>>>> origin/企业微信审批
 				},
 				bannerList: { //广告信息
 					app_id: '', //跳转小程序ID
@@ -1709,7 +1705,7 @@
 		position: absolute;
 		right: 40rpx;
 		top: 40rpx;
-		z-index: 9999;
+		z-index: 99;
 		    width: 160rpx;
 			height: 144rpx;
 	}

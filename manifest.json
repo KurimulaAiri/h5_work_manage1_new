@@ -99,7 +99,7 @@
             "disableHostCheck" : true,
             "proxy" : {
                 "/api" : {
-                    "target" : "https://www.kuaidimao.com", //目标接口域名
+                    "target" : "https://b.kuaidimao.com", //目标接口域名
                     "changeOrigin" : true, //是否跨域
                     "secure" : false, // 设置支持https协议的代理
                     "pathRewrite" : {
@@ -109,7 +109,7 @@
             }
         },
         "title" : "快递猫寄件助手",
-        "domain" : "https://www.kuaidimao.com",
+        "domain" : "https://b.kuaidimao.com",
         "sdkConfigs" : {
             "maps" : {
                 "qqmap" : {

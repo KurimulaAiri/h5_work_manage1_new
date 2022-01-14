@@ -161,6 +161,7 @@
 					}
 				})
 			},
+		
 			//保存企业微信寄件点设置
 			Post_wx_work_user_config() {
 				var root = this

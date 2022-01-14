@@ -52,13 +52,13 @@
 		<!-- 定位--寄件点设置 -->
 		<view class="location-box" v-if="sceneFirst != ''">
 			<image class="location_icon" src='../../static/images/location-icon.png'></image>
-			<view class="location_name" v-if="province != ''">
-				{{province}}{{city}}
+			<view class="location_name" v-if="location_notice == '1'">
+				{{province}}{{city}} 
 			</view>
 			<view class="location_name" v-else>
-				定位信息错误
-				<image style="width: 32rpx; height: 32rpx;vertical-align: bottom;margin-left: 10rpx;" src='../../static/images/txxxxx.png'
-				 @tap="showLocationMsg = true"></image>
+				暂无定位信息
+			<!-- 	<image style="width: 32rpx; height: 32rpx;vertical-align: bottom;margin-left: 10rpx;" src='../../static/images/txxxxx.png'
+				 @tap="showLocationMsg = true"></image> -->
 			</view>
 
 			<view class="point_install" @tap="go_pointDisplay">
@@ -433,7 +433,7 @@
 					}
 					return
 				} else {
-					this.getLocation() // 获取定位信息
+					this.get_wx_work_user_config()//获取企业微信寄件点设置
 				}
 
 			}
@@ -519,7 +519,25 @@
 			dragBall
 		},
 		methods: {
+			//获取企业微信寄件点设置
+			get_wx_work_user_config() {
+				var root = this
+				Http.get('wx_work_user_config', {
+					openid: uni.getStorageSync('openid'),
+				}).then((res) => {
+					if (res.data.success) {
+						if(res.data.data.site_display == '2' || res.data.data.location_notice == '1' ){
+							root.getLocation() // 获取定位信息
+						}else{
+							root.getlocation_reminder()
+						}
+						
 			
+		
+					} 
+				})
+			},
+					
 			doCall(){
 					uni.makePhoneCall({
 						phoneNumber: '0592-5735632' 
@@ -697,9 +715,6 @@
 					uni.setStorageSync('scene', e.p_uuid)
 					console.log('寄件点参数--------', e.p_uuid)
 					console.log('存储寄件点参数-----', uni.getStorageSync('scene'))
-					// uni.redirectTo({
-					// 	url: '../express/express'
-					// })
 
 					window.location.href =
 						`${uni.getStorageSync('domain')}/h5_send_work/#/pages/express/express?state=${e.p_uuid}&sceneFirst=${uni.getStorageSync('sceneFirst')}&is_admin=${uni.getStorageSync('is_admin')}&openid=${uni.getStorageSync('openid')}`;
@@ -715,9 +730,6 @@
 					openid: uni.getStorageSync('openid'),
 					user_login: root.username,
 					password: root.password,
-					// company_name: root.company,
-					// mobile: root.phone,
-					// code: root.invitation,
 					is_ent: root.Edition
 
 				}
@@ -730,7 +742,6 @@
 							content: '授权成功',
 						})
 						uni.setStorageSync('sceneFirst', res.data.data.state)
-						this.getLocation() // 获取定位信息
 						this.getPointList() //获取初始列表
 						this.showEmpower = false
 						window.location.href =
@@ -776,33 +787,6 @@
 				} else {
 					this.inputPassword = '';
 				}
-				// //公司名称验证
-				// if (root.company == '' || root.company == null) {
-				// 	this.showSomething('请先输入公司名称');
-				// 	this.inputCompany = 'active';
-				// 	return false;
-				// } else {
-				// 	this.inputCompany = '';
-				// }
-
-				// //联系电话验证
-				// console.log('phone', root.phone);
-				// console.log('tel', root.phone);
-				// if ((root.phone == '' || root.phone == null)) {
-				// 	this.showSomething('请先输入联系电话');
-				// 	this.inputPhone = 'active';
-				// 	return false;
-				// }
-				// // 手机正则 /^1[3456789]\d{9}$/ 固话正则 /^(\d3,4|\d{3,4}-)?\d{7,8}$/
-				// if (root.phone != '' && root.phone != null) {
-				// 	if ((root.phone).match(/^1[3456789]\d{9}$/) || (root.phone).match(/^(\d3,4|\d{3,4}-)?\d{7,8}$/)) {
-				// 		this.inputPhone = '';
-				// 	} else {
-				// 		this.showSomething('错误的联系电话');
-				// 		this.inputPhone = 'active';
-				// 		return false;
-				// 	}
-				// }
 
 
 
@@ -870,10 +854,7 @@
 							this.showLocationReminder = true
 						}
 						this.get_probation() //判断公司是否支持无月结
-
-
-
-						
+			
 						console.log('isMouth_code',uni.getStorageSync('isMouth_code') == false)
 						
 						// 通过设置月结无月结账后首次进来之后 区别判断弹框 isMouth_code true 月结， false无月结
@@ -884,11 +865,6 @@
 						}  
 						if (uni.getStorageSync('isMouth_code') == 1  ) {
 							this.showNoMouth = true
-							// if(this.Isnomonth_company){
-							// 	this.showNoMouth = true
-							// }else{
-							// 	this.qualification = true
-							// }
 							uni.removeStorageSync('isMouth_code')
 						}
 
@@ -938,8 +914,6 @@
 						uni.setStorageSync('sceneFirst', res.data.data.state)
 						uni.setStorageSync('kdm_qyb_token', res.data.data.token);
 						this.sceneFirst = uni.getStorageSync('sceneFirst')
-						// this.getLocation() // 获取定位信息
-						// this.getPointList() //获取初始列表
 						this.showEmpower = false
 						this.showInitialbox = false
 

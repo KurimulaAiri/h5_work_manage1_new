@@ -239,6 +239,22 @@
 			console.log(searchInfo);
 			if (searchInfo != "" && searchInfo != null) {
 				root.searchInfo = searchInfo;
+				switch (root.clickTab) {
+					case '0':
+						root.searchInfo.status = '0,1,2,3,4,5,7,9';
+						break;
+					case '1':
+						root.searchInfo.status = '0';
+						break;
+					case '2':
+						root.searchInfo.status = '1';
+						break;
+					case '3':
+						root.searchInfo.status = '2,3,4';
+						break;
+					case '4':
+						root.searchInfo.status = '5';
+				}
 				root.searchPageNo = 1;
 				root.orderList = [];
 				uni.removeStorageSync("searchInfo");

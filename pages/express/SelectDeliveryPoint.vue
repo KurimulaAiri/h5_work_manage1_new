@@ -52,7 +52,7 @@
 		<!-- 定位--寄件点设置 -->
 		<view class="location-box" v-if="sceneFirst != ''">
 			<image class="location_icon" src='../../static/images/location-icon.png'></image>
-			<view class="location_name" v-if="location_notice == '1'">
+			<view class="location_name" v-if="location_notice == '1' || site_display =='2' ">
 				{{province}}{{city}} 
 			</view>
 			<view class="location_name" v-else>
@@ -495,6 +495,7 @@
 				//定位
 				province: '', //省
 				city: '', //市
+				site_display: ' ', //定位寄件点显示
 				location_notice: ' ', //定位提醒，1提醒，0不提醒
 				adminpop: ' ', //管理员弹窗
 				site_list: '', //定位点提示展示的寄件点列表
@@ -527,6 +528,7 @@
 				}).then((res) => {
 					if (res.data.success) {
 						if(res.data.data.site_display == '2' || res.data.data.location_notice == '1' ){
+							root.site_display = res.data.data.site_display
 							root.getLocation() // 获取定位信息
 						}else{
 							root.getlocation_reminder()

@@ -377,8 +377,9 @@
 
 
 	.bottom-box {
-		position: fixed;
+		position: absolute;
 		bottom: 0;
+		width: 100%;
 	}
 
 	.protocol_wrap {
@@ -394,7 +395,7 @@
 		font-size: 38rpx;
 	}
 	.pay_wrap{
-			width: 750rpx;
+			width: 100%;
 			height: 140rpx;
 			background-color: #ffffff;
 			padding: 0 25rpx;

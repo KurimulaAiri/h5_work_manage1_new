@@ -230,7 +230,7 @@
 		height: auto;
 		background-color: #ffffff;
 		border-radius: 20rpx;
-		position: fixed;
+		position: absolute;
 		bottom: 30rpx;
 		left: 25rpx;
 		padding: 0 20rpx;

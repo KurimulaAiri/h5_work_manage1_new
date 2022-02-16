@@ -614,11 +614,17 @@
 
 
 
-		<!-- 下一步 -->
-		<button class="next" @click="goNext()" :disabled="cantBtn">
-			下一步
-		</button>
-		<!-- 下一步 -->
+		<!-- 跳过-保存 -->
+		<view class="next_box">
+			<button  class="next" @click="goNext()" :disabled="cantBtn">
+				保存
+			</button>
+			<button  class="next" @click="goNext()" :disabled="cantBtn">
+				保存
+			</button>
+		</view>
+
+		<!--跳过- 保存 -->
 
 
 
@@ -670,7 +676,20 @@
 			}
 		},
 		methods: {
-			//下一步 ---- 跳转前提交快递
+			//设置 month_select   0  两个都显示   1 月结   2无月结   为 2 只显示无月结
+			SetNoMonth_select(){
+				Http.put('wxa_pic', {
+					id: this.SetData.id,
+					month_select: 2,
+				}).then((res) => {
+					if (res.data.success) {
+						console.log('设置 month_select  为 1 月结')
+					}
+				}).catch(() => {
+					
+				});
+			},
+			//保存 ---- 跳转前提交快递
 			goNext() {
 				var root = this
 				root.cantBtn = true
@@ -1242,7 +1261,7 @@
 	}
 
 	.tit {
-		width: 750rpx;
+		width: 100%;
 		height: 60rpx;
 		background: rgba(40, 130, 216, 0.1);
 		font-size: 24rpx;
@@ -1252,7 +1271,7 @@
 	}
 
 	.tbr_box {
-		width: 750rpx;
+		width: 100%;
 		height: 80rpx;
 		background-color: #ffffff;
 		font-size: 30rpx;
@@ -1358,15 +1377,17 @@
 		padding: 0 6rpx;
 		vertical-align: unset;
 	}
-
+	.next_box{
+		position: absolute;	
+		width: 100%;
+		bottom: 40rpx;
+		display: flex;
+	}
 	.next {
-		position: fixed;
-		width: 360rpx;
+		width: 160rpx;
 		height: 80rpx;
 		background-color: #2882d8;
 		border-radius: 20rpx;
-		left: 195rpx;
-		bottom: 40rpx;
 		text-align: center;
 		line-height: 80rpx;
 		font-size: 30rpx;

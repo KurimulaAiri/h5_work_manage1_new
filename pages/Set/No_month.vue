@@ -116,7 +116,7 @@
 		background-color: #FFFFFF;
 	}
 .tit{
-			width: 750rpx;
+			width: 100%;
 			background: rgba(40, 130, 216, 0.1);
 			font-size: 24rpx;
 			color: #2882d8;
@@ -131,7 +131,7 @@
 }
 
 .next{
-	position: fixed;
+	position: absolute;
 		width: 360rpx;
 		height: 80rpx;
 		background-color: #2882d8;

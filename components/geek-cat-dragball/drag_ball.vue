@@ -71,13 +71,18 @@ import Http from '../../static/utils/http.js';
             that.height = dragBallSize.height;
             uni.getSystemInfo({
               success: function(res) {
-                that.safeArea.windowWidth = res.windowWidth;
+				  if(res.windowHeight >= 750){
+					   that.safeArea.windowWidth = 375
+				  }else{
+					  that.safeArea.windowWidth = res.windowWidth;
+				  }
+                
                 that.safeArea.windowHeight = res.windowHeight;
                 if (that.orientation === 'landscape') {
                   that.safeArea.minTop = -parseInt(dragBallSize.height / 2);
                   that.safeArea.maxTop = res.windowHeight - parseInt(dragBallSize.height / 2);
-                  that.safeArea.minLeft = parseInt(0.06 * res.windowWidth);
-                  that.safeArea.maxLeft = parseInt(0.94 * res.windowWidth) - dragBallSize.width;
+                  that.safeArea.minLeft = parseInt(0.06 *  that.safeArea.windowWidth);
+                  that.safeArea.maxLeft = parseInt(0.94 *  that.safeArea.windowWidth) - dragBallSize.width;
                  that.left = that.safeArea.maxLeft;
                  // that.top = that.safeArea.minTop;
                  // that.left = that.safeArea.minLeft;
@@ -86,7 +91,7 @@ import Http from '../../static/utils/http.js';
                   that.safeArea.minTop = parseInt(0.06 * res.windowHeight);
                   that.safeArea.maxTop = parseInt(0.94 * res.windowHeight) - dragBallSize.height;
                   that.safeArea.minLeft = -parseInt(dragBallSize.width / 2);
-                  that.safeArea.maxLeft = res.windowWidth - parseInt(dragBallSize.width / 2);
+                  that.safeArea.maxLeft =  that.safeArea.windowWidth - parseInt(dragBallSize.width / 2);
                   that.left = that.safeArea.maxLeft - 40;
                   // that.top = that.safeArea.minTop;
                   // that.left = that.safeArea.minLeft;
@@ -190,7 +195,7 @@ import Http from '../../static/utils/http.js';
 
 <style lang="scss">
   .drag-ball-box {
-    position: fixed;
+    position: absolute;
     overflow: hidden;
     border-radius: 50%;
     z-index: 109;

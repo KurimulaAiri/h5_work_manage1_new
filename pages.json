@@ -189,9 +189,7 @@
 		"navigationBarTextStyle": "white",
 		"navigationBarTitleText": "快递猫",
 		"navigationBarBackgroundColor": "#2882d8",
-		"backgroundColor": "#eeeeee",
-		 "rpxCalcMaxDeviceWidth": 750,
-		 "maxWidth": 750
+		"backgroundColor": "#eeeeee"
 	},
 	"condition" : { //模式配置，仅开发期间生效
 		"current": 0, //当前激活的模式(list 的索引项)

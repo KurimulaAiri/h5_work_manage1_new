@@ -143,7 +143,7 @@
 	}
 
 	.set_bg {
-		width: 100%;
+		width: 750rpx;
 		height: 300rpx;
 		background: url(../../static/images/setl_bg.png) no-repeat center;
 		background-size: 100%;

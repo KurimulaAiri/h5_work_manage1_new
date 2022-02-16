@@ -228,16 +228,4 @@
 	uni-page-head{
 		display: none;
 	}
-
-	@media screen and (min-width: 750px) {
-	    body {
-	       width: 375px;
-	       margin: 0 auto;
-	       background-color: #f4f4f4 !important;
-	       position: relative;
-	    }
-	}
-	iframe{
-		left: 0 !important;
-	}
 </style> 

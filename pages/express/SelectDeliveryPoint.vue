@@ -6,11 +6,14 @@
 */
 <template>
 	<view>
+
+
 		<!--banner广告-->
 		<!--默认头部背景图片-->
 		<view class="wrap-banner" v-if="bannerList.banner && bannerList.banner.length != 0" :style="[{height: swiperHeight+ 'px'}]">
 			<swiper class="swiper" circular="true" indicator-dots="true" autoplay="true" indicator-active-color="#ffffff"
 			 indicator-color="rgba(255, 255, 255, .3)" :style="[{height: swiperHeight+ 'px'}]">
+
 				<!--#ifdef MP-ALIPAY || H5 -->
 				<swiper-item v-for="item in bannerList.banner" :key='item.value'>
 					<!--  <image :src="item.value" class='bgimg' @click="goBanner(item)" :data-url='item.url'></image> -->
@@ -25,12 +28,14 @@
 		<view class="wrap-search">
 			<view class='section'>
 				<view class='section-wrap'>
+
 					<input class='section-wrap-input' placeholder='请输入寄件点名称' placeholder-class="placeholder" @input='keywordChange'
 					 confirm-type="search" @confirm="getPointList()" v-model="keyword"></input>
 					<view v-if="keyword.length > 0" class='section-wrap-icon' @tap="keyword =''">&#xe6c6;</view>
 					<view class='section-wrap-icon' style="    font-weight: 600;" @tap='getPointList()'>&#xe6d8;</view>
 				</view>
 				<!-- <view class="search-btn" @tap='getPointList()' >搜索</view> -->
+
 			</view>
 			<view style="display: inline-block;vertical-align: bottom;position: relative;">
 				<image class='install_icon' src='../../static/images/install_icon.png' @tap="go_Management"></image>
@@ -72,8 +77,10 @@
 					<image class="initial_close" src='../../static/images/close.png' @tap='showLocationMsg = false '>
 					</image>
 				</view>
+
 			</e-modal>
 		</template>
+
 		<!-- 定位提醒 -->
 		<template>
 			<e-modal :visible.sync="showLocationReminder" @cancel="handleCancel">
@@ -82,6 +89,7 @@
 						定位提醒
 						<image @tap="changeReminder" class='Location_Reminder_icon' :src=" location_notice == 1  ? require('../../static/images/2_btn_6@2x.png') : require('../../static/images/2_btn_5@2x.png') ">
 						</image>
+
 					</view>
 					<image class="location_icon" src='../../static/images/location-icon.png'></image>
 					<view class="location_name">{{province}}{{city}} </view>
@@ -110,15 +118,25 @@
 						</view>
 					</view>
 					<view v-else style="    text-align: center; margin-bottom: 30rpx;margin-top: 20rpx;">
+
 						该定位无最近寄件点
 						<view class="point_install" @tap="go_pointDisplay" style="position: relative;display: block; margin-top: 10rpx;right: 0; ">
 							（点击查看或设置寄件点显示）
 						</view>
+
 					</view>
+
+
+
 					<image class="initial_close" src='../../static/images/close.png' @tap='showLocationReminder = false '></image>
 				</view>
+
 			</e-modal>
 		</template>
+
+
+
+
 
 		<!-- 寄件点 -->
 		<view class="pointList margin-b140" v-if="DeliveryPointList.length > 0">
@@ -193,6 +211,25 @@
 						</input>
 
 					</view>
+					<!-- 	<view class="uni-form-item uni-column" :class="inputCompany">
+						<view class="title"><text style="color: #e00;">*</text>公司名称</view>
+						<input class="uni-input" placeholder='请输入公司名称' placeholder-class="placeholder" v-model="company">
+						<view v-if="company.length > 0" class='section-wrap-icon' @tap="company =''">&#xe6c6;</view></input>
+
+					</view>
+					<view class="uni-form-item uni-column" :class="inputPhone">
+						<view class="title"><text style="color: #e00;">*</text>联系电话</view>
+						<input class="uni-input" placeholder='请输入联系电话' placeholder-class="placeholder" v-model="phone">
+						<view v-if="phone.length > 0" class='section-wrap-icon' @tap="phone =''">&#xe6c6;</view></input>
+
+					</view>
+					<view class="uni-form-item uni-column">
+						<view class="title">邀请码</view>
+						<input class="uni-input" placeholder='请输入邀请码' placeholder-class="placeholder" v-model="invitation">
+						<view v-if="invitation.length > 0" class='section-wrap-icon' @tap="invitation =''">&#xe6c6;</view></input>
+
+					</view>
+ -->
 					<view class="Empower-phone">
 						如有问题可联系：0592-5735632
 					</view>
@@ -203,6 +240,7 @@
 							取消</div>
 						<div class="uni-modal__btn uni-modal__btn_primary" style="color: rgb(0, 122, 255);" @tap='formSubmit()'>
 							确定</div>
+
 					</view>
 
 				</form>
@@ -1357,7 +1395,7 @@
 	}
 
 	.bottom-box {
-		position: absolute;
+		position: fixed;
 		bottom: 40rpx;
 		display: flex;
 		justify-content: center;

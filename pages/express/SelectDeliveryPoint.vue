@@ -236,100 +236,6 @@
 
 		<view class="showError" v-if="doShow">{{something}}</view>
 
-		<!-- 月结账号弹出框- showHaveMouth -->
-		<template>
-			<e-modal :visible.sync="showHaveMouth" @cancel="showHaveMouth = false" width="680rpx">
-				<view class="mouth_box">
-					<view class="mouth_title">
-						温馨提示
-						<text class="closeIcon" @click.stop="showHaveMouth = false">&#xe9ee;</text>
-					</view>
-					<view class="mouth_msg">您的账号：{{userInfo.id}}</view>
-					<view class="mouth_msg">初始密码：123456</view>
-					<view class="mouth_msg">当前套餐：{{userInfo.name}}</view>
-					<view class="mouth_msg">到期时间：{{userInfo.expired_time}}</view>
-					<view class="mouth_btn1" @click.stop="showHaveMouth = false">
-						我知道了
-					</view>
-				</view>
-
-
-			</e-modal>
-		</template>
-
-
-		<!-- 无月结账号弹出框- showNoMouth -->
-	<!-- 	<template>
-			<e-modal :visible.sync="showNoMouth" @cancel="showNoMouth = false">
-				<view class="mouth_box">
-					<view class="mouth_title">
-						温馨提示
-						<text class="closeIcon" @click.stop="showNoMouth = false">&#xe9ee;</text>
-					</view>
-					<view class="mouth_msg2">当前选择的是无月结模式，寄件需预先
-					<text style="color: #2882D8;" @click="goPay()">充值</text>哦~
-					</view>
-					<view class="btn_box">
-						<view class="mouth_btn2  mouth_btn3" @click.stop="showNoMouth = false">
-							稍后充值
-						</view>
-						<view class="mouth_btn2" @click="goPay()" >
-							立即充值
-						</view>
-					</view>
-				
-				</view>
-
-			</e-modal>
-		</template> -->
-		
-		
-		<template>
-			<e-modal :visible.sync="showNoMouth" @cancel="showNoMouth = false">
-				<view class="mouth_box">
-					<view class="mouth_title">
-						温馨提示
-						<text class="closeIcon" @click.stop="showNoMouth = false">&#xe9ee;</text>
-					</view>
-					<view class="mouth_msg2">当前选择的是无月结模式，一键下单，高效上门收件，支持顺丰速运，京东快递，德邦快递，
-					<text style="color: #2882D8;" @click="pointChange(DeliveryPointList[0])">立即寄件</text>~
-					</view>
-					<view class="btn_box">
-						<view class="mouth_btn2  mouth_btn3" @click.stop="showNoMouth = false">
-							关闭
-						</view>
-						<view class="mouth_btn2" @click="pointChange(DeliveryPointList[0])" >
-							立即寄件
-						</view>
-					</view>
-				
-				</view>
-		
-			</e-modal>
-		</template>
-		
-		
-		<!-- 无内测资格  qualification-->
-<!-- 		<template>
-			<e-modal :visible.sync="qualification" @cancel="qualification = false" width="680rpx">
-				<view class="mouth_box">
-					<view class="mouth_title">
-						温馨提示
-						<text class="closeIcon" @click.stop="qualification = false">&#xe9ee;</text>
-					</view>
-					<view class="mouth_msg2">无月结处于内测阶段,如需体验请联系客服：<a href='tel:0592-5735632'>0592-5735632</a></view>
-					<view class="mouth_btn1" @click="doCall()">
-						<a href='tel:0592-5735632'>联系客服</a>
-					</view>
-				</view>
-			</e-modal>
-		</template> -->
-		<!-- 无内测资格 -->
-
-
-
-
-
 		<!-- 个人寄件 -->
 		<dragBall></dragBall>
 
@@ -337,9 +243,6 @@
 			<view :class='index0' @click.stop="selectHeader(0)">问题反馈</view>
 			<view :class='index1' @click.stop="selectHeader(1)">我的包裹</view>
 		</view>
-
-
-
 	</view>
 </template>
 
@@ -466,9 +369,6 @@
 
 				swiperHeight: '', //滑动高度
 
-				showHaveMouth: false, //展示设置完月结快递的弹框	
-				showNoMouth: false, //展示无月结快递的弹框
-				userInfo: {},
 
 
 
@@ -508,7 +408,7 @@
 					});
 			},
 			//（判断公司是否支持无月结）
-			get_probation(str) {
+			get_pro(str) {
 				let root = this;
 				Http.post('get_nomonth_company', {}).then((res) => {
 					if (res.data.success) {
@@ -817,20 +717,11 @@
 						if (this.location_notice == 1) {
 							this.showLocationReminder = true
 						}
-						this.get_probation() //判断公司是否支持无月结
+						this.get_pro() //判断公司是否支持无月结
 			
 						console.log('isMouth_code',uni.getStorageSync('isMouth_code') == false)
 						
-						// 通过设置月结无月结账后首次进来之后 区别判断弹框 isMouth_code true 月结， false无月结
-						if (uni.getStorageSync('isMouth_code') == 2  ) {
-							this.userInfo = uni.getStorageSync('userInfo')
-							this.showHaveMouth = true
-							uni.removeStorageSync('isMouth_code')
-						}  
-						if (uni.getStorageSync('isMouth_code') == 1  ) {
-							this.showNoMouth = true
-							uni.removeStorageSync('isMouth_code')
-						}
+
 
 
 					}
@@ -861,6 +752,40 @@
 					})
 				}
 			},
+			//（点击分配套餐）
+			get_probation(str) {
+				let root = this;
+				Http.post('probation', {
+					openid: uni.getStorageSync('openid'),
+					is_nomonth:'0' , //是否无月结 1 是 0 否
+				}).then((res) => {
+					if (res.data.success) {
+						console.log('正确信息', res.data.message);
+						uni.setStorageSync('userInfo', res.data.data )
+							uni.navigateTo({
+								url: '/pages/Set/express_set',
+							})	
+					} else {
+						console.log('错误信息', res.data.message);
+						uni.showModal({
+							title: '提示',
+							content: res.data.message,
+							confirmText: '确定',
+							success: function(res) {
+								if (res.confirm) {
+									console.log('用户点击确定');
+								} else if (res.cancel) {
+									console.log('用户点击取消');
+								}
+							}
+						})
+			
+					}
+				})
+			
+			},
+			
+			
 
 			//（点击自动生成账号）
 			get_wx_work_auto_register() {
@@ -874,16 +799,12 @@
 							title: '提示',
 							content: '生成账号成功',
 						})
-						// uni.setStorageSync('userInfo', res.data.data )
 						uni.setStorageSync('sceneFirst', res.data.data.state)
 						uni.setStorageSync('kdm_qyb_token', res.data.data.token);
 						this.sceneFirst = uni.getStorageSync('sceneFirst')
 						this.showEmpower = false
 						this.showInitialbox = false
-
-						uni.navigateTo({
-							url: '/pages/Set/initial_set',
-						})
+						this.get_probation()
 					} else {
 						console.log('错误信息', res.data.message);
 						uni.showModal({

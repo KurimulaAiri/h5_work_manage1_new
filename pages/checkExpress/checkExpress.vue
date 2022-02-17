@@ -10,10 +10,12 @@
 		<view class='header'>
 			<!--banner广告-->
 			<view class="banner_view" v-if="bannerList.banner != ''" @click="goBanner(bannerList)">
-				<image class="banner_img" :src="JSON.parse(JSON.stringify(bannerList.banner[0] == undefined ? '' : bannerList.banner[0].value))"></image>
+				<image class="banner_img"
+					:src="JSON.parse(JSON.stringify(bannerList.banner[0] == undefined ? '' : bannerList.banner[0].value))">
+				</image>
 			</view>
 			<!--banner广告-->
-		<!-- 	<view class='header-top'>
+			<!-- 	<view class='header-top'>
 				<view :class='index0' @click.stop="selectHeader(0)">我的包裹</view>
 				<view :class='index1' @click.stop="selectHeader(1)">查询包裹</view>
 			</view> -->
@@ -41,10 +43,12 @@
 		<!--顶部菜单及搜索框-->
 		<!-- 我的包裹 -->
 		<!--  #ifdef MP-WEIXIN || MP-ALIPAY-->
-		<view class="page-list" v-if="headerIndex == 0" :style="bannerList.id != '' ? 'margin-top: calc(180px + 50rpx)' : 'margin-top: calc(100px + 50rpx)'">
+		<view class="page-list" v-if="headerIndex == 0"
+			:style="bannerList.id != '' ? 'margin-top: calc(180px + 50rpx)' : 'margin-top: calc(100px + 50rpx)'">
 			<!--  #endif -->
 			<!--  #ifdef H5 -->
-			<view class="page-list" v-if="headerIndex == 0" :style="bannerList.id != '' ? 'margin-top: calc(50rpx)' : 'margin-top: calc(50rpx)'">
+			<view class="page-list" v-if="headerIndex == 0"
+				:style="bannerList.id != '' ? 'margin-top: calc(50rpx)' : 'margin-top: calc(50rpx)'">
 				<!--  #endif -->
 				<view v-if="orderList.length > 0">
 					<view style="height: 100%; overflow: hidden;">
@@ -58,36 +62,46 @@
 									<view class='listBox-bottomcircle'></view>
 									<view class="list-logistics" @click='checkExp(item)'>
 										<view class="approve_img">
-											<img v-if="item.approve_status == 1" src="../../static/images/examine_icon_1.png" mode="" />
-											<img v-if="item.approve_status == 2" src="../../static/images/examine_icon_2.png" mode="" />
-											<img v-if="item.approve_status == 3" src="../../static/images/examine_icon_3.png" mode="" />
-											<img v-if="item.approve_status == 4" src="../../static/images/examine_icon_4.png" mode="" />
-											<img v-if="item.approve_status == 5" src="../../static/images/examine_icon_5.png" mode="" />
+											<img v-if="item.approve_status == 1"
+												src="../../static/images/examine_icon_1.png" mode="" />
+											<img v-if="item.approve_status == 2"
+												src="../../static/images/examine_icon_2.png" mode="" />
+											<img v-if="item.approve_status == 3"
+												src="../../static/images/examine_icon_3.png" mode="" />
+											<img v-if="item.approve_status == 4"
+												src="../../static/images/examine_icon_4.png" mode="" />
+											<img v-if="item.approve_status == 5"
+												src="../../static/images/examine_icon_5.png" mode="" />
 										</view>
 										<view class="expNum">
-											<view>{{item.eps_name}}：<text selectable='true'>{{item.logistic_code == '' || item.logistic_code == null ? '无' : item.logistic_code}}</text>
+											<view>{{item.eps_name}}：<text
+													selectable='true'>{{item.logistic_code == '' || item.logistic_code == null ? '无' : item.logistic_code}}</text>
 												<span v-if="item.is_sub_order != 0" style="margin-left: 20rpx;">
 													子母单({{JSON.parse((item.sub_orders != '' && item.sub_orders != null) ? item.sub_orders : '[]').length+1}})
 												</span>
-											<text style="padding-left: 20rpx;" v-if="item.pay_type_flag == 1">
-												<text v-if="item.eps_pay_type == 1 ">现结</text>
-												<text v-if="item.eps_pay_type == 2 ">到付</text>
-												<text v-if="item.eps_pay_type == 3 ">月结</text>
-											</text>
-											<text style="padding-left: 20rpx;" v-if="item.pay_type_flag == 2">在线支付</text>
-											<text style="padding-left: 20rpx;" v-if="item.pay_type_flag == 3">线下付</text>
+												<text style="padding-left: 20rpx;" v-if="item.pay_type_flag == 1">
+													<text v-if="item.eps_pay_type == 1 ">现结</text>
+													<text v-if="item.eps_pay_type == 2 ">到付</text>
+													<text v-if="item.eps_pay_type == 3 ">月结</text>
+												</text>
+												<text style="padding-left: 20rpx;"
+													v-if="item.pay_type_flag == 2">在线支付</text>
+												<text style="padding-left: 20rpx;"
+													v-if="item.pay_type_flag == 3">线下付</text>
 
 
 												<!-- <view>{{subOrders}}</view> -->
 											</view>
-											<view class='logistic_code' v-if="item.logistic_code == ''||item.logistic_code == null">待打包裹</view>
+											<view class='logistic_code'
+												v-if="item.logistic_code == ''||item.logistic_code == null">待打包裹</view>
 										</view>
 										<view class="expBox">
 											<view class="expDetail" style='overflow: hidden;'>
 												<text class='expDetail-receiver-icon'>&#xe6ec;</text>
 												<view class="ePerson" style='margin-bottom: 20rpx;'>
 													<text>{{item.receiver_name}}(收)</text>
-													<view class="eLocale">{{item.receiver_province_name}}{{item.receiver_city_name}}{{item.receiver_exp_area_name}}{{item.receiver_address}}
+													<view class="eLocale">
+														{{item.receiver_province_name}}{{item.receiver_city_name}}{{item.receiver_exp_area_name}}{{item.receiver_address}}
 													</view>
 												</view>
 												<view class='dashLine'>. . . . . . . . . . . . . . . . . . . . .</view>
@@ -96,7 +110,8 @@
 												<text class='expDetail-sender-icon'>&#xe63e;</text>
 												<view class="ePerson">
 													<text>{{item.sender_name}}(寄)</text>
-													<view class="eLocale">{{item.sender_province_name}}{{item.sender_city_name}}{{item.sender_exp_area_name}}{{item.sender_address}}
+													<view class="eLocale">
+														{{item.sender_province_name}}{{item.sender_city_name}}{{item.sender_exp_area_name}}{{item.sender_address}}
 													</view>
 												</view>
 											</view>
@@ -107,31 +122,41 @@
 										<view class="expNum1">
 											<!-- 分享 -->
 											<!-- #ifndef APP-PLUS || H5 || MP-QQ -->
-											<view class="share-btn" v-if="item.logistic_code != null " @click.stop='share(item)'>
-												<button :data-info="item" open-type="share" hover-start-time="1500">分享</button>
+											<view class="share-btn" v-if="item.logistic_code != null "
+												@click.stop='share(item)'>
+												<button :data-info="item" open-type="share"
+													hover-start-time="1500">分享</button>
 											</view>
 
 											<!-- #endif -->
-														
+
 											<!-- 企业版 -->
 											<view class="againOrder2" v-if="edition == 'ent'">
-												<view class="againOrder3" v-if="item.logistic_code == ''||item.logistic_code == null" @click.stop='deleteOrder(item)'>
+												<view class="againOrder3"
+													v-if="item.logistic_code == ''||item.logistic_code == null"
+													@click.stop='deleteOrder(item)'>
 													删除订单
 												</view>
-												<view class="againOrder3" v-if="item.cancel == true" @click.stop='cancelOrder(item)'>
+												<view class="againOrder3" v-if="item.cancel == true"
+													@click.stop='cancelOrder(item)'>
 													取消订单
 												</view>
-												<view v-if="item.logistic_code != null" class="p-l" @click.stop="doGenerateimage(item)">预览面单</view>
+												<view v-if="item.logistic_code != null" class="p-l"
+													@click.stop="doGenerateimage(item)">预览面单</view>
 											</view>
 											<!-- 通用版 -->
 											<view class="againOrder2" v-if="edition != 'ent'">
-												<view class="againOrder3" v-if="item.logistic_code == ''||item.logistic_code == null" @click.stop='deleteOrder(item)'>
+												<view class="againOrder3"
+													v-if="item.logistic_code == ''||item.logistic_code == null"
+													@click.stop='deleteOrder(item)'>
 													删除订单
 												</view>
-												<view class="p-l" v-if="item.cancel == true" @click.stop='cancelOrder(item)'>
+												<view class="p-l" v-if="item.cancel == true"
+													@click.stop='cancelOrder(item)'>
 													取消订单
 												</view>
-												<view v-if="item.logistic_code != null" class="p-l" @click.stop="doGenerateimage(item)">预览面单</view>
+												<view v-if="item.logistic_code != null" class="p-l"
+													@click.stop="doGenerateimage(item)">预览面单</view>
 											</view>
 										</view>
 									</view>
@@ -141,7 +166,8 @@
 						<view class='loading-box'>
 							<view class="loading" v-if="searchLoading">正在加载...</view>
 							<view class="loading complete" v-if="searchComplete">
-								<bottom-producer color="#aaa" textBgColor="#dedede" :version="version"></bottom-producer>
+								<bottom-producer color="#aaa" textBgColor="#dedede" :version="version">
+								</bottom-producer>
 							</view>
 						</view>
 					</view>
@@ -172,14 +198,16 @@
 				<view class="title">打印机列表<text>（*请选择一下列表中任意一个打印机打印）</text></view>
 				<view class="minPopup" v-for="(item, index) in printer_list" :key='index'>
 					<view class="mi" @click="order_confirm_printe(item)">
-						{{item.position_name}}({{item.printer_sn|printerFormat}}) --- <span v-if="item.printer_status === 1">{{item.printer_status_name}}</span><span
-						 v-else>{{item.printer_status_name}}</span>
+						{{item.position_name}}({{item.printer_sn|printerFormat}}) --- <span
+							v-if="item.printer_status === 1">{{item.printer_status_name}}</span><span
+							v-else>{{item.printer_status_name}}</span>
 					</view>
 				</view>
 			</min-popup>
 
 			<!-- 快递公司列表 -->
-			<tui-actionsheet :show="exprssShow" :item-list="exprsslistArr" @click="changeExpress" @cancel="cancelExpress">
+			<tui-actionsheet :show="exprssShow" :item-list="exprsslistArr" @click="changeExpress"
+				@cancel="cancelExpress">
 			</tui-actionsheet>
 
 
@@ -195,7 +223,7 @@
 </template>
 
 <script>
-    import Http from '../../static/utils/http.js';
+	import Http from '../../static/utils/http.js';
 	import bottomProducer from '../../compomets/bottom-producer/bottom-producer.vue';
 	import minPopup from '../../components/min-popup.vue';
 	import tuiActionsheet from "../../compomets/tui-actionsheet/tui-actionsheet.vue"
@@ -212,10 +240,23 @@
 			if (options.state) {
 				uni.setStorageSync('scene', options.state)
 				uni.setStorageSync('openid', options.openid)
-				uni.setStorageSync('sceneFirst',options.state)
+				uni.setStorageSync('sceneFirst', options.state)
 				uni.setStorageSync('is_admin', options.is_admin)
+				var myDate = new Date();
+				var weekDate = new Date(myDate.getTime() - 7 * 24 * 3600 * 1000); // 计算开始时间用
+				var weekDate2 = new Date(myDate.getTime() - 7 * 24 * 3600 * 1000); // 计算结束时间用
+				var day = weekDate.getDay();
+				var time = weekDate.getDate() - day + (day === 0 ? -6 : 1);
+				var startDate = new Date(weekDate.setDate(time));
+				root.searchInfo.create_starttime = startDate.getFullYear() + '-' + (startDate.getMonth() + 1) + '-' +
+					startDate.getDate();
+				var endDate = new Date(weekDate2.setDate(time + 6));
+				root.searchInfo.create_endtime = endDate.getFullYear() + '-' + (endDate.getMonth() + 1) + '-' + endDate
+					.getDate();
 				this.getlocation_reminder()
-				  
+
+
+
 			}
 			if (options.search == 1) {
 				root.headerIndex = 1
@@ -229,9 +270,9 @@
 					title: '加载中',
 				})
 				if (!getApp().globalData.searchflag) {
-					setTimeout(function(){
-					root.getOrderList();
-					},500);
+					setTimeout(function() {
+						root.getOrderList();
+					}, 500);
 				}
 			}
 			//获取banner广告
@@ -262,11 +303,13 @@
 				root.searchPageNo = 1;
 				root.orderList = [];
 				uni.removeStorageSync("searchInfo");
-					setTimeout(function(){
+				setTimeout(function() {
 					root.getOrderList('qucikSearch');
-					},500);
-			
-				
+					root.searchInfo.create_starttime = this.$moment().add(-1, 'month').format('YYYY-MM-DD');
+					root.searchInfo.create_endtime = this.$moment().format('YYYY-MM-DD');
+				}, 500);
+
+
 			}
 			this.version = getApp().globalData.version;
 			this.getUser()
@@ -296,7 +339,7 @@
 			// root.orderList = [];
 			root.searchLoading = false;
 			root.searchInfo = {
-				approve_status: "",// 审批状态，全部不传，传状态则查对应状态：1-审批中；2-已同意；3-已驳回；4-已转审 5-未提交
+				approve_status: "", // 审批状态，全部不传，传状态则查对应状态：1-审批中；2-已同意；3-已驳回；4-已转审 5-未提交
 				keyword: "",
 				create_starttime: "",
 				create_endtime: "",
@@ -340,7 +383,8 @@
 
 			return {
 				title: '运单号：' + (shareItem.logistic_code == 'null' ? '无' : shareItem.logistic_code),
-				path: '/pages/checkExpress/logistics-info/logistics-info?logistic_code=' + shareItem.logistic_code + '&&status=' +
+				path: '/pages/checkExpress/logistics-info/logistics-info?logistic_code=' + shareItem.logistic_code +
+					'&&status=' +
 					shareItem.status +
 					'&&eps_name=' + shareItem.eps_name +
 					'&&sender_city_name= ' + shareItem.sender_city_name +
@@ -391,7 +435,7 @@
 				logistic_code: '', //运单号
 				phoneNumber: '', //授权获取微信的手机号
 				searchInfo: {
-					approve_status: "",// 审批状态，全部不传，传状态则查对应状态：1-审批中；2-已同意；3-已驳回；4-已转审
+					approve_status: "", // 审批状态，全部不传，传状态则查对应状态：1-审批中；2-已同意；3-已驳回；4-已转审
 					keyword: "", //搜索关键词
 					create_starttime: "", //下单时间--开始
 					create_endtime: "", //下单时间--结束
@@ -445,23 +489,23 @@
 			}
 		},
 		methods: {
-		
-		//获取微信定位接口
-		getlocation_reminder(longitude, latitude) {
-			Http.get('location_reminder', {
-				openid: uni.getStorageSync('openid'),
-				state: uni.getStorageSync('sceneFirst'),
-				is_admin: uni.getStorageSync('is_admin'),
-			}).then((res) => {
-				if (res.data.success) {	
-					uni.setStorageSync('kdm_qyb_token', res.data.data.token);
-				}
-		
-		
-		
-			})
-		},
-		
+
+			//获取微信定位接口
+			getlocation_reminder(longitude, latitude) {
+				Http.get('location_reminder', {
+					openid: uni.getStorageSync('openid'),
+					state: uni.getStorageSync('sceneFirst'),
+					is_admin: uni.getStorageSync('is_admin'),
+				}).then((res) => {
+					if (res.data.success) {
+						uni.setStorageSync('kdm_qyb_token', res.data.data.token);
+					}
+
+
+
+				})
+			},
+
 			//选择查询的物流公司
 			changeExpress(e) {
 				let exprsslistIndex = e.index;
@@ -502,8 +546,10 @@
 										app_type: 'X_HELP'
 									}).then((res) => {
 										if (res.data.success) {
-											uni.setStorageSync('openid', res.data.data.openid);
-											uni.setStorageSync('session_key', res.data.data.session_key);
+											uni.setStorageSync('openid', res.data.data
+												.openid);
+											uni.setStorageSync('session_key', res.data.data
+												.session_key);
 
 										} else {
 											uni.showModal({
@@ -518,7 +564,8 @@
 										code: res.code,
 									}).then((res) => {
 										if (res.data.success) {
-											uni.setStorageSync('openid', res.data.data.user_id);
+											uni.setStorageSync('openid', res.data.data
+												.user_id);
 
 										} else {
 											uni.showModal({
@@ -620,7 +667,7 @@
 			//跳转到搜索
 			goExpressSearch() {
 				uni.navigateTo({
-					url:"../express/express-search"
+					url: "../express/express-search"
 				})
 			},
 			//查询包裹订单数据
@@ -631,10 +678,6 @@
 				// searchInfo.status = status;
 				// searchInfo.wc_openid = openid;
 				searchInfo.page = root.searchPageNo;
-				if(str!='qucikSearch'){
-					searchInfo.create_starttime = this.$moment().add(-1,'month').format('YYYY-MM-DD');
-					searchInfo.create_endtime = this.$moment().format('YYYY-MM-DD');
-				}
 				console.log('searchInfo', JSON.stringify(searchInfo));
 				Http.get('query_order', searchInfo).then((res) => {
 					if (res.data.success) {
@@ -728,7 +771,8 @@
 					uni.setStorageSync('logisticsInfo', logisticsInfo);
 					//跳转查看详情
 					uni.navigateTo({
-						url: './logistics-info/logistics-info?logistic_code=' + logisticsInfo.logistic_code + '&&status=' +
+						url: './logistics-info/logistics-info?logistic_code=' + logisticsInfo.logistic_code +
+							'&&status=' +
 							logisticsInfo.status +
 							'&&eps_name=' + logisticsInfo.eps_name +
 							'&&sender_city_name= ' + logisticsInfo.sender_city_name +
@@ -980,9 +1024,9 @@
 				let content = ''
 				if (item.pay_type_flag == 2) {
 					content = '	该运单冻结金额将在3个工作日内自动解冻'
-				}	else  {
+				} else {
 					content = '是否要取消该订单'
-				} 
+				}
 				uni.showModal({
 					title: '提示',
 					content: content,
@@ -1734,20 +1778,21 @@
 		width: 100%;
 		height: auto;
 	}
-	.search_tip{
+
+	.search_tip {
 		display: flex;
 		justify-content: center;
-		background:white;
-		padding:10rpx 0;
+		background: white;
+		padding: 10rpx 0;
 		font-size: 30rpx;
 	}
-	.approve_img img{
+
+	.approve_img img {
 		position: absolute;
 		right: 40rpx;
 		top: 40rpx;
 		z-index: 99;
-		    width: 160rpx;
-			height: 144rpx;
+		width: 160rpx;
+		height: 144rpx;
 	}
-	
 </style>

@@ -25,15 +25,15 @@
 		<view class="wrap-search">
 			<view class='section'>
 				<view class='section-wrap'>
+					<view class='section-wrap-icon' style=" font-weight: 600;" @tap='getPointList()'>&#xe6d8;</view>
 					<input class='section-wrap-input' placeholder='请输入寄件点名称' placeholder-class="placeholder" @input='keywordChange'
 					 confirm-type="search" @confirm="getPointList()" v-model="keyword"></input>
 					<view v-if="keyword.length > 0" class='section-wrap-icon' @tap="keyword =''">&#xe6c6;</view>
-					<view class='section-wrap-icon' style="    font-weight: 600;" @tap='getPointList()'>&#xe6d8;</view>
 				</view>
 				<!-- <view class="search-btn" @tap='getPointList()' >搜索</view> -->
 			</view>
-			<view style="display: inline-block;vertical-align: bottom;position: relative;">
-				<image class='install_icon' src='../../static/images/install_icon.png' @tap="go_Management"></image>
+			<view style="display: inline-block;position: relative;">
+				<view class='install_icon'  @tap='go_Management()'>&#xe75a;</view>
 				<view class="install_reminder" v-if="adminpop == true">
 					企业管理入口<br>
 					进入管理后台，支持快递公司设置、寄件点管理、云打印机设置等
@@ -845,7 +845,7 @@
 
 	.wrap-search {
 		width: 100%;
-		height: 120rpx;
+		height: 90rpx;
 		background: #fff;
 		border-radius: 20rpx 20rpx 0px 0px;
 		z-index: 9;
@@ -857,45 +857,40 @@
 
 
 	.section {
-		width: 570rpx;
-		border: solid 1px #cccccc;
+		width: 610rpx;
+		/* border: solid 1px #cccccc; */
 		display: flex;
-		height: 80rpx;
-		line-height: 80rpx;
+		height: 68rpx;
+		line-height: 68rpx;
 		justify-content: space-between;
-		font-size: 16px;
+		font-size: 13px;
 		color: #ffffff;
-		border-radius: 20rpx;
+		border-radius: 34rpx;
 		display: inline-block;
-		margin: 40rpx 0 0 25rpx;
-		padding-left: 30rpx;
-
+		margin: 30rpx 20rpx 20rpx 25rpx;
+		
 	}
 
 	.install_icon {
+		font-family: iconfont;
 		display: inline-block;
-		width: 84rpx;
-		height: 84rpx;
-		bottom: -6rpx;
-		padding-left: 20rpx;
-
-
+		width: 68rpx;
+		height: 68rpx;
+		background-color: rgba(56,116,199,0.1);
+		border-radius: 50%;
+		text-align: center;
+		line-height: 68rpx;
+		font-size: 40rpx;
+		color: #3874c7;
 	}
 
 
-
-
-
-
-
-
 	.section-wrap {
-		border-radius: 20px;
-		border: 1px solid #ffffff;
+		border-radius: 34rpx;
 		flex-shrink: 1;
 		display: flex;
-		height: 93%;
-		background-color: #ffffff;
+		height: 100%;
+		background-color: #f7f7f7;
 	}
 
 	.search-btn {
@@ -921,11 +916,13 @@
 		width: 540rpx;
 		height: 100%;
 		vertical-align: middle;
-		color: #666666;
+		color: #999999;
+		font-size: 14px;
 	}
 
 	.placeholder {
-		color: #ccc;
+		color: #999999;
+		font-size: 14px;
 	}
 
 	.section-scan {
@@ -964,16 +961,19 @@
 		flex-wrap: wrap;
 		padding: 0 25rpx;
 		justify-content: space-between;
-		overflow-x: hidden;
+		/* overflow-x: hidden; */
 	}
 
 	.point-item {
-		width: 335rpx;
-		height: 120rpx;
-		line-height: 120rpx;
-		background-color: #f4f4f4;
-		border-radius: 10px;
-		margin-bottom: 10px;
+		width: 152rpx;
+		height: 180rpx;
+		/* line-height: 120rpx; */
+		background-color: #ffffff;
+		box-shadow: 3rpx 5rpx 18rpx 8rpx rgba(0, 0 ,0 , 0.1);
+		box-sizing: border-box;
+		text-align: center;
+		border-radius: 20rpx;
+		margin-bottom: 20rpx;
 		position: relative;
 
 
@@ -1004,19 +1004,15 @@
 	}
 
 	.point-logo {
-		width: 64rpx;
-		height: 64rpx;
-
-		border-radius: 50%;
+			width: 74rpx;
+			height: 74rpx;
 		display: inline-block;
-		margin: 28rpx 20rpx;
+		margin: 28rpx  14rpx 20rpx;
 	}
 
 	.point-logoimg {
-		width: 64rpx;
-		height: 64rpx;
-		background-color: #2882d8;
-		border-radius: 50%;
+			width: 74rpx;
+			height: 74rpx;
 		display: block;
 
 	}
@@ -1025,8 +1021,8 @@
 		display: inline-block;
 		vertical-align: top;
 		font-size: 24rpx;
-		color: #666666;
-		width: 220rpx;
+		color: #373e52;
+		width: 152rpx;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;

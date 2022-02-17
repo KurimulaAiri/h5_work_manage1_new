@@ -225,6 +225,14 @@
 	       url('//at.alicdn.com/t/font_2502392_m6pjhco62y.woff?t=1624263346081') format('woff'),
 	       url('//at.alicdn.com/t/font_2502392_m6pjhco62y.ttf?t=1624263346081') format('truetype');
 	}
+	@font-face {
+	  font-family: 'iconfont';  /* project id 3177675 */
+	  src: url('?#iefix') format('embedded-opentype'),
+	  url('//at.alicdn.com/t/font_3177675_hm5irvmddp.woff2') format('woff2'),
+	  url('//at.alicdn.com/t/font_3177675_hm5irvmddp.woff') format('woff'),
+	  url('//at.alicdn.com/t/font_3177675_hm5irvmddp.ttf') format('truetype'),
+	  url('#iconfont') format('svg');
+	}
 	uni-page-head{
 		display: none;
 	}

@@ -212,8 +212,10 @@
 			if (options.state) {
 				uni.setStorageSync('scene', options.state)
 				uni.setStorageSync('openid', options.openid)
-				uni.setStorageSync('sceneFirst', options.sceneFirst)
+				uni.setStorageSync('sceneFirst',options.state)
 				uni.setStorageSync('is_admin', options.is_admin)
+				this.getlocation_reminder()
+				  
 			}
 			if (options.search == 1) {
 				root.headerIndex = 1
@@ -227,7 +229,9 @@
 					title: '加载中',
 				})
 				if (!getApp().globalData.searchflag) {
+					setTimeout(function(){
 					root.getOrderList();
+					},500);
 				}
 			}
 			//获取banner广告
@@ -258,7 +262,11 @@
 				root.searchPageNo = 1;
 				root.orderList = [];
 				uni.removeStorageSync("searchInfo");
-				root.getOrderList('qucikSearch');
+					setTimeout(function(){
+					root.getOrderList('qucikSearch');
+					},500);
+			
+				
 			}
 			this.version = getApp().globalData.version;
 			this.getUser()
@@ -437,7 +445,23 @@
 			}
 		},
 		methods: {
-
+		
+		//获取微信定位接口
+		getlocation_reminder(longitude, latitude) {
+			Http.get('location_reminder', {
+				openid: uni.getStorageSync('openid'),
+				state: uni.getStorageSync('sceneFirst'),
+				is_admin: uni.getStorageSync('is_admin'),
+			}).then((res) => {
+				if (res.data.success) {	
+					uni.setStorageSync('kdm_qyb_token', res.data.data.token);
+				}
+		
+		
+		
+			})
+		},
+		
 			//选择查询的物流公司
 			changeExpress(e) {
 				let exprsslistIndex = e.index;

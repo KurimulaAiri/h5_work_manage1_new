@@ -50,7 +50,7 @@
 				<image class="right_icon" src="../../static/images/right_icon.png" mode=""></image>
 			</view>
 			<view class="form-cell" @tap="go_Company_info()">
-				<image class="form_cell_icon" src="../../static/images/gsxx.png" mode=""></image>
+				<image class="form_cell_icon" src="../../static/images/gsxx2.png" mode=""></image>
 				公司信息
 				<image class="right_icon" src="../../static/images/right_icon.png" mode=""></image>
 			</view>

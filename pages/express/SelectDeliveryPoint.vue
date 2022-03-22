@@ -29,14 +29,14 @@
 				<view class='section-wrap'>
 					<view class='section-wrap-icon' style=" font-weight: 600;" @tap='getPointList()'>&#xe6d8;</view>
 					<input class='section-wrap-input' placeholder='请输入寄件点名称' placeholder-class="placeholder"
-						@input='keywordChange' confirm-type="search" @confirm="getPointList()"
+						@input='keywordChange' confirm-type="search" @confirm="getPointList();Event_track('5')"
 						v-model="keyword"></input>
 					<view v-if="keyword.length > 0" class='section-wrap-icon' @tap="keyword =''">&#xe6c6;</view>
 				</view>
 				<!-- <view class="search-btn" @tap='getPointList()' >搜索</view> -->
 			</view>
 			<view style="display: inline-block;position: relative;">
-				<view class='install_icon' @tap='go_Management()'>&#xe75a;</view>
+				<view class='install_icon' @tap="go_Management();Event_track('6')">&#xe75a;</view>
 				<view class="install_reminder" v-if="adminpop == true">
 					企业管理入口<br>
 					进入管理后台，支持快递公司设置、寄件点管理、云打印机设置等
@@ -59,7 +59,7 @@
 				 @tap="showLocationMsg = true"></image> -->
 			</view>
 
-			<view class="point_install" @tap="go_pointDisplay">
+			<view class="point_install" @tap="go_pointDisplay()">
 				寄件点显示设置 >>
 			</view>
 
@@ -97,7 +97,7 @@
 						<view class="point-item" :class=" item.expired ? 'point-item-no': ''"
 							v-for="(item, index) in site_list" :key='index' @tap='pointChange(item)'>
 
-							<view class="point-dq" v-if="item.expired">
+							<view class="point-dq"  v-if="item.expired">
 								<image class='point-dqimg' src="../../static/images/jjd-dq.png"></image>
 							</view>
 							<view class="point-logo">
@@ -135,7 +135,7 @@
 				<view class="point-dq" v-if="item.expired">
 					<image class='point-dqimg' src="../../static/images/jjd-dq.png"></image>
 				</view>
-				<view class="point-logo">
+				<view class="point-logo" :class="item.distance != '' ? 'point-dq-mt': ''">
 					<image class='point-logoimg' :src="item.site_pic_url || logo_url"></image>
 				</view>
 
@@ -145,12 +145,12 @@
 				</view>
 
 				<view class="distance_txt" v-if="item.distance">
-					距离您{{item.distance}}
+					距离您</br>{{item.distance}}
 				</view>
 			</view>
 		</view>
 
-		<view v-if="sceneFirst == ''" style=" text-align:  center; margin-top:  50px;color: #333;">
+		<view v-if="sceneFirst == ''" style=" text-align:  center; margin:  50rpx;color: #333;">
 			暂无关联账号，请联系管理员添加关联
 		</view>
 		<view v-if="DeliveryPointList == '' && sceneFirst != ''"
@@ -233,7 +233,7 @@
 							（点击自动生成账号）
 						</view>
 					</view>
-					<view class="initial_btns initial_btn2" @tap=" showEmpower = true,showInitialbox = false ">
+					<view class="initial_btns initial_btn2" @tap=" showEmpower = true,showInitialbox = false ;Event_track('2')">
 						我已有快递猫账号
 						<view class="initial_msg">
 							（点击关联已有账号）
@@ -253,9 +253,9 @@
 			 其他服务
 		</view>
 		<view class="other_items">
-			<view class='other_item other_item_1' @click.stop="selectHeader(2)">私人寄件</view>
-			<view class='other_item other_item_2' @click.stop="selectHeader(1)">我的包裹</view>
-			<view class='other_item other_item_3' @click.stop="selectHeader(0)">问题反馈</view>
+			<view class='other_item other_item_1' @click.stop="selectHeader(2);Event_track('8')">私人寄件</view>
+			<view class='other_item other_item_2' @click.stop="selectHeader(1);Event_track('9')">我的包裹</view>
+			<view class='other_item other_item_3' @click.stop="selectHeader(0);Event_track('10')">问题反馈</view>
 		</view>
 	</view>
 
@@ -396,6 +396,19 @@
 			dragBall
 		},
 		methods: {
+			
+			//记录点击
+			Event_track(num) {
+				//点击位置，1我没有账号，2我已有账号，3跳过，4保存，5搜索框，6小人，7寄件点显示，8私人寄件，9问题反馈，10我的包裹
+				Http.get('event_tracking', {
+					openid: uni.getStorageSync('openid'),
+					position: num
+				}).then((res) => {
+					if (res.data.success) {
+						console.log(res.data.data)
+					}
+				})
+			},
 			//获取企业微信寄件点设置
 			get_wx_work_user_config() {
 				var root = this
@@ -748,6 +761,7 @@
 			},
 			//寄件点显示设置
 			go_pointDisplay() {
+				this.Event_track('7')
 				uni.navigateTo({
 					url: '../express/pointDisplay',
 				})
@@ -772,10 +786,15 @@
 				let root = this;
 				Http.post('probation', {
 					openid: uni.getStorageSync('openid'),
-					is_nomonth: '0', //是否无月结 1 是 0 否
+					is_nomonth: '1', //是否无月结 1 是 0 否
 				}).then((res) => {
 					if (res.data.success) {
 						console.log('正确信息', res.data.message);
+						// Http.put('wxa_pic', {
+						// 	id: this.SetData.id,
+						// 	month_select: 2,
+						// }).then((res) => {
+						// }).catch(() => {});
 						uni.setStorageSync('userInfo', res.data.data)
 						uni.navigateTo({
 							url: '/pages/Set/express_set',
@@ -805,6 +824,7 @@
 			//（点击自动生成账号）
 			get_wx_work_auto_register() {
 				let root = this;
+				this.Event_track('1')
 				Http.get('wx_work_auto_register', {
 					openid: uni.getStorageSync('openid'),
 				}).then((res) => {
@@ -975,13 +995,13 @@
 		display: flex;
 		flex-wrap: wrap;
 		padding: 0 25rpx;
-		justify-content: space-between;
+		justify-content: start;
 		/* overflow-x: hidden; */
 	}
 
 	.point-item {
-		width: 152rpx;
-		height: 180rpx;
+		width: 212rpx;
+		height: 212rpx;
 		/* line-height: 120rpx; */
 		background-color: #ffffff;
 		box-shadow: 3rpx 5rpx 18rpx 8rpx rgba(0, 0, 0, 0.1);
@@ -990,8 +1010,12 @@
 		border-radius: 20rpx;
 		margin-bottom: 20rpx;
 		position: relative;
+		margin-right: 30rpx;
 
 
+	}
+	.point-item:nth-child(3n){
+		margin: 0;
 	}
 
 	.point-item-no .point-logoimg,
@@ -1009,12 +1033,9 @@
 	}
 
 	.distance_txt {
-		position: absolute;
 		z-index: 5;
 		font-size: 20rpx;
-		line-height: 20rpx;
-		bottom: 12rpx;
-		right: 12rpx;
+		line-height: 24rpx;
 		color: #999999;
 	}
 
@@ -1022,9 +1043,11 @@
 		width: 74rpx;
 		height: 74rpx;
 		display: inline-block;
-		margin: 28rpx 14rpx 20rpx;
+		margin: 44rpx 14rpx 14rpx;
 	}
-
+	.point-logo.point-dq-mt{
+		margin: 24rpx 14rpx 14rpx;
+	}
 	.point-logoimg {
 		width: 74rpx;
 		height: 74rpx;
@@ -1409,4 +1432,5 @@
 		background: url(../../static/images/other_3.png);
 		background-size: 100%;
 	}
+	
 </style>

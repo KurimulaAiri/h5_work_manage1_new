@@ -640,15 +640,9 @@
 						</view>
 					</view>
 					<!-- 京东 -->
-
-
 					<view class="doSet" @click="doSetMsg()">
 						确定
 					</view>
-
-
-
-
 				</form>
 			</e-modal>
 		</template>
@@ -663,7 +657,7 @@
 						<text class="closeIcon" @click.stop="showHaveMouth = false">&#xe9ee;</text>
 					</view>
 					<view class="mouth_msg">您的账号：{{userInfo.id}}</view>
-					<view class="mouth_msg">初始密码：123456</view>
+					<!-- <view class="mouth_msg">初始密码：123456</view> -->
 					<view class="mouth_msg">当前套餐：{{userInfo.name}}</view>
 					<view class="mouth_msg">到期时间：{{userInfo.expired_time}}</view>
 					<view class="mouth_btn1" @click.stop="showHaveMouth = false">
@@ -674,26 +668,16 @@
 
 			</e-modal>
 		</template>
-
-
 		<!-- 跳过-保存 -->
 		<view class="next_box">
-			<button class="next" @click="goNext('no')" :disabled="cantBtn">
+			<button class="next_2" @click="goNext('no');Event_track('3')" :disabled="cantBtn">
 				跳过
 			</button>
-			<button class="next" @click="goNext('yes')" :disabled="cantBtn">
+			<button class="next" @click="goNext('yes');Event_track('4')" :disabled="cantBtn">
 				保存
 			</button>
 		</view>
-
 		<!--跳过- 保存 -->
-
-
-
-
-
-
-
 
 	</view>
 </template>
@@ -703,12 +687,14 @@
 	export default {
 		onLoad: function() {
 			this.userInfo = uni.getStorageSync('userInfo')
+			this.showHaveMouth = true
 			if (this.userInfo.express_company_num_limit_type == 2) {
 				this.ExpMaxnumber = this.userInfo.express_company_num_limit
 				console.log('this.ExpMaxnumber', this.ExpMaxnumber)
 			} else {
 				this.ExpMaxnumber = 100
 			}
+			
 
 		},
 		onShow: function() {
@@ -736,18 +722,31 @@
 			}
 		},
 		methods: {
+			//记录点击
+			Event_track(num) {
+				//点击位置，1我没有账号，2我已有账号，3跳过，4保存，5搜索框，6小人，7寄件点显示，8私人寄件，9问题反馈，10我的包裹
+				Http.get('event_tracking', {
+					openid: uni.getStorageSync('openid'),
+					position: num
+				}).then((res) => {
+					if (res.data.success) {
+						console.log(res.data.data)
+					}
+				})
+			},
 			//保存 ---- 跳转前提交快递
 			goNext(str) {
 				var root = this
 				root.cantBtn = true
-				uni.showLoading({
-					title: '添加中'
-				});
+				console.log(str)
 
 				//选择跳过或者保存
 				if (str == 'no') {
 					root.SetNoMonth_select() //跳过 无月结
 				} else {
+					uni.showLoading({
+						title: '添加中'
+					});
 					root.SetMonth_select() //保存 月结
 					for (let i = 0; i < root.expressList.length; i++) {
 						if (root.expressList[i].checked === true) {
@@ -779,18 +778,17 @@
 
 				});
 			},
-
-
-
-
-
-
 			//获取分享寄件中设置的参数 
 			getSetData() {
-
 				Http.get('wxa_pic').then((res) => {
 					if (res.data.success) {
 						this.SetData = res.data.data
+						//前端设置默认为显示无月结
+						Http.put('wxa_pic', {
+							id: this.SetData.id,
+							month_select: 2,
+						}).then((res) => {
+						}).catch(() => {});
 					}
 				}).catch(() => {
 
@@ -1447,10 +1445,11 @@
 	}
 
 	.next_box {
-		position: absolute;
+		position: fixed;
 		width: 100%;
 		bottom: 40rpx;
 		display: flex;
+		justify-content: space-evenly;
 	}
 
 	.next {
@@ -1462,9 +1461,24 @@
 		line-height: 80rpx;
 		font-size: 30rpx;
 		color: #ffffff;
-		font-weight: bold;
+		margin: 0;
 	}
 
+	.next_2 {
+		width: 160rpx;
+		height: 80rpx;
+		background-color: #ffffff;
+		border-radius: 20rpx;
+		text-align: center;
+		line-height: 80rpx;
+		font-size: 30rpx;
+		color: #2882d8;
+		border:1px solid #2882d8;
+		margin: 0;
+	}
+	.next_2::after{
+		border: none;
+	}
 	.Set_title {
 		font-size: 36rpx;
 		line-height: 62rpx;
@@ -1525,4 +1539,85 @@
 		width: 34rpx;
 		height: 34rpx;
 	}
+	
+	
+	.mouth_title {
+		font-size: 36rpx;
+		line-height: 62rpx;
+		color: #282c32;
+		font-weight: bold;
+		text-align: center;
+		padding: 20rpx;
+		position: relative;
+	}
+	
+	.closeIcon {
+		font-family: iconfont;
+		font-size: 30rpx;
+		color: #999999;
+		position: absolute;
+		right: 30rpx;
+	}
+	
+	.mouth_msg {
+		color: #333333;
+		font-size: 28rpx;
+		text-align: left;
+		margin-left: 100rpx;
+		margin-bottom: 10rpx;
+	}
+	
+	.mouth_msg2 {
+		color: #333333;
+		font-size: 28rpx;
+		text-align: center;
+		margin: 0 20rpx;
+		margin-bottom: 10rpx;
+	}
+	
+	.mouth_msg2 a {
+		color: #333333;
+		text-decoration: none;
+	}
+	
+	.mouth_btn1 {
+		width: 360rpx;
+		height: 80rpx;
+		background-color: #2882d8;
+		border-radius: 20rpx;
+		text-align: center;
+		line-height: 80rpx;
+		font-size: 30rpx;
+		color: #ffffff;
+		font-weight: bold;
+		margin: 40rpx auto;
+	}
+	
+	.mouth_btn1 a {
+		color: #ffffff;
+		text-decoration: none;
+	}
+	
+	.btn_box {
+		display: flex;
+		justify-content: space-around;
+	}
+	
+	.mouth_btn2 {
+		width: 250rpx;
+		height: 80rpx;
+		background-color: #2882d8;
+		border-radius: 20rpx;
+		text-align: center;
+		line-height: 80rpx;
+		font-size: 30rpx;
+		color: #ffffff;
+		font-weight: bold;
+		margin: 40rpx 0;
+	}
+	
+	.mouth_btn3 {
+		background-color: #dddddd;
+	}
+	
 </style>

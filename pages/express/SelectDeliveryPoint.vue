@@ -266,11 +266,8 @@
 							（点击自动生成账号）
 						</view>
 					</view>
-					<view class="initial_btns initial_btn2" @tap=" showEmpower = true,showInitialbox = false ;Event_track('2')">
+					<view class=" initial_btn2" @tap=" showEmpower = true,showInitialbox = false ;Event_track('2')">
 						我已有快递猫账号
-						<view class="initial_msg">
-							（点击关联已有账号）
-						</view>
 					</view>
 				</view>
 				<image class="initial_close" src='../../static/images/close.png' @tap='showInitialbox = false '></image>
@@ -1231,11 +1228,14 @@
 
 	.initial_box .initial_bg {
 		width: 680rpx;
-		height: 600rpx;
+		height: 434rpx;
 		background: url(../../static/images/initial_bg.png) center no-repeat;
 		background-size: 100% 100%;
 		text-align: center;
 		position: relative;
+		border-radius: 20rpx;
+		margin: 0 auto;
+		
 	}
 
 	.initial_btns {
@@ -1256,7 +1256,12 @@
 	}
 
 	.initial_btn2 {
-		top: 270rpx;
+		position: relative;
+		top: 250rpx;
+		opacity: 0.5;
+		font-size: 24rpx;
+		line-height: 20rpx;
+		color: #2882d8;
 	}
 
 	.initial_msg {

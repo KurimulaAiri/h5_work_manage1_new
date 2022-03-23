@@ -21,9 +21,9 @@
 			});
 			if (process.env.NODE_ENV === 'development') {
 
-				uni.setStorageSync('domain', 'https://d.kuaidimao.com');
+				uni.setStorageSync('domain', 'https://www.kuaidimao.com');
 			} else {
-				uni.setStorageSync('domain', 'https://d.kuaidimao.com');
+				uni.setStorageSync('domain', 'https://www.kuaidimao.com');
 			}
 			uni.hideLoading();
 
@@ -236,4 +236,39 @@
 	uni-page-head{
 		display: none;
 	}
+
+
+	@media screen and (min-width: 750px) {
+	    body {
+	       width: 375px;
+	       margin: 0 auto;
+	       background-color: #f4f4f4 !important;
+	       position: relative;
+		   line-height: 20px;
+	    }
+		.min-popup .min-content{
+	       width: 375px !important;
+		   left: 50% !important;
+		   margin-left: -187.5px !important;
+		   font-size: 16px !important;
+	    }
+		.e-modal-container{
+			width: 340px !important;	
+		}
+		.simple-address--fixed,.next_box{
+			width: 375px !important;
+			left: 50% !important;
+			margin-left: -187.5px !important;
+			 font-size: 16px !important;
+		}
+		.mode_box div ,.form-cell  .msg_tit{
+			 font-size: 14px !important;
+		}
+		
+	}
+	
+	iframe{
+		left: 0 !important;
+	}
+
 </style> 

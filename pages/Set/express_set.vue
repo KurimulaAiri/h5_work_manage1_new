@@ -716,7 +716,8 @@
 				temporaryItem: {}, //临时数据
 				cantBtn: false, //防止多次点击提交
 				SetData: '', //分享寄件中设置的参数 获取id
-				ExpMaxnumber: '' //快递上限数
+				ExpMaxnumber: '' ,//快递上限数
+				Exptotal:0,//快递已添加数
 
 
 			}
@@ -744,10 +745,32 @@
 				if (str == 'no') {
 					root.SetNoMonth_select() //跳过 无月结
 				} else {
+						root.SetMonth_select() //保存 月结
 					uni.showLoading({
 						title: '添加中'
 					});
-					root.SetMonth_select() //保存 月结
+					for (let i = 0; i < root.expressList.length; i++) {
+						if (root.expressList[i].checked === true) {
+							root.Exptotal++
+						}
+						
+					}
+					console.log('root.Exptotal',root.Exptotal)
+					if(root.Exptotal <=0){
+						uni.showModal({
+							title: '提示',
+							content: '请填写快递公司信息',
+							showCancel: false,
+							confirmText: '我知道了',
+							success: (res) => {
+								
+							}
+						});
+						uni.hideLoading()
+						root.cantBtn = false
+						return
+					}
+				
 					for (let i = 0; i < root.expressList.length; i++) {
 						if (root.expressList[i].checked === true) {
 							console.log('=====', root.expressList[i])
@@ -769,6 +792,7 @@
 				Http.put('wxa_pic', {
 					id: this.SetData.id,
 					month_select: 2,
+					print_enable:3,
 				}).then((res) => {
 					if (res.data.success) {
 						window.location.href =
@@ -787,6 +811,7 @@
 						Http.put('wxa_pic', {
 							id: this.SetData.id,
 							month_select: 2,
+							print_enable:3,
 						}).then((res) => {
 						}).catch(() => {});
 					}
@@ -800,6 +825,7 @@
 				Http.put('wxa_pic', {
 					id: this.SetData.id,
 					month_select: 1,
+					print_enable:3,
 				}).then((res) => {
 					if (res.data.success) {
 						console.log('设置 month_select  为 1 月结')
@@ -872,7 +898,7 @@
 				for (var i = root.expressList.length - 1; i >= 0; i--) {
 					root.expressList[i].checked == true ? total++ : ''
 				}
-				console.log('最大个数', total)
+				
 
 				if (root.ExpMaxnumber <= total && item.checked == false) {
 					console.log('到达最大个数')

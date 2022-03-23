@@ -494,4 +494,16 @@
 		color: white;
 		text-align: center;
 	}
+	@media screen and (min-width: 750px) {
+
+		.bottom{
+			width: 375px !important;
+			left: 50% !important;
+			margin-left: -187.5px !important;
+			 font-size: 16px !important;
+		}
+	
+		
+	}
+	
 </style>

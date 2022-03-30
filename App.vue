@@ -21,7 +21,7 @@
 			});
 			if (process.env.NODE_ENV === 'development') {
 
-				uni.setStorageSync('domain', 'https://d.kuaidimao.com');
+				uni.setStorageSync('domain', 'https://c.kuaidimao.com');
 			} else {
 				uni.setStorageSync('domain', 'https://d.kuaidimao.com');
 			}

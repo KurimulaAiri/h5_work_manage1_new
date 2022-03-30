@@ -240,7 +240,7 @@
 			if (options.state) {
 				uni.setStorageSync('scene', options.state)
 				uni.setStorageSync('openid', options.openid)
-				uni.setStorageSync('sceneFirst', options.state)
+				uni.setStorageSync('sceneFirst', uni.getStorageSync('scene'))
 				uni.setStorageSync('is_admin', options.is_admin)
 				var myDate = new Date();
 				var weekDate = new Date(myDate.getTime() - 7 * 24 * 3600 * 1000); // 计算开始时间用

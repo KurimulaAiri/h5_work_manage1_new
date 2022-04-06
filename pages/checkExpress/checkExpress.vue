@@ -118,6 +118,8 @@
 											<view class="eRemark">
 												备注：{{item.eps_remark == null ? '无' : item.eps_remark}}
 											</view>
+											<view v-if="item.err_msg != ''" class="emsg"><icon type="warn" size="14"/>错误信息：{{ item.err_msg == '' ? '无' : item.err_msg }}</view>
+											
 										</view>
 										<view class="expNum1">
 											<!-- 分享 -->
@@ -286,7 +288,7 @@
 				root.searchInfo = searchInfo;
 				switch (root.clickTab) {
 					case '0':
-						root.searchInfo.status = '0,1,2,3,4,5,7,9';
+						root.searchInfo.status = '0,1,2,3,4,5,7,9,-1,-4';
 						break;
 					case '1':
 						root.searchInfo.status = '0';
@@ -440,7 +442,7 @@
 					create_starttime: "", //下单时间--开始
 					create_endtime: "", //下单时间--结束
 					shipper_code: "", //包裹类型
-					status: "0,1,2,3,4,5,7,9", //物流状态
+					status: "0,1,2,3,4,5,7,9,-1,-4", //物流状态
 					area_search: "", //地区
 					biz_code: 7005,
 				},
@@ -587,7 +589,7 @@
 			//全部
 			getAllOrderList() {
 				this.clickTab = '0';
-				this.searchInfo.status = '0,1,2,3,4,5,7,9';
+				this.searchInfo.status = '0,1,2,3,4,5,7,9,-1,-4';
 				this.searchPageNo = 1;
 				this.searchComplete = false;
 				this.orderList = [];
@@ -1774,6 +1776,18 @@
 		margin-left: 46rpx;
 	}
 
+.emsg {
+	margin-top: 30rpx;
+	margin-left: 44rpx;
+	font-size: 24rpx;
+	color: #5e6b80;
+	padding-right: 16rpx;
+	margin-bottom: 20rpx;
+}
+.emsg icon{
+	margin-right: 8rpx;
+	vertical-align: text-top;
+}
 	.ExpSheet_img {
 		width: 100%;
 		height: auto;

@@ -8,7 +8,7 @@
 			<view class="form-cell" style="display: flex;">
 				<view>
 					<view style="display: flex;">
-						<view class="form-cell-tit">图片验证码:</view>
+						<view class="form-cell-tit"><text style="color: #e00;">*</text>图片验证码:</view>
 						<input type="text" v-model="codeImgValue" placeholder="请输入图片验证码" class="form-input" style="width: 120px; height: 44px;" />
 						<view v-if="codeImgValue.length > 0" class="section-wrap-icon_" @tap="codeImgValue = ''">&#xe6c6;</view>
 					</view>
@@ -18,7 +18,7 @@
 			<view class="form-cell" style="display: flex;">
 				<view>
 					<view style="display: flex;">
-						<view class="form-cell-tit">手机验证码:</view>
+						<view class="form-cell-tit"><text style="color: #e00;">*</text>手机验证码:</view>
 						<input class="form-input" type="number" placeholder="请输入手机验证码" v-model="mobile_code" style="width: 120px; height: 44px;" />
 						<view v-if="mobile_code.length > 0" class="section-wrap-icon_" @tap="mobile_code = ''">&#xe6c6;</view>
 					</view>
@@ -221,6 +221,9 @@
 							duration: 2000
 						});
 						this.btnLoading = false;
+						setTimeout((res) => {
+							uni.navigateBack({})
+						}, 2000)
 					} else {
 						uni.showToast({
 							title: res.data.message,

@@ -498,7 +498,7 @@
 				}
 				if (num == 2) {
 					uni.redirectTo({
-						url: '../bannerDetail/bannerDetail?url=' + 'https://www.kuaidimao.top/h5_common/'
+						url: '../bannerDetail/bannerDetail?url=' + 'https://www.kuaidimao.com/h5_common/'
 					})
 				}
 			},

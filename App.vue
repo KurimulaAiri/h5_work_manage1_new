@@ -24,6 +24,11 @@
 			} else {
 				uni.setStorageSync('domain', 'https://www.kuaidimao.com');
 			}
+			//临时处理http 出现问题
+			var targetProtocol = "https:";
+			if (window.location.protocol != targetProtocol){
+			window.location.href = targetProtocol +  window.location.href.substring(window.location.protocol.length);
+			}
 			uni.hideLoading();
 
 			

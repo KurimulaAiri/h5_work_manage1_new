@@ -103,7 +103,7 @@
 						<view class="point-item" :class=" item.expired ? 'point-item-no': ''"
 							v-for="(item, index) in site_list" :key='index' @tap='pointChange(item)'>
 
-							<view class="point-dq"  v-if="item.expired">
+							<view class="point-dq" v-if="item.expired">
 								<image class='point-dqimg' src="../../static/images/jjd-dq.png"></image>
 							</view>
 							<view class="point-logo">
@@ -278,16 +278,16 @@
 
 		<view class="showError" v-if="doShow">{{something}}</view>
 
-	<view >
-		<view class="other_tit">
-			 其他服务
+		<view>
+			<view class="other_tit">
+				其他服务
+			</view>
+			<view class="other_items">
+				<view class='other_item other_item_1' @click.stop="selectHeader(2);Event_track('8')">私人寄件</view>
+				<view class='other_item other_item_2' @click.stop="selectHeader(1);Event_track('9')">我的包裹</view>
+				<view class='other_item other_item_3' @click.stop="selectHeader(0);Event_track('10')">问题反馈</view>
+			</view>
 		</view>
-		<view class="other_items">
-			<view class='other_item other_item_1' @click.stop="selectHeader(2);Event_track('8')">私人寄件</view>
-			<view class='other_item other_item_2' @click.stop="selectHeader(1);Event_track('9')">我的包裹</view>
-			<view class='other_item other_item_3' @click.stop="selectHeader(0);Event_track('10')">问题反馈</view>
-		</view>
-	</view>
 
 
 	</view>
@@ -306,19 +306,12 @@
 			})
 
 			//#ifdef H5
-
-
 			this.getBanners() //获取banner广告
-
 			uni.removeStorageSync('sceneFirst');
-
 			//企业微信端寄件助手H5设置 打包时在h5的manifest.json配置中进行配置运行的路径/h5_send_work/
 			// uni.setStorageSync('domain', 'http://d.kuaidimao.com'); //本地调试的
-
-
 			let url = window.location.origin;
 			// uni.setStorageSync('domain', url);
-
 			//存openid
 			let openId = window.location.href.indexOf('openid=') === -1;
 			if (openId) {
@@ -354,28 +347,46 @@
 			console.log('打印传入参数', uni.getStorageSync('openid'), uni.getStorageSync('is_admin'), uni.getStorageSync(
 				'sceneFirst'))
 
-
+			if (false &&  is_admin == '1') {
+				uni.showModal({
+					title: '绑定手机号',
+					content: '您还未绑定手机号，请及时绑定！',
+					confirmText: '绑定手机',
+					cancelText: '稍后绑定',
+					success: function(res) {
+						if (res.confirm) {
+							uni.navigateTo({
+								url: '../Management/bind_phone',
+							})
+						} else if (res.cancel) {
+							console.log('用户点击取消');
+						}
+					}
+				})
+			} else if (false &&  is_admin == '1') {
+				uni.showModal({
+					title: '修改密码提醒',
+					content: '您好，为保障账号安全，请及时修改密码！',
+					confirmText: '修改密码',
+					cancelText: '稍后修改',
+					success: function(res) {
+						if (res.confirm) {
+							uni.navigateTo({
+								url: '../Management/ChangePassword',
+							})
+						} else if (res.cancel) {
+							console.log('用户点击取消');
+						}
+					}
+				})
+			}
 			//#endif
 
-			// if (this.once) {
-			// 	//设置初始化参数
-			// 	this.setFormData();
-			// }
-
-
-
-
 		},
-
-
-
-
 		data() {
 			return {
 				qualification: false, //内测资格
 				Isnomonth_company: false, //内测资格
-
-
 				sceneFirst: "", //有没有关联账号
 				keyword: "",
 				logo_url: require('../../static/images/jjd-icon.png'), //默认logo
@@ -389,7 +400,6 @@
 				invitation: '', //邀请码
 				something: '出现错误', //输入框不为空提示
 				doShow: false, //输入框不为空提示显示
-
 				inputUsername: '', //授权账号输入框样式
 				inputPassword: '', //密码输入框样式
 				inputCompany: '', //公司名称输入框样式
@@ -399,8 +409,6 @@
 				showInitialbox: false, //授权关联
 				showLocationMsg: false, //定位错误说明
 				showLocationReminder: false, //定位提醒
-
-
 				//定位
 				province: '', //省
 				city: '', //市
@@ -410,23 +418,14 @@
 				site_list: '', //定位点提示展示的寄件点列表
 				lat: '', //当前位置的纬度
 				lng: '', //当前位置的经度
-
 				swiperHeight: '', //滑动高度
-
-
-
-
-
-
-
-
 			}
 		},
 		components: {
 			dragBall
 		},
 		methods: {
-			
+
 			//记录点击
 			Event_track(num) {
 				//点击位置，1我没有账号，2我已有账号，3跳过，4保存，5搜索框，6小人，7寄件点显示，8私人寄件，9问题反馈，10我的包裹
@@ -452,13 +451,9 @@
 						} else {
 							root.getlocation_reminder()
 						}
-
-
-
 					}
 				})
 			},
-
 			doCall() {
 				uni.makePhoneCall({
 					phoneNumber: '0592-5735632'
@@ -517,10 +512,7 @@
 					})
 				}, 200)
 			},
-
-
 			getLocation() {
-
 				let root = this;
 				uni.showLoading({
 					title: '加载中'
@@ -553,18 +545,14 @@
 					}
 				});
 				// console.log('没进入');
-
-
 				setTimeout(function() {
 					// root.getlocation_reminder()
 					uni.hideLoading();
 				}, 2000);
 
 			},
-
 			//获取banner广告
 			getBanners() {
-
 				Http.get('ads', {
 					source: '3',
 					position: '1',
@@ -588,7 +576,6 @@
 				})
 			},
 			goBanner(item) {
-
 				if (item.type == '1') {
 					uni.navigateTo({
 						url: '../bannerDetail/bannerDetail?url=' + item.url,
@@ -598,8 +585,6 @@
 					})
 				}
 			},
-
-
 			//条件搜索输入框
 			keywordChange: function(e) {
 				this.keyword = e.detail.value
@@ -677,18 +662,12 @@
 
 					}
 				}).catch(() => {});
-
-
-
-
 			},
 			formReset: function(e) {
 				console.log('清空数据')
 				this.showEmpower = false
 				this.showInitialbox = true
 			},
-
-
 			//检查各个输入框不为空、正则判断
 			checkInputData() {
 				let root = this;
@@ -709,9 +688,6 @@
 				} else {
 					this.inputPassword = '';
 				}
-
-
-
 				return true;
 			},
 			//输入框不为空、正则提示框
@@ -724,9 +700,6 @@
 					root.something = str
 				}, 2000)
 			},
-
-
-
 			//修改定位提示
 			changeReminder() {
 				if (this.location_notice == 0) {
@@ -748,10 +721,7 @@
 						});
 					}
 				})
-
-
 			},
-
 			//获取微信定位接口
 			getlocation_reminder(longitude, latitude) {
 				Http.get('location_reminder', {
@@ -776,17 +746,9 @@
 							this.showLocationReminder = true
 						}
 						this.get_pro() //判断公司是否支持无月结
-
 						console.log('isMouth_code', uni.getStorageSync('isMouth_code') == false)
-
-
-
-
 					}
 					this.getPointList()
-
-
-
 				})
 			},
 			//寄件点显示设置
@@ -796,7 +758,6 @@
 					url: '../express/pointDisplay',
 				})
 			},
-
 			//去管理员页面
 			go_Management() {
 				if (uni.getStorageSync('is_admin') == 1) {
@@ -846,11 +807,7 @@
 
 					}
 				})
-
 			},
-
-
-
 			//（点击自动生成账号）
 			get_wx_work_auto_register() {
 				let root = this;
@@ -889,11 +846,7 @@
 
 					}
 				})
-
 			}
-
-
-
 		}
 	}
 </script>
@@ -1044,7 +997,8 @@
 
 
 	}
-	.point-item:nth-child(3n){
+
+	.point-item:nth-child(3n) {
 		margin: 0;
 	}
 
@@ -1075,9 +1029,11 @@
 		display: inline-block;
 		margin: 44rpx 14rpx 14rpx;
 	}
-	.point-logo.point-dq-mt{
+
+	.point-logo.point-dq-mt {
 		margin: 24rpx 14rpx 14rpx;
 	}
+
 	.point-logoimg {
 		width: 74rpx;
 		height: 74rpx;
@@ -1235,7 +1191,7 @@
 		position: relative;
 		border-radius: 20rpx;
 		margin: 0 auto;
-		
+
 	}
 
 	.initial_btns {
@@ -1437,38 +1393,43 @@
 	.margin-b140 {
 		padding-bottom: 40rpx;
 	}
-	.other_tit{
+
+	.other_tit {
 		font-size: 30rpx;
 		color: #333333;
 		font-weight: bold;
 		margin-left: 25rpx;
 		margin-bottom: 25rpx;
 	}
-	.other_items{
+
+	.other_items {
 		display: flex;
 		margin: 0 25rpx;
 		justify-content: space-between;
 	}
-	.other_item{
+
+	.other_item {
 		width: 220rpx;
 		height: 90rpx;
 		text-indent: 20rpx;
 		line-height: 70rpx;
 		font-size: 28rpx;
 		color: #666666;
-			
+
 	}
-	.other_item_1{
+
+	.other_item_1 {
 		background: url(../../static/images/other_1.png);
 		background-size: 100%;
 	}
-	.other_item_2{
+
+	.other_item_2 {
 		background: url(../../static/images/other_2.png);
 		background-size: 100%;
 	}
-	.other_item_3{
+
+	.other_item_3 {
 		background: url(../../static/images/other_3.png);
 		background-size: 100%;
 	}
-	
 </style>

@@ -298,6 +298,7 @@
 	import dragBall from '../../components/geek-cat-dragball/drag_ball.vue'
 	export default {
 
+
 		onShow: function(options) {
 
 			//修改高度
@@ -312,74 +313,40 @@
 			// uni.setStorageSync('domain', 'http://d.kuaidimao.com'); //本地调试的
 			let url = window.location.origin;
 			// uni.setStorageSync('domain', url);
+		
+			let userObj =this.getQuery( window.location.href)
+		
+			
 			//存openid
-			let openId = window.location.href.indexOf('openid=') === -1;
-			if (openId) {
-				return;
+			// let openId = window.location.href.indexOf('openid=') === -1;
+			if (userObj.openid == '') {
+				// return;
 			} else {
-				let openid = window.location.href.split('openid=')[1].split('&')[0];
-				uni.setStorageSync('openid', openid);
+				// let openid = window.location.href.split('openid=')[1].split('&')[0];
+				uni.setStorageSync('openid', userObj.openid);
 			}
 			//存is_admin
-			if (window.location.href.indexOf('is_admin=') === -1) {
-				return
+			if (userObj.is_admin == '') {
+				// return
 			} else {
-				let is_admin = window.location.href.split('is_admin=')[1].split('&')[0];
-				uni.setStorageSync('is_admin', is_admin);
+				// let is_admin = window.location.href.split('is_admin=')[1].split('&')[0];
+				uni.setStorageSync('is_admin', userObj.is_admin);
 			}
-			if (window.location.href.indexOf('state=') === -1) {
+			uni.setStorageSync('sceneFirst', userObj.state)
+			if (uni.getStorageSync('sceneFirst') == '') {
+				if (uni.getStorageSync('is_admin') == '1') {
+					this.showInitialbox = true
+				}
 				return
 			} else {
-				let state = window.location.href.split('state=')[1].split('#')[0];
-				uni.setStorageSync('sceneFirst', state)
-				if (uni.getStorageSync('sceneFirst') == '') {
-					if (uni.getStorageSync('is_admin') == '1') {
-						this.showInitialbox = true
-					}
-					return
-				} else {
-					this.get_wx_work_user_config() //获取企业微信寄件点设置
-				}
-
+				this.get_wx_work_user_config() //获取企业微信寄件点设置
 			}
 			this.sceneFirst = uni.getStorageSync('sceneFirst')
 			// //企业微信端寄件助手H5设置
 			console.log('打印传入参数', uni.getStorageSync('openid'), uni.getStorageSync('is_admin'), uni.getStorageSync(
 				'sceneFirst'))
 
-			if (false &&  is_admin == '1') {
-				uni.showModal({
-					title: '绑定手机号',
-					content: '您还未绑定手机号，请及时绑定！',
-					confirmText: '绑定手机',
-					cancelText: '稍后绑定',
-					success: function(res) {
-						if (res.confirm) {
-							uni.navigateTo({
-								url: '../Management/bind_phone',
-							})
-						} else if (res.cancel) {
-							console.log('用户点击取消');
-						}
-					}
-				})
-			} else if (false &&  is_admin == '1') {
-				uni.showModal({
-					title: '修改密码提醒',
-					content: '您好，为保障账号安全，请及时修改密码！',
-					confirmText: '修改密码',
-					cancelText: '稍后修改',
-					success: function(res) {
-						if (res.confirm) {
-							uni.navigateTo({
-								url: '../Management/ChangePassword',
-							})
-						} else if (res.cancel) {
-							console.log('用户点击取消');
-						}
-					}
-				})
-			}
+	
 			//#endif
 
 		},
@@ -425,6 +392,16 @@
 			dragBall
 		},
 		methods: {
+			//封装函数可重复调用
+			getQuery(url) {
+			// console.log('url----',url)
+				 let obj={}
+				 url = url.replace('#/', '')
+				  url.split('?')[1].split('&').forEach(item=>{
+				    obj[item.split('=')[0]]=item.split('=')[1]
+				  })
+				  return obj
+			},
 
 			//记录点击
 			Event_track(num) {

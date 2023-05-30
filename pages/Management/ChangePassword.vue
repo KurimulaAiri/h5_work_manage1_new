@@ -9,7 +9,8 @@
 				<view>
 					<view style="display: flex;">
 						<view class="form-cell-tit"><text style="color: #e00;">*</text>图片验证码:</view>
-						<input type="text" v-model="codeImgValue" placeholder="请输入图片验证码" class="form-input" style="width: 120px; height: 44px;" />
+						<input type="text" v-model="codeImgValue" placeholder="请输入图片验证码" class="form-input"
+							style="width: 120px; height: 44px;" />
 						<view v-if="codeImgValue.length > 0" class="section-wrap-icon_" @tap="codeImgValue = ''">&#xe6c6;</view>
 					</view>
 				</view>
@@ -19,13 +20,14 @@
 				<view>
 					<view style="display: flex;">
 						<view class="form-cell-tit"><text style="color: #e00;">*</text>手机验证码:</view>
-						<input class="form-input" type="number" placeholder="请输入手机验证码" v-model="mobile_code" style="width: 120px; height: 44px;" />
+						<input class="form-input" type="number" placeholder="请输入手机验证码" v-model="mobile_code"
+							style="width: 120px; height: 44px;" />
 						<view v-if="mobile_code.length > 0" class="section-wrap-icon_" @tap="mobile_code = ''">&#xe6c6;</view>
 					</view>
 				</view>
 				<view class="authcode-wrapper">
 					<text v-if="seconds == 0" @click="sendAuthcode">发送验证码</text>
-					<text v-else>{{ seconds }}s</text> 
+					<text v-else>{{ seconds }}s</text>
 				</view>
 			</view>
 			<!-- <view class="form-cell">
@@ -76,20 +78,20 @@
 		},
 		methods: {
 			// 获取手机号
-			getUserInfo(){
+			getUserInfo() {
 				Http.get('/userinfo').then(res => {
-				  if(res.data.success){
-					this.bind_mobile = res.data.data.bind_mobile;
-					if(this.bind_mobile){
-					  this.mobile = res.data.data.user_login;
+					if (res.data.success) {
+						this.bind_mobile = res.data.data.bind_mobile;
+						if (this.bind_mobile) {
+							this.mobile = res.data.data.user_login;
+						}
 					}
-				  }
-				}).catch(()=>{
-				  
+				}).catch(() => {
+
 				});
 			},
 			// 获取图形验证码
-			getVerificationCode(){
+			getVerificationCode() {
 				Http.get('/verification_code').then(res => {
 					console.log('res--->', res);
 					if (res.data.success) {
@@ -97,48 +99,52 @@
 						this.codeImg = res.data.data.img;
 					}
 				}).catch(() => {
-			  
+
 				})
 			},
 			// 发送验证码
 			sendAuthcode() {
-			    if(!this.bind_mobile){
+				if (!this.bind_mobile) {
 					uni.showModal({
 						title: '提示',
 						content: '为了保护您账号的安全，请绑定手机号码！操作：修改手机--绑定新手机。',
 						showCancel: false
 					})
 					return;
-			    }
-			    if (this.isClickSendCode) { return; }
+				}
+				if (this.isClickSendCode) {
+					return;
+				}
 				let rexpTel = /^[1][3,4,5,6,7,8,9][0-9]{9}$/;
-			    if (!rexpTel.test(this.mobile)) {
+				if (!rexpTel.test(this.mobile)) {
 					uni.showModal({
 						title: '提示',
 						content: '请输入正确的手机号',
 						showCancel: false
 					})
 					return;
-			    }
-			    if (!this.codeImgValue) {
+				}
+				if (!this.codeImgValue) {
 					uni.showModal({
 						title: '提示',
 						content: '请输入图形验证码',
 						showCancel: false
 					})
 					return;
-			    }
-			    this.isClickSendCode = true;
-			    Http.post('send_mobile_verify', {
+				}
+				this.isClickSendCode = true;
+				Http.post('send_mobile_verify', {
 					mobile: this.mobile,
 					type: 'forgetpwd', // 忘记密码
 					code: this.code,
 					image_code: this.codeImgValue
-			    }).then((res) => {
+				}).then((res) => {
 					console.log('发送验证码：', res);
 					if (res.data.success) {
 						this.waitAmoment();
-						uni.showToast({ title: '发送成功' })
+						uni.showToast({
+							title: '发送成功'
+						})
 					} else {
 						this.isClickSendCode = false;
 						uni.showModal({
@@ -147,19 +153,19 @@
 							showCancel: false
 						})
 					}
-			    })
+				})
 			},
 			waitAmoment() {
-			    let num = 120;
-			    let root = this;
-			    let s = setInterval(function () {
-				  root.seconds = --num;
-			      if (num <= 0) {
-			        clearInterval(s);
-			        root.isClickSendCode = false;
-			      }
-			    }, 1000)
-			},  
+				let num = 120;
+				let root = this;
+				let s = setInterval(function() {
+					root.seconds = --num;
+					if (num <= 0) {
+						clearInterval(s);
+						root.isClickSendCode = false;
+					}
+				}, 1000)
+			},
 			//检查各个输入框不为空、正则判断
 			checkInputData() {
 				// 新密码验证
@@ -172,13 +178,13 @@
 					return false;
 				}
 				// 新密码验证长度
-				if (this.newpwd.length < 6) {
+				if (/^(?=.*?[A-Z])(?=(.*[a-z]){1,})(?=(.*[\d]){1,})(?=(.*[\W]){1,})(?!.*\s).{8,16}$/g.test(this.newpwd)) {
 					uni.showToast({
-						title: '密码不小于6位',
+						title: '请输入包含英文字母大小写、数字和特殊符号的 8-16 位组合的密码',
 						icon: 'none',
 						duration: 2000
 					})
-					return false;
+					return;
 				}
 				// 再次新密码验证
 				if ((this.confirmpwd == '' || this.confirmpwd == null)) {
@@ -201,18 +207,18 @@
 			},
 			submitForm() {
 				if (!this.checkInputData()) {
-				  	return;
+					return;
 				}
 				this.btnLoading = true;
 				let param = {
-				  newpwd: this.newpwd,
-				  confirmpwd: this.confirmpwd,
-				  mobile_code: this.mobile_code
+					newpwd: this.newpwd,
+					confirmpwd: this.confirmpwd,
+					mobile_code: this.mobile_code
 				}
 				Http.put('password', param).then((res) => {
 					if (res.data.success) {
 						// 更新token
-						if(res.data.data.length > 0){
+						if (res.data.data.length > 0) {
 							uni.setStorageSync('kdm_qyb_token', res.data.data);
 						}
 						uni.showToast({
@@ -246,6 +252,7 @@
 		background-color: #f4f4f4;
 		overflow-x: hidden;
 	}
+
 	.from {
 		height: auto;
 		background-color: #ffffff;
@@ -253,6 +260,7 @@
 		border-radius: 20rpx;
 		margin: 25rpx 30rpx;
 	}
+
 	.form-cell {
 		height: 88rpx;
 		line-height: 88rpx;
@@ -262,9 +270,11 @@
 		position: relative;
 		margin: 0 30rpx;
 	}
+
 	.form-cell:last-child {
 		border-bottom: none
 	}
+
 	.form-cell-tit {
 		width: 180rpx;
 		display: inline-block;
@@ -272,6 +282,7 @@
 		height: 88rpx;
 		line-height: 88rpx;
 	}
+
 	.right_icon {
 		width: 15rpx;
 		height: 26rpx;
@@ -279,18 +290,22 @@
 		right: 0;
 		top: 30rpx;
 	}
+
 	.form-input {
 		color: #333;
 		font-size: 28rpx;
 		vertical-align: text-bottom;
 		display: inline-block;
 	}
+
 	.form-input:focus {
 		padding-left: 10rpx;
 	}
+
 	.Code_input .form-input {
 		width: 30%;
 	}
+
 	.Code_btn {
 		width: 180rpx;
 		height: 50rpx;
@@ -307,6 +322,7 @@
 		z-index: 9;
 
 	}
+
 	.section-wrap-icon_ {
 		font-family: iconfont;
 		flex-shrink: 0;
@@ -321,6 +337,7 @@
 		top: 0;
 		right: 240rpx;
 	}
+
 	.section-wrap-icon {
 		font-family: iconfont;
 		flex-shrink: 0;
@@ -332,14 +349,17 @@
 		color: #bbb;
 		vertical-align: middle;
 	}
+
 	.form-cell .section-wrap-icon {
 		position: absolute;
 		top: 0;
 		right: 0rpx;
 	}
+
 	.Code_input .section-wrap-icon {
 		right: 30%;
 	}
+
 	.set_button {
 		width: 250rpx;
 		height: 80rpx;
@@ -354,11 +374,12 @@
 		margin-bottom: 40rpx;
 		margin-top: 60rpx;
 	}
-	.authcode-wrapper{
-	  flex-shrink: 0;
-	  width: 150rpx;
-	  line-height: 100rpx;
-	  text-align: right;
-	  color: #2698ca
+
+	.authcode-wrapper {
+		flex-shrink: 0;
+		width: 150rpx;
+		line-height: 100rpx;
+		text-align: right;
+		color: #2698ca
 	}
 </style>

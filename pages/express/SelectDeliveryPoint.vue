@@ -78,7 +78,7 @@
 					<view class="distance_txt" :style="item.distance?'opacity: 1' : 'opacity: 0'">
 						<view class='distance_icon'>&#xe9ca;</view>{{item.distance}}
 					</view>
-					<image class='point-logoimg' :src="logo_url"></image>
+					<img class='point-logoimg' :src="item.site_pic_url || logo_url"></img>
 				</view>
 			</view>
 
@@ -145,7 +145,7 @@
 				</e-modal>
 			</template>
 
-	
+
 
 			<!-- 关联授权 -->
 			<template>
@@ -245,9 +245,8 @@
 		<view class="tab" v-if="onTab=='3'">
 			<view>
 				<view class="other_items">
-					<view class='other_item other_item_1'
-					 v-if="isAdmin == 1 || personalSend == 1"
-					 @click.stop="selectHeader(2);Event_track('8')">
+					<view class='other_item other_item_1' v-if="isAdmin == 1 || personalSend == 1"
+						@click.stop="selectHeader(2);Event_track('8')">
 						<view class="tit">私人寄件</view>
 						<view class="msg">对私非对公寄件</view>
 						<image @click.stop="changePersonalSend" class='personal_change' v-if="isAdmin == 1"
@@ -262,10 +261,9 @@
 			</view>
 		</view>
 
-	
+
 		<!--banner广告-->
-		<view class="wrap-banner" 
-			:style="[{height: swiperHeight+ 'px'}]">
+		<view class="wrap-banner" :style="[{height: swiperHeight+ 'px'}]">
 			<swiper class="swiper" circular="true" indicator-dots="true" autoplay="true" indicator-active-color="#ffffff"
 				indicator-color="rgba(255, 255, 255, .3)" :style="[{height: swiperHeight+ 'px'}]">
 				<!--#ifdef MP-ALIPAY || H5 -->
@@ -342,8 +340,8 @@
 		},
 		data() {
 			return {
-				personalSend:'',//管理员是否开启私人寄件
-				isAdmin:'0',//是不是管理员
+				personalSend: '', //管理员是否开启私人寄件
+				isAdmin: '0', //是不是管理员
 				onTab: '1',
 				qualification: false, //内测资格
 				Isnomonth_company: false, //内测资格
@@ -388,20 +386,31 @@
 		methods: {
 			//修改定位提示
 			changePersonalSend() {
-				if (this.personalSend == 2) {
-					this.personalSend = 1
+				var root = this
+				let msg = ''
+				if (root.personalSend == 2) {
+					root.personalSend = 1
+					msg = '开启显示后，员工可通过该模块下私件'
 				} else {
-					this.personalSend = 2
+					root.personalSend = 2
+					msg = '隐藏后，该模块对所有员工不可见'
 				}
-				Http.post('setPersonalSendStatus', {
-					state: uni.getStorageSync('sceneFirst'),
-					status: this.personalSend,
-					openid: uni.getStorageSync('openid'),
-				}).then((res) => {
-					if (res.data.success) {
-						console.log(res.data.data)
+				uni.showModal({
+					title: '提示',
+					content: msg,
+					success: function(res) {
+						Http.post('setPersonalSendStatus', {
+							state: uni.getStorageSync('sceneFirst'),
+							status: root.personalSend,
+							openid: uni.getStorageSync('openid'),
+						}).then((res) => {
+							if (res.data.success) {
+								console.log(res.data.data)
+							}
+						})
 					}
 				})
+
 			},
 			//封装函数可重复调用
 			getQuery(url) {
@@ -593,7 +602,7 @@
 					if (res.data.success) {
 
 						this.DeliveryPointList = res.data.data.site_list
-						this.personalSend =  res.data.data.personal_send_status
+						this.personalSend = res.data.data.personal_send_status
 						console.log('寄件点列表', this.DeliveryPointList)
 					} else {
 						uni.showModal({
@@ -627,7 +636,6 @@
 					user_login: root.username,
 					password: root.password,
 					is_ent: root.Edition
-
 				}
 				console.log('授权信息传递', para)
 				Http.post('bind_company_wc_app', para).then((res) => {
@@ -1094,8 +1102,10 @@
 	}
 
 	.point-logoimg {
-		width: 194rpx;
-		height: 103rpx;
+		width: auto;
+		max-width: 260rpx;
+		height: 110rpx;
+		max-height: 150rpx;
 		display: block;
 		margin-left: 12rpx;
 	}
@@ -1103,15 +1113,15 @@
 	.wrap-banner {
 		width: 690rpx;
 		position: relative;
-		 margin: 0 auto;
+		margin: 0 auto;
 		/* 	padding: 10px; */
 	}
 
 	.bgimg {
 		width: 100%;
 		height: auto;
-		border-radius: 20rpx ;
-		    overflow: hidden;
+		border-radius: 20rpx;
+		overflow: hidden;
 	}
 
 	.Location_Msg {
@@ -1462,7 +1472,8 @@
 		background-position-x: 24rpx;
 		background-position-y: 34rpx;
 	}
-	.personal_change{
+
+	.personal_change {
 		width: 68rpx;
 		height: 40rpx;
 		vertical-align: bottom;

@@ -123,7 +123,7 @@
 				}).then((res) => {
 					if (res.data.success) {
 
-						this.DeliveryPointList = res.data.data
+						this.DeliveryPointList = res.data.data.site_list
 						console.log('寄件点列表', this.DeliveryPointList)
 						this.get_wx_work_user_config() //获取企业微信寄件点设置
 					} else {

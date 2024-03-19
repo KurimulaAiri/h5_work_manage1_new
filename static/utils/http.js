@@ -5,7 +5,7 @@ class Http {
   getToken() {//每次请求都带上token
  let Token =  uni.getStorageSync('kdm_qyb_token');
  
- // let Token = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImp0aSI6IjIxMTMifQ.eyJpc3MiOiJzZHQiLCJhdWQiOiJzZHRfY3VzdG9tZXIiLCJqdGkiOiIyMTEzIiwiaWF0IjoxNjI1ODIyODQ5LCJleHAiOjE2MjYwODIwNDksInVpZCI6IjIxMTMiLCJzaGFyZSI6MH0.927QH5HF2bylXsJljePvPDrR0DFpjOnFxOf0HTpizC8'
+ // let Token = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImp0aSI6IjQxMjAifQ.eyJpc3MiOiJ4bUBsaXV0b25nYmFvIiwiYXVkIjoieG1AbGl1dG9uZ2Jhb19jdXN0b21lciIsImp0aSI6IjQxMjAiLCJpYXQiOjE3MTA0ODg1MTksImV4cCI6MTcxMDc0NzcxOSwidWlkIjoiNDEyMCIsInNoYXJlIjowfQ.sdZ7SlF9RnnloHH2zJjuLmOZiUG11GUOy-445oyJcFI'
 	
     return Token || undefined;
   }

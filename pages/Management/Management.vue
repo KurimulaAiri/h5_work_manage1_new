@@ -113,7 +113,7 @@
 						温馨提示
 						<text class="closeIcon" @click.stop="qualification = false">&#xe9ee;</text>
 					</view>
-					<view class="mouth_msg2">无月结处于内测阶段,如需体验请联系客服：<a href='tel:0592-5735632'>0592-5735632</a></view>
+					<view class="mouth_msg2">优惠寄处于内测阶段,如需体验请联系客服：<a href='tel:0592-5735632'>0592-5735632</a></view>
 					<view class="mouth_btn1" @click="doCall()">
 						<a href='tel:0592-5735632'>联系客服</a>
 					</view>

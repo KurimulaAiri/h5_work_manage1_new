@@ -899,7 +899,7 @@
 				console.log('item', item);
 				var data = item;
 				var scene = uni.getStorageSync('scene');
-				var month_select = uni.getStorageSync('shopinfo').month_select //month_select   0  两个都显示   1 月结   2无月结'
+				var month_select = uni.getStorageSync('shopinfo').month_select //month_select   0  两个都显示   1 月结   2优惠寄'
 				if (scene == '' || scene == '1') {
 					uni.showModal({
 						title: '提示',
@@ -913,10 +913,10 @@
 					//#endif
 
 					if (data.pay_type_flag == 1) { //自由月结 去月结
-						if (month_select == 2) { //自由月结 月结模式关闭 模式为无月结
+						if (month_select == 2) { //自由月结 月结模式关闭 模式为优惠寄
 							uni.showModal({
 								title: '提示',
-								content: '月结模式已禁用，是否进入无月结模式下单',
+								content: '月结模式已禁用，是否进入优惠寄模式下单',
 								success: (res) => {
 
 									if (res.confirm) {
@@ -934,11 +934,11 @@
 								url: '../express/express'
 							})
 						}
-					} else { //无月结 去无月结
-						if (month_select == 1) { //自由月结 月结模式关闭 模式为无月结
+					} else { //优惠寄 去优惠寄
+						if (month_select == 1) { //自由月结 月结模式关闭 模式为优惠寄
 							uni.showModal({
 								title: '提示',
-								content: '无月结模式已禁用，是否进入月结模式下单',
+								content: '优惠寄模式已禁用，是否进入月结模式下单',
 								success: (res) => {
 
 									if (res.confirm) {

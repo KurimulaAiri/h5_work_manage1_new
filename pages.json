@@ -1,206 +1,202 @@
 {
 	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
 		{
-		    "path" : "pages/express/SelectDeliveryPoint",   //企业微信寄件点选择页
-		    "style": {
-		    	"navigationBarTitleText": "快递猫"
-		    }
+			"path": "pages/express/SelectDeliveryPoint", //企业微信寄件点选择页
+			"style": {
+				"navigationBarTitleText": "快递猫"
+			}
 		},
 		{
-		    "path" : "pages/checkExpress/checkExpress",   //企业微信寄件点选择页
-		    "style": {
-		    	"navigationBarTitleText": "寄件明细"
-		    }
+			"path": "pages/checkExpress/checkExpress", //企业微信寄件点选择页
+			"style": {
+				"navigationBarTitleText": "寄件明细"
+			}
 		},
 		{
-		    "path" : "pages/express/express-search",   //企业微信寄件点选择页
-		    "style": {
-		    	"navigationBarTitleText": "搜索"
-		    }
+			"path": "pages/express/express-search", //企业微信寄件点选择页
+			"style": {
+				"navigationBarTitleText": "搜索"
+			}
 		},
 		{
-		    "path" : "pages/express/questionnaire",
-		    "style": {
-		    	"navigationBarTitleText": "问题反馈"
-		    }
+			"path": "pages/express/questionnaire",
+			"style": {
+				"navigationBarTitleText": "问题反馈"
+			}
 		},
 		{
-            "path" : "pages/bannerDetail/bannerDetail",
-            "style" : {
+			"path": "pages/bannerDetail/bannerDetail",
+			"style": {
 				"navigationBarTitleText": "私人寄件"
-				
+
 			}
-        },
+		},
 		{
-            "path" : "pages/express/pointDisplay",
-            "style" : {
+			"path": "pages/express/pointDisplay",
+			"style": {
 				"navigationBarTitleText": "寄件点显示设置"
-				
+
 			}
-        },
-		
+		},
+
 		{
-		    "path" : "pages/Management/Management",
-		    "style" : {
+			"path": "pages/Management/Management",
+			"style": {
 				"navigationBarTitleText": "管理员"
-				
+
 			}
 		},
-		
-		
+
+
 		{
-		    "path" : "pages/Management/account_info",
-		    "style" : {
+			"path": "pages/Management/account_info",
+			"style": {
 				"navigationBarTitleText": "账号信息"
-				
+
 			}
 		},
 		{
-		    "path" : "pages/Management/bind_phone",
-		    "style" : {
+			"path": "pages/Management/bind_phone",
+			"style": {
 				"navigationBarTitleText": "绑定手机"
-				
+
 			}
 		},
 		{
-		    "path" : "pages/Management/ChangePassword",
-		    "style" : {
+			"path": "pages/Management/ChangePassword",
+			"style": {
 				"navigationBarTitleText": "修改密码"
-				
+
 			}
 		},
-		
+
 		{
-		    "path" : "pages/Management/Package_info",
-		    "style" : {
+			"path": "pages/Management/Package_info",
+			"style": {
 				"navigationBarTitleText": "套餐说明"
-				
+
 			}
 		},
 		{
-		    "path" : "pages/Management/Company_info",
-		    "style" : {
+			"path": "pages/Management/Company_info",
+			"style": {
 				"navigationBarTitleText": "公司信息"
-				
+
 			}
 		}
-		      
-        ,{
-            "path" : "pages/express/questionnaire",
-            "style" :                                                                                    
-            {
-                "navigationBarTitleText": "",
-                "enablePullDownRefresh": false
-            }
-            
-        },
-		
+
+		, {
+			"path": "pages/express/questionnaire",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+
+		},
+
 		{
-		    "path" : "pages/Set/express_set",
-		    "style" : {
+			"path": "pages/Set/express_set",
+			"style": {
 				"navigationBarTitleText": "快递设置"
-				
+
 			}
 		},
 		{
-		    "path" : "pages/Set/initial_set",
-		    "style" : {
+			"path": "pages/Set/initial_set",
+			"style": {
 				"navigationBarTitleText": "快递设置"
-				
+
+			}
+		}, {
+			"path": "pages/Set/No_month",
+			"style": {
+				"navigationBarTitleText": "快递设置"
+
+			}
+		}, {
+			"path": "pages/Set/ready_go",
+			"style": {
+				"navigationBarTitleText": "快递设置"
+
+			}
+		}, {
+			"path": "pages/Pay/Pay",
+			"style": {
+				"navigationBarTitleText": "资金管理"
+
+			}
+		}, {
+			"path": "pages/Pay/bill",
+			"style": {
+				"navigationBarTitleText": "账单"
+			}
+		}, {
+			"path": "pages/Pay/Pay_details",
+			"style": {
+				"navigationBarTitleText": "充值"
+
+			}
+		}, {
+			"path": "pages/Pay/record",
+			"style": {
+				"navigationBarTitleText": "充值记录"
+
+			}
+		}, {
+			"path": "pages/Pay/protocol",
+			"style": {
+				"navigationBarTitleText": "用户充值协议"
+
+			}
+		},
+		{
+			"path": "pages/Set/openWallet",
+			"style": {
+				"navigationBarTitleText": "开通钱包",
+				"enablePullDownRefresh": false
 			}
 		}
-        ,{
-            "path" : "pages/Set/No_month",
-           "style" : {
-           	"navigationBarTitleText": "快递设置"
-           	
-           }
-        }
-        ,{
-            "path" : "pages/Set/ready_go",
-           "style" : {
-           	"navigationBarTitleText": "快递设置"
-           	
-           }
-        }
-        ,{
-            "path" : "pages/Pay/Pay",
-            "style" : {
-            	"navigationBarTitleText": "资金管理"
-            	
-            }
-        }
-        ,{
-            "path" : "pages/Pay/bill",
-            "style" :                                                                                    
-            {
-                "navigationBarTitleText": "账单"
-            }
-			}
-        ,{  
-            "path" : "pages/Pay/Pay_details",
-           "style" : {
-           	"navigationBarTitleText": "充值"
-           	
-           }
-        }
-        ,{
-            "path" : "pages/Pay/record",
-         "style" : {
-         	"navigationBarTitleText": "充值记录"
-         	
-         }
-        }
-        ,{
-            "path" : "pages/Pay/protocol",
-          "style" : {
-          	"navigationBarTitleText": "用户充值协议"
-          	
-          }
-        }
-    ],
-	    // "tabBar": {
-	    //     "color": "#7A7E83",
-	    //     "selectedColor": "#2882D8",
-	    //     "borderStyle": "black",
-	    //     "backgroundColor": "#ffffff",
-	    //     "height": "50px",
-	    //     "fontSize": "10px",
-	    //     "iconWidth": "24px",
-	    //     "spacing": "3px",
-	    //     "list": [{
-	    //         "pagePath": "pages/storeInfo/storeInfo",
-	    //         "iconPath": "/static/toolbar_icon01@2x.png",
-	    //         "selectedIconPath": "/static/toolbar_sel_icon01@2x.png",
-	    //         "text": "首页"
-	    //     },{
-	    //         "pagePath": "pages/expressIndex/expressIndex",
-	    //         "iconPath": "/static/toolbar_icon02@2x.png",
-	    //         "selectedIconPath": "/static/toolbar_sel_icon02@2x.png",
-	    //         "text": "新建包裹"
-	    //     },{
-	    //         "pagePath": "pages/checkExpress/checkExpress",
-	    //         "iconPath": "/static/toolbar_icon03@2x.png",
-	    //         "selectedIconPath": "/static/toolbar_sel_icon03@2x.png",
-	    //         "text": "查包裹"
-	    //     }]
-	    // },
+	],
+	// "tabBar": {
+	//     "color": "#7A7E83",
+	//     "selectedColor": "#2882D8",
+	//     "borderStyle": "black",
+	//     "backgroundColor": "#ffffff",
+	//     "height": "50px",
+	//     "fontSize": "10px",
+	//     "iconWidth": "24px",
+	//     "spacing": "3px",
+	//     "list": [{
+	//         "pagePath": "pages/storeInfo/storeInfo",
+	//         "iconPath": "/static/toolbar_icon01@2x.png",
+	//         "selectedIconPath": "/static/toolbar_sel_icon01@2x.png",
+	//         "text": "首页"
+	//     },{
+	//         "pagePath": "pages/expressIndex/expressIndex",
+	//         "iconPath": "/static/toolbar_icon02@2x.png",
+	//         "selectedIconPath": "/static/toolbar_sel_icon02@2x.png",
+	//         "text": "新建包裹"
+	//     },{
+	//         "pagePath": "pages/checkExpress/checkExpress",
+	//         "iconPath": "/static/toolbar_icon03@2x.png",
+	//         "selectedIconPath": "/static/toolbar_sel_icon03@2x.png",
+	//         "text": "查包裹"
+	//     }]
+	// },
 	"globalStyle": {
 		"navigationBarTextStyle": "white",
 		"navigationBarTitleText": "快递猫",
 		"navigationBarBackgroundColor": "#2882d8",
 		"backgroundColor": "#eeeeee",
-		 "rpxCalcMaxDeviceWidth": 750,
-		 "maxWidth": 750
+		"rpxCalcMaxDeviceWidth": 750,
+		"maxWidth": 750
 	},
-	"condition" : { //模式配置，仅开发期间生效
+	"condition": { //模式配置，仅开发期间生效
 		"current": 0, //当前激活的模式(list 的索引项)
-		"list": [
-			{
-				"name": "", //模式名称
-				"path": "", //启动页面，必选
-				"query": "" //启动参数，在页面的onLoad函数里面得到
-			}
-		]
+		"list": [{
+			"name": "", //模式名称
+			"path": "", //启动页面，必选
+			"query": "" //启动参数，在页面的onLoad函数里面得到
+		}]
 	}
 }

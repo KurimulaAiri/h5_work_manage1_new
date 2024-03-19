@@ -23,6 +23,5 @@ const app = new Vue({
 	
 })
 
-
-
+Vue.config.ignoredElements = [...Vue.config.ignoredElements, 'wx-open-launch-weapp']
 app.$mount()

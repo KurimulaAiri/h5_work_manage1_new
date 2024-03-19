@@ -685,16 +685,21 @@
 <script>
 	import Http from '../../static/utils/http.js';
 	export default {
-		onLoad: function() {
-			this.userInfo = uni.getStorageSync('userInfo')
-			this.showHaveMouth = true
-			if (this.userInfo.express_company_num_limit_type == 2) {
-				this.ExpMaxnumber = this.userInfo.express_company_num_limit
-				console.log('this.ExpMaxnumber', this.ExpMaxnumber)
-			} else {
+		onLoad: function(options) {
+			if (options.source == 'webRegister') {
 				this.ExpMaxnumber = 100
+				this.webRegister = true
+			} else {
+				this.userInfo = uni.getStorageSync('userInfo')
+				this.showHaveMouth = true
+				if (this.userInfo.express_company_num_limit_type == 2) {
+					this.ExpMaxnumber = this.userInfo.express_company_num_limit
+					console.log('this.ExpMaxnumber', this.ExpMaxnumber)
+				} else {
+					this.ExpMaxnumber = 100
+				}
 			}
-			
+
 
 		},
 		onShow: function() {
@@ -708,6 +713,7 @@
 
 		data() {
 			return {
+				webRegister: false,
 				showHaveMouth: false, //展示设置完月结快递的弹框	
 				userInfo: {},
 				DataCategories: '1', // 1 快递 2 快运
@@ -716,8 +722,8 @@
 				temporaryItem: {}, //临时数据
 				cantBtn: false, //防止多次点击提交
 				SetData: '', //分享寄件中设置的参数 获取id
-				ExpMaxnumber: '' ,//快递上限数
-				Exptotal:0,//快递已添加数
+				ExpMaxnumber: '', //快递上限数
+				Exptotal: 0, //快递已添加数
 
 
 			}
@@ -743,9 +749,9 @@
 
 				//选择跳过或者保存
 				if (str == 'no') {
-					root.SetNoMonth_select() //跳过 无月结
+					root.SetNoMonth_select() //跳过 优惠寄
 				} else {
-						root.SetMonth_select() //保存 月结
+					root.SetMonth_select() //保存 月结
 					uni.showLoading({
 						title: '添加中'
 					});
@@ -753,24 +759,24 @@
 						if (root.expressList[i].checked === true) {
 							root.Exptotal++
 						}
-						
+
 					}
-					console.log('root.Exptotal',root.Exptotal)
-					if(root.Exptotal <=0){
+					console.log('root.Exptotal', root.Exptotal)
+					if (root.Exptotal <= 0) {
 						uni.showModal({
 							title: '提示',
 							content: '请填写快递公司信息',
 							showCancel: false,
 							confirmText: '我知道了',
 							success: (res) => {
-								
+
 							}
 						});
 						uni.hideLoading()
 						root.cantBtn = false
 						return
 					}
-				
+
 					for (let i = 0; i < root.expressList.length; i++) {
 						if (root.expressList[i].checked === true) {
 							console.log('=====', root.expressList[i])
@@ -778,8 +784,7 @@
 						}
 						//最后一个数组后 进入下一步
 						if (i == root.expressList.length - 1) {
-							window.location.href =
-								`${uni.getStorageSync('domain')}/h5_send_work/#/pages/express/express?state=${uni.getStorageSync('sceneFirst')}&sceneFirst=${uni.getStorageSync('sceneFirst')}&is_admin=${uni.getStorageSync('is_admin')}&openid=${uni.getStorageSync('openid')}`;
+							this.toUrl()
 						}
 					}
 
@@ -787,45 +792,54 @@
 
 
 			},
-			//设置 month_select   0  两个都显示   1 月结   2无月结   为 2 只显示无月结
+			//设置 month_select   0  两个都显示   1 月结   2优惠寄   为 2 只显示优惠寄
 			SetNoMonth_select() {
 				Http.put('wxa_pic', {
 					id: this.SetData.id,
 					month_select: 2,
-					print_enable:3,
+					print_enable: 3,
 				}).then((res) => {
 					if (res.data.success) {
-						window.location.href =
-							`${uni.getStorageSync('domain')}/h5_send_work/#/pages/express/express?state=${uni.getStorageSync('sceneFirst')}&sceneFirst=${uni.getStorageSync('sceneFirst')}&is_admin=${uni.getStorageSync('is_admin')}&openid=${uni.getStorageSync('openid')}`;
+						this.toUrl()
 					}
 				}).catch(() => {
 
 				});
+			},
+			toUrl() {
+				if (this.webRegister) {
+					uni.navigateTo({
+						url: './ready_go?type=1' //type==1来自注册跳转
+					})
+				} else {
+					window.location.href =
+						`${uni.getStorageSync('domain')}/h5_send_work/#/pages/express/express?state=${uni.getStorageSync('sceneFirst')}&sceneFirst=${uni.getStorageSync('sceneFirst')}&is_admin=${uni.getStorageSync('is_admin')}&openid=${uni.getStorageSync('openid')}`;
+
+				}
 			},
 			//获取分享寄件中设置的参数 
 			getSetData() {
 				Http.get('wxa_pic').then((res) => {
 					if (res.data.success) {
 						this.SetData = res.data.data
-						//前端设置默认为显示无月结
+						//前端设置默认为显示优惠寄
 						Http.put('wxa_pic', {
 							id: this.SetData.id,
 							month_select: 2,
-							print_enable:3,
-						}).then((res) => {
-						}).catch(() => {});
+							print_enable: 3,
+						}).then((res) => {}).catch(() => {});
 					}
 				}).catch(() => {
 
 				});
 			},
 
-			//设置 month_select   0  两个都显示   1 月结   2无月结   为 1 只显示月结
+			//设置 month_select   0  两个都显示   1 月结   2优惠寄   为 1 只显示月结
 			SetMonth_select() {
 				Http.put('wxa_pic', {
 					id: this.SetData.id,
 					month_select: 1,
-					print_enable:3,
+					print_enable: 3,
 				}).then((res) => {
 					if (res.data.success) {
 						console.log('设置 month_select  为 1 月结')
@@ -898,7 +912,7 @@
 				for (var i = root.expressList.length - 1; i >= 0; i--) {
 					root.expressList[i].checked == true ? total++ : ''
 				}
-				
+
 
 				if (root.ExpMaxnumber <= total && item.checked == false) {
 					console.log('到达最大个数')
@@ -1489,12 +1503,14 @@
 		line-height: 80rpx;
 		font-size: 30rpx;
 		color: #2882d8;
-		border:1px solid #2882d8;
+		border: 1px solid #2882d8;
 		margin: 0;
 	}
-	.next_2::after{
+
+	.next_2::after {
 		border: none;
 	}
+
 	.Set_title {
 		font-size: 36rpx;
 		line-height: 62rpx;
@@ -1555,8 +1571,8 @@
 		width: 34rpx;
 		height: 34rpx;
 	}
-	
-	
+
+
 	.mouth_title {
 		font-size: 36rpx;
 		line-height: 62rpx;
@@ -1566,7 +1582,7 @@
 		padding: 20rpx;
 		position: relative;
 	}
-	
+
 	.closeIcon {
 		font-family: iconfont;
 		font-size: 30rpx;
@@ -1574,7 +1590,7 @@
 		position: absolute;
 		right: 30rpx;
 	}
-	
+
 	.mouth_msg {
 		color: #333333;
 		font-size: 28rpx;
@@ -1582,7 +1598,7 @@
 		margin-left: 100rpx;
 		margin-bottom: 10rpx;
 	}
-	
+
 	.mouth_msg2 {
 		color: #333333;
 		font-size: 28rpx;
@@ -1590,12 +1606,12 @@
 		margin: 0 20rpx;
 		margin-bottom: 10rpx;
 	}
-	
+
 	.mouth_msg2 a {
 		color: #333333;
 		text-decoration: none;
 	}
-	
+
 	.mouth_btn1 {
 		width: 360rpx;
 		height: 80rpx;
@@ -1608,17 +1624,17 @@
 		font-weight: bold;
 		margin: 40rpx auto;
 	}
-	
+
 	.mouth_btn1 a {
 		color: #ffffff;
 		text-decoration: none;
 	}
-	
+
 	.btn_box {
 		display: flex;
 		justify-content: space-around;
 	}
-	
+
 	.mouth_btn2 {
 		width: 250rpx;
 		height: 80rpx;
@@ -1631,9 +1647,8 @@
 		font-weight: bold;
 		margin: 40rpx 0;
 	}
-	
+
 	.mouth_btn3 {
 		background-color: #dddddd;
 	}
-	
 </style>

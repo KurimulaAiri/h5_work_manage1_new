@@ -486,7 +486,7 @@
 				if (num == 1) {
 					//state=noSite 没有寄件点
 					window.location.href =
-						`${uni.getStorageSync('domain')}/h5_send_work/#/pages/checkExpress/checkExpress?state=noSite&sceneFirst=${uni.getStorageSync('sceneFirst')}&is_admin=${uni.getStorageSync('is_admin')}&openid=${uni.getStorageSync('openid')}`;
+						`${uni.getStorageSync('domain')}/h5_send_work/#/pages/checkExpress/checkExpress?state=noSite&sceneFirst=${uni.getStorageSync('sceneFirst')}&is_admin=${uni.getStorageSync('is_admin')}&openid=${uni.getStorageSync('openid')}&timestamp=${Date.now()}`;
 				}
 				if (num == 2) {
 					uni.redirectTo({
@@ -622,7 +622,7 @@
 					console.log('存储寄件点参数-----', uni.getStorageSync('scene'))
 
 					window.location.href =
-						`${uni.getStorageSync('domain')}/h5_send_work/#/pages/express/express?state=${e.p_uuid}&sceneFirst=${uni.getStorageSync('sceneFirst')}&is_admin=${uni.getStorageSync('is_admin')}&openid=${uni.getStorageSync('openid')}`;
+						`${uni.getStorageSync('domain')}/h5_send_work/#/pages/express/express?state=${e.p_uuid}&sceneFirst=${uni.getStorageSync('sceneFirst')}&is_admin=${uni.getStorageSync('is_admin')}&openid=${uni.getStorageSync('openid')}&timestamp=${Date.now()}`;
 				}
 			},
 			//发送授权信息

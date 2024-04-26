@@ -7,7 +7,6 @@
 			defaultsender: [], //默认寄件人 
 			searchflag: false, //用来控制快递重查
 			vermode: 0,//寄件模式
-			id_upurl: 'https://www.kuaidimao.com/xapi/identity_img',//身份证图片上传
 			parse_upurl: 'https://www.kuaidimao.com/xapi/ocr_normal',//图片识别图片上传	
 		},
 		onLaunch: function(options) {

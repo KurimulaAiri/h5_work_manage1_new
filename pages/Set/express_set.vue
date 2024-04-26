@@ -813,7 +813,7 @@
 					})
 				} else {
 					window.location.href =
-						`${uni.getStorageSync('domain')}/h5_send_work/#/pages/express/express?state=${uni.getStorageSync('sceneFirst')}&sceneFirst=${uni.getStorageSync('sceneFirst')}&is_admin=${uni.getStorageSync('is_admin')}&openid=${uni.getStorageSync('openid')}`;
+						`${uni.getStorageSync('domain')}/h5_send_work/#/pages/express/express?state=${uni.getStorageSync('sceneFirst')}&sceneFirst=${uni.getStorageSync('sceneFirst')}&is_admin=${uni.getStorageSync('is_admin')}&openid=${uni.getStorageSync('openid')}&timestamp=${Date.now()}`;
 
 				}
 			},

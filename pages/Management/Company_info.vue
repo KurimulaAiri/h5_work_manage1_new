@@ -20,7 +20,7 @@
 				<image class="right_icon" src="../../static/images/right_icon.png" mode=""></image>
 			</view>
 			<view class="form-cell">
-				<view class="form-cell-tit"><text style="color: #e00;">*</text>详细地址：</view>
+				<view class="form-cell-tit">详细地址：</view>
 				<input class="form-input " placeholder="请输入详细地址" v-model="address" />
 
 
@@ -51,12 +51,12 @@
 
 			</view>
 			<view class="form-cell">
-				<view class="form-cell-tit"><text style="color: #e00;">*</text>联系人姓名：</view>
+				<view class="form-cell-tit">联系人姓名：</view>
 				<input class="form-input " placeholder="请输入联系人姓名" v-model="link_man" />
 
 			</view>
 			<view class="form-cell">
-				<view class="form-cell-tit"><text style="color: #e00;">*</text>联系人手机：</view>
+				<view class="form-cell-tit">联系人手机：</view>
 				<input class="form-input " placeholder="请输入联系人手机" v-model="link_tel" />
 
 			</view>
@@ -68,6 +68,9 @@
 
 		</view>
 
+		<view class="tips">
+			温馨提醒:完善企业信息便于给客户识别企业身份(应用场景:企业给客户寄件时，客户将收到某某公司给某某人您寄件了的信息，方便客户快速识别包裹来源)；手机号、姓名填写非强制要求。
+		</view>
 
 		<view class="set_button" @tap="submit()">
 			保存
@@ -91,10 +94,10 @@
 		onShow: function(options) {
 			this.initQiniuImgUpload()
 
-			if(uni.getStorageSync('is_ent') == true){
+			if (uni.getStorageSync('is_ent') == true) {
 				this.is_ent = true
-			}else{
-				this.is_ent = false	
+			} else {
+				this.is_ent = false
 			}
 			this.getCompany();
 		},
@@ -123,7 +126,7 @@
 				link_tel: '', //联系人电话
 				licensepic: require('../../static/images/licensepic.png'), //营业执照图片
 				isEdit: false, //公司名称是否可编辑
-				is_ent:'', //是不是企业版
+				is_ent: '', //是不是企业版
 
 
 			}
@@ -187,7 +190,7 @@
 								console.log(uploadFileRes.data);
 								root.logo = 'https://qiniu.kuaidimao.top/' + JSON.parse(
 									uploadFileRes.data).key
-									this.submit('img')
+								this.submit('img')
 							}
 						});
 					}
@@ -222,14 +225,14 @@
 
 			//获取公司信息
 			getCompany() {
-				
-				
+
+
 				var root = this;
 				let url = ''
-				if(this.is_ent == true){
-					 url =  'ent_get_company_info'//企业
-				}else{
-					 url =  'company_info' //通用
+				if (this.is_ent == true) {
+					url = 'ent_get_company_info' //企业
+				} else {
+					url = 'company_info' //通用
 				}
 				Http.get(url).then((res) => {
 					// uni.showLoading()
@@ -259,25 +262,26 @@
 									console.log('root.industryIndex', root.industryIndex, root.industryList[root
 										.industryIndex])
 									break
-								}else{
-								
+								} else {
+
 									root.industryIndex = 21
 									root.other = companyinfo.industry;
 								}
 							}
-					
+
 						}
-						
-									
+
+
 						if (companyinfo.company_scale == null || companyinfo.company_scale == '') {
 							root.company_scaleIndex = 0; //显示
 							root.company_scale = 1;
-						}else{
+						} else {
 							root.company_scaleIndex = companyinfo.company_scale - 1; //显示
 							root.company_scale = companyinfo.company_scale;
 						}
-							
-						root.licensepic = (companyinfo.licensepic == null || companyinfo.licensepic == '') ? '../../static/images/licensepic.png' :
+
+						root.licensepic = (companyinfo.licensepic == null || companyinfo.licensepic == '') ?
+							'../../static/images/licensepic.png' :
 							companyinfo.licensepic;
 						root.address = (companyinfo.address == null || companyinfo.address == '') ? '' :
 							companyinfo
@@ -291,8 +295,8 @@
 						if (arr.length > 0) { //防止一进页面就出现校验
 							root.region = arr;
 						}
-					
-					
+
+
 					}
 					if (root.name != null && root.name != '') {
 						root.isEdit = true;
@@ -306,7 +310,7 @@
 			submit(str) {
 				console.log('region', this.region);
 				var root = this;
-				console.log('root.checkInputData()',root.checkInputData())
+				console.log('root.checkInputData()', root.checkInputData())
 				if (!root.checkInputData()) {
 					return;
 				}
@@ -329,45 +333,45 @@
 					link_tel: root.link_tel
 				};
 
-					if(this.is_ent){
-						 Http.post('ent_fill_company_info', param).then((res) => {
-						 	if (res.data.success) {
-								if(str != 'img'){
-									uni.showToast({
-										title: res.data.message,
-										icon: 'none',
-										duration: 2000
-									})
-								}
-						 		
-						 	}
-						 	
-						 })
-					}else{
-						 Http.put('company_info', param).then((res) => {
-						 	if (res.data.success) {
-								if(str != 'img'){
-						 		uni.showToast({
-						 			title: res.data.message,
-						 			icon: 'none',
-						 			duration: 2000
-						 		})
-								}
-						 	}
-						 	
-						 })
-					}
+				if (this.is_ent) {
+					Http.post('ent_fill_company_info', param).then((res) => {
+						if (res.data.success) {
+							if (str != 'img') {
+								uni.showToast({
+									title: res.data.message,
+									icon: 'none',
+									duration: 2000
+								})
+							}
+
+						}
+
+					})
+				} else {
+					Http.put('company_info', param).then((res) => {
+						if (res.data.success) {
+							if (str != 'img') {
+								uni.showToast({
+									title: res.data.message,
+									icon: 'none',
+									duration: 2000
+								})
+							}
+						}
+
+					})
+				}
 				root.getCompany();
 
 
 			},
-			
+
 			//检查各个输入框不为空、正则判断
 			checkInputData() {
 				let root = this;
-				
+
 				if (root.name == '' || root.name == null) {
-			
+
 					uni.showToast({
 						title: '请输入公司名称',
 						icon: 'none',
@@ -376,37 +380,9 @@
 					return false;
 				}
 				if (root.region[0] == '请选择省' || root.region[1] == '请选择市' || root.region[2] == '请选择区') {
-					
+
 					uni.showToast({
 						title: '请先选择省市区',
-						icon: 'none',
-						duration: 2000
-					})
-					return false;
-				}
-				if (root.address == '' || root.address == null) {
-					uni.showToast({
-						title: '请先输入详细地址',
-						icon: 'none',
-						duration: 2000
-					})
-					return false;
-				}
-				//手机号验证
-				if ((root.link_man == '' || root.link_man == null)) {
-				
-					uni.showToast({
-						title: '请先输入联系人姓名',
-						icon: 'none',
-						duration: 2000
-					})
-					return false;
-				}
-				//手机号验证
-				if ((root.link_tel == '' || root.link_tel == null)) {
-				
-					uni.showToast({
-						title: '请先输入联系人手机',
 						icon: 'none',
 						duration: 2000
 					})
@@ -415,7 +391,7 @@
 				// 手机正则 /^1[3456789]\d{9}$/ 固话正则 /^(\d3,4|\d{3,4}-)?\d{7,8}$/
 				if (root.link_tel != '' && root.link_tel != null) {
 					if ((root.link_tel).match(/^1[3456789]\d{9}$/) || (root.link_tel).match(
-						/^(\d3,4|\d{3,4}-)?\d{7,8}$/)) {} else {
+							/^(\d3,4|\d{3,4}-)?\d{7,8}$/)) {} else {
 						uni.showToast({
 							title: '错误手机号码',
 							icon: 'none',
@@ -424,9 +400,6 @@
 						return false;
 					}
 				}
-
-
-
 				return true;
 			},
 
@@ -441,7 +414,6 @@
 		height: 100%;
 		font-family: '微软雅黑';
 		background-color: #f4f4f4;
-		overflow-x: hidden;
 	}
 
 	.from {
@@ -557,7 +529,7 @@
 		line-height: 80rpx;
 		font-weight: bold;
 		margin-bottom: 40rpx;
-		margin-top: 60rpx;
+		margin-top: 20rpx;
 	}
 
 	.pickers .form-input {
@@ -571,7 +543,7 @@
 		line-height: 40rpx;
 	}
 
-	.logo_img { 
+	.logo_img {
 		width: 70rpx;
 		height: 70rpx;
 		vertical-align: middle;
@@ -602,5 +574,16 @@
 		border-color: #e4e7ed;
 		color: #8fa3b8;
 		cursor: not-allowed;
+	}
+
+	.tips {
+		margin: 0 15px;
+		padding: 2px 10px;
+		color: #408cff;
+		font-size: 14px;
+		background-color: rgba(64, 140, 255, 0.1);
+		text-align: left;
+		line-height: 20px;
+		border-radius: 20rpx;
 	}
 </style>

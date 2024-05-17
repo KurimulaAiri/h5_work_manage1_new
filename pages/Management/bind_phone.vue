@@ -16,7 +16,7 @@
 				<input class="form-input " placeholder="请输入验证码" v-model="mobile_code" />
 				<view v-if="mobile_code.length > 0" class='section-wrap-icon' @tap="mobile_code =''">&#xe6c6;</view>
 				<view class="account_ts">
-					绑定手机后，可通过手机号码登录快递猫账号。
+					请注意:修改后新手机号将作为登录手机号登录快递猫。（手机号绑定非强制要求）
 				</view>
 				<button class="Code_btn" :loading="loadCode" :disabled="code_disabled" @click="goCode()">
 					{{codeTime}}
@@ -338,20 +338,21 @@
 		line-height: 80rpx;
 		font-weight: bold;
 		margin-bottom: 40rpx;
-		margin-top: 100rpx;
+		margin-top: 140rpx;
 	}
 
 	.account_ts {
 		/* width: 120rpx; */
-		height: 45rpx;
+		/* height: 45rpx; */
+		padding: 10rpx;
 		background: rgba(40, 130, 216, 0.1);
-		text-align: center;
+		text-align: left;
 		border-radius: 10rpx;
 		font-size: 24rpx;
 		font-weight: normal;
 		font-stretch: normal;
 		line-height: 45rpx;
 		color: #2882d8;
-		margin-top: 20rpx;
+		margin: 20rpx 0;
 	}
 </style>

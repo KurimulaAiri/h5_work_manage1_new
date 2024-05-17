@@ -41,19 +41,9 @@
 					不再提醒
 				</view>
 			</view>
-			<view style="font-size: 14px;">1、复制以下地址</view>
-			<view class="copy">
-				<view class="copy_url">{{ copyMsg }}</view>
-				<image @tap="copy1()" class="copy_btn" src="../../static/images/copy_but.png"></image>
-			</view>
-			<view style="font-size: 14px;">2、点击企业微信登录，企业微信管理员扫码登录</view>
-			<view style="text-align: center; margin-top: 10rpx;">
-				<image src="../../static/images/image1111.png" style="width: 520rpx; height: 280rpx;"></image>
-			</view>
-			<view style="font-size: 14px;">其他登录方式：</view>
-			<view style="font-size: 14px; color: grey;">复制账号通过账号密码登录；</view>
-			<view style="font-size: 14px; color: grey;">绑定手机号码通过手机号码密码登录。</view>
-			<view style="font-size: 14px; margin: 30rpx 0;">3、根据新手引导完成【快递月结设置】、【面单打印设置】。</view>
+			<view style="font-size: 14px;">1、请登录企业微信桌面端</view>
+							<img src="../../static/images/admin2.png" alt=""  style="width: 650rpx;height: 360rpx;margin-top: 20rpx;"/>
+			<view style="font-size: 14px; margin: 30rpx 0;">2、根据新手引导完成【快递月结设置】、【面单打印设置】。</view>
 			<view style="font-size: 14px; text-align: center;">联系客服：0592-5735632</view>
 		</view>
 		
@@ -66,19 +56,9 @@
 							关闭
 						</view>
 					</view>
-					<view style="font-size: 14px;">1、复制以下地址</view>
-					<view class="copy">
-						<view class="copy_url">{{ copyMsg }}</view>
-						<image @tap="copy1()" class="copy_btn" src="../../static/images/copy_but.png" style="padding-left: 0;"></image>
-					</view>
-					<view style="font-size: 14px;">2、点击企业微信登录，企业微信管理员扫码登录</view>
-					<view style="text-align: center; margin-top: 10rpx;">
-						<image src="../../static/images/image1111.png" style="width: 520rpx; height: 280rpx;"></image>
-					</view>
-					<view style="font-size: 14px;">其他登录方式：</view>
-					<view style="font-size: 14px; color: grey;">复制账号通过账号密码登录；</view>
-					<view style="font-size: 14px; color: grey;">绑定手机号码通过手机号码密码登录。</view>
-					<view style="font-size: 14px; margin: 30rpx 0;">3、根据新手引导完成【快递月结设置】、【面单打印设置】。</view>
+					<view style="font-size: 14px;">1、请登录企业微信桌面端</view>
+					<img src="../../static/images/admin2.png" alt=""  style="width: 650rpx;height: 360rpx;margin-top: 20rpx;"/>
+					<view style="font-size: 14px; margin: 30rpx 0;">2、根据新手引导完成【快递月结设置】、【面单打印设置】。</view>
 					<view style="font-size: 14px; text-align: center;">联系客服：0592-5735632</view>
 				</view>
 			</e-modal>
@@ -354,7 +334,6 @@
 		height: 100%;
 		font-family: '微软雅黑';
 		background-color: #f4f4f4;
-		overflow-x: hidden;
 	}
 	.info{
 		width: 700rpx;

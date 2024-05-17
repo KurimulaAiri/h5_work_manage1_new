@@ -869,7 +869,6 @@
 				}
 				Http.post('/expressconfig', para).then((res) => {
 					if (res.data.success) {
-
 						uni.showToast({
 							title: '添加成功',
 							icon: 'none',

@@ -98,8 +98,7 @@
 			</view>
 
 			<view class="copy">
-				<view class="copy_url">或登录{{copyMsg}}</view>
-				<image @tap="copy()" class="copy_btn" src="../../static/images/copy_but.png" mode=""></image>
+				<view class="copy_url">更多设置请登录企业微信桌面端</view>
 			</view>
 
 		</view>
@@ -475,7 +474,7 @@
 	}
 
 	.copy_url {
-		width: 580rpx;
+		/* width: 580rpx; */
 		height: 60rpx;
 		background-color: #ffffff;
 		border-radius: 20rpx;
@@ -484,7 +483,8 @@
 		color: #666666;
 		padding: 10rpx 20rpx;
 		box-sizing: border-box;
-		display: inline-block;
+		display: block;
+		text-align: center;
 	}
 
 	.copy_btn {

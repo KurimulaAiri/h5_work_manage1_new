@@ -13,7 +13,7 @@
 					 	当前可用余额(元)
 					 </view>
 					 <view class="pay_item_money">
-					{{balance - frozen_amount }}
+					{{(balance - frozen_amount).toFixed(2) }}
 					 </view>
 				</view>
 				<view class="pay_item">

@@ -25,7 +25,7 @@
 					当前可用余额(元)
 				</view>
 				<view class="fund_balance">
-					{{balance - frozen_amount }}
+					{{(balance - frozen_amount).toFixed(2) }}
 				</view>
 				<view class="fund_freeze">
 					冻结{{frozen_amount}}

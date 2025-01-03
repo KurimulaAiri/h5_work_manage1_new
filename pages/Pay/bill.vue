@@ -100,7 +100,8 @@
 				let root = this;
 				let searchInfo = {}
 				searchInfo.page = root.searchPageNo;
-				searchInfo.month = root.month
+				searchInfo.month = root.month;
+				searchInfo.source = 1;
 				console.log('searchInfo', searchInfo);
 				Http.get('get_order_list', searchInfo).then((res) => {
 					if (res.data.success) {
